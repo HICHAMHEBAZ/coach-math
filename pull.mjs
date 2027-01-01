@@ -12,7 +12,7 @@ import { gunzipSync } from 'node:zlib'
 const REPO = 'HICHAMHEBAZ/coach-math'
 const TOKEN = 'GITHUB_PULL_TOKEN'
 // Never written or removed: saved data, secrets, what npm, the build and AI Studio make
-const KEEP = new Set(['data', 'dist', 'node_modules', 'metadata.json', 'version.json'])
+const KEEP = new Set(['data', 'dist', 'node_modules', 'metadata.json', 'version.json', 'bun.lock']) // AI Studio installs with bun
 const isKept = (path) => KEEP.has(path.split('/')[0]) || (path.startsWith('.env') && path !== '.env.example')
 
 function list(dir, skip = () => false, rel = '') {
