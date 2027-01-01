@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 
-const REPO = 'HICHAMHEBAZ/maths-coach'
+const REPO = 'HICHAMHEBAZ/coach-math'
 const TOKEN = 'GITHUB_PULL_TOKEN'
 // Never written or removed: saved data, secrets, what npm, the build and AI Studio make
 const KEEP = new Set(['data', 'dist', 'node_modules', 'metadata.json', 'version.json'])
