@@ -1,7 +1,7 @@
 // Runs in Google AI Studio's build step on Publish: replaces the code with the latest main from GitHub.
 // AI Studio cannot do it by itself for an app it already has.
-// The repository is private, so this needs GITHUB_PULL_TOKEN: a fine-grained token for this repository only, Contents: read.
-// Without the token, the code already in AI Studio is published as it is. Any other failure stops the build before a file is changed, so old code is never published by mistake.
+// The repository is public, so no token is needed. If it is ever made private: add the secret GITHUB_PULL_TOKEN, a fine-grained token for this repository only, Contents: read.
+// Any failure stops the build before a file is changed, so old code is never published by mistake.
 import { execFileSync, execSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -26,7 +26,8 @@ function list(dir, skip = () => false, rel = '') {
 async function download(token, send) {
   let res
   try {
-    res = await send(`https://api.github.com/repos/${REPO}/tarball/refs/heads/main`, {
+    // Without a token the API allows few calls per address, and a cloud build shares its address. The plain download has no such limit.
+    res = await send(token ? `https://api.github.com/repos/${REPO}/tarball/refs/heads/main` : `https://codeload.github.com/${REPO}/tar.gz/refs/heads/main`, {
       headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'app-pull', ...(token && { Authorization: `Bearer ${token}` }) },
       signal: AbortSignal.timeout(120_000),
     })
@@ -82,10 +83,6 @@ export async function pull({ root, token = '', send = fetch, install = () => exe
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (!process.env[TOKEN]?.trim()) {
-    console.warn(`pull: ${TOKEN} is not set. Publishing the code already here, NOT the latest from GitHub.`)
-    process.exit(0)
-  }
   pull({ root: import.meta.dirname, token: process.env[TOKEN] }).catch((e) => {
     console.error(`pull: ${e.message}. No new code was published.`)
     process.exit(1)

@@ -39,7 +39,7 @@ Once:
 | `OPENROUTER_API_KEY` | a key with a credit limit |
 | `ACCESS_CODE` | a code you choose, 8 characters at least. The app stays closed without it |
 | `DB_SECRET` | the value in `.env`. Without it, progress is lost at each restart |
-| `GITHUB_PULL_TOKEN` | fine-grained token, this repository, Contents: read. Without it, a publish keeps the code AI Studio already has |
+| `GITHUB_PULL_TOKEN` | not needed while the repository is public. If private: fine-grained token, this repository, Contents: read |
 | `PARENT_PIN` | optional, code of the parent page |
 
 3. Publish.
