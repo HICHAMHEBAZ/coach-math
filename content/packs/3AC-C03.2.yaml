@@ -1,0 +1,144 @@
+skill: 3AC-C03.2
+
+lesson:
+  idea:
+    - 'Le carré de $\sqrt{a} \times \sqrt{b}$ vaut $a \times b$, et ce nombre est positif. C''est donc la racine de $ab$.'
+    - 'Même raisonnement pour un quotient : la racine d''une fraction est le quotient des racines.'
+    - 'Attention, cela ne marche **pas** pour une somme : $\sqrt{9+16} = 5$ alors que $\sqrt{9} + \sqrt{16} = 7$.'
+  example:
+    statement: 'Calcule $\sqrt{8} \times \sqrt{18}$.'
+    steps:
+      - '$\sqrt{8} \times \sqrt{18} = \sqrt{8 \times 18}$'
+      - '$\sqrt{8} \times \sqrt{18} = \sqrt{144}$'
+      - '$\sqrt{144} = 12$'
+  remember:
+    - 'Pour $a \geq 0$ et $b \geq 0$ : $\sqrt{a} \times \sqrt{b} = \sqrt{ab}$.'
+    - 'Pour $a \geq 0$ et $b > 0$ : $\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}$.'
+    - 'En général $\sqrt{a+b} \neq \sqrt{a} + \sqrt{b}$.'
+
+templates:
+  - id: 3AC-C03.2-t1
+    level: 1
+    params: {n: {choices: [2, 3, 5, 6, 7]}, p: {range: [1, 5]}, q: {range: [2, 6]}}
+    constraints: ['p < q']
+    derived: {a: 'n*p*p', b: 'n*q*q'}
+    statement: 'Calcule et donne un nombre entier : $\sqrt{<<a>>} \times \sqrt{<<b>>}$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: number
+        answer: 'n*p*q'
+        form: irreducible
+        mistakes:
+          - {when: 'a*b', tag: racine-oubliee, say: 'Tu as multiplié les nombres, mais la racine est toujours là.'}
+          - {when: 'sqrt(a + b)', tag: somme, say: 'Dans un produit de racines, on **multiplie** les nombres sous la racine.'}
+          - {when: 'p*q', tag: facteur-oublie, say: 'Il y a un facteur $\sqrt{<<n>>}$ dans chaque racine : que donne leur produit ?'}
+    hints:
+      question: 'Que donne un produit de deux racines carrées ?'
+      idea: '$\sqrt{a} \times \sqrt{b} = \sqrt{ab}$. On peut aussi simplifier chaque racine d''abord.'
+      method: 'Regroupe sous une seule racine, ou écris $<<a>>$ et $<<b>>$ avec le facteur $<<n>>$, puis cherche un carré.'
+      first_line: '$\sqrt{<<a>>} \times \sqrt{<<b>>} = \sqrt{<<a>> \times <<b>>}$'
+    solution:
+      - '$\sqrt{<<a>>} \times \sqrt{<<b>>} = \sqrt{<<a*b>>}$'
+      - '$<<a*b>> = <<n*p*q>>^2$'
+      - '$\sqrt{<<a>>} \times \sqrt{<<b>>} = <<n*p*q>>$'
+
+  - id: 3AC-C03.2-t2
+    level: 1
+    params: {n: {choices: [2, 3, 5, 6, 7]}, k: {range: [2, 6]}, m: {choices: [2, 3, 5, 7]}}
+    constraints: ['m != n']
+    derived: {a: 'n*k*k*m'}
+    statement: 'Simplifie et écris sous la forme $a\sqrt{b}$ : $\frac{\sqrt{<<a>>}}{\sqrt{<<n>>}}$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'k*sqrt(m)'
+        form: simplified_root
+        mistakes:
+          - {when: 'k*k*m', tag: racine-oubliee, say: 'Tu as divisé les nombres, mais la racine est toujours là.'}
+          - {when: 'sqrt(a - n)', tag: soustraction, say: 'Pour un quotient de racines, on **divise** les nombres, on ne les soustrait pas.'}
+          - {when: 'k*k*sqrt(m)', tag: carre-sorti, say: 'Quand le carré parfait sort de la racine, prends sa racine carrée.'}
+    hints:
+      question: 'Comment écrire ce quotient avec une seule racine ?'
+      idea: '$\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}$ quand $b > 0$.'
+      method: 'Divise sous la racine, puis cherche un carré parfait dans le résultat.'
+      first_line: '$\frac{\sqrt{<<a>>}}{\sqrt{<<n>>}} = \sqrt{\frac{<<a>>}{<<n>>}}$'
+    solution:
+      - '$\frac{\sqrt{<<a>>}}{\sqrt{<<n>>}} = \sqrt{<<k*k*m>>}$'
+      - '$\sqrt{<<k*k*m>>} = \sqrt{<<k*k>>} \times \sqrt{<<m>>}$'
+      - 'Le résultat est $<<k>>\sqrt{<<m>>}$.'
+
+  - id: 3AC-C03.2-t3
+    level: 2
+    params: {p: {range: [2, 5]}, q: {range: [3, 6]}, n: {choices: [2, 3, 5, 7]}, m: {choices: [2, 3, 5]}}
+    constraints: ['m != n']
+    derived: {b: 'm*n'}
+    statement: 'Calcule et écris sous la forme $a\sqrt{b}$ : $<<p>>\sqrt{<<n>>} \times <<q>>\sqrt{<<b>>}$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'p*q*n*sqrt(m)'
+        form: simplified_root
+        mistakes:
+          - {when: 'p*q*sqrt(m)', tag: facteur-oublie, say: 'Le facteur commun aux deux racines ne disparaît pas : $\sqrt{<<n>>} \times \sqrt{<<n>>} = <<n>>$.'}
+          - {when: '(p+q)*n*sqrt(m)', tag: coefficients-ajoutes, say: 'Les nombres devant les racines se **multiplient**.'}
+          - {when: 'p*q*n*n*m', tag: racine-oubliee, say: 'Tu as enlevé la racine sans la calculer.'}
+    hints:
+      question: 'Quels nombres peux-tu multiplier ensemble : ceux devant les racines, ceux sous les racines ?'
+      idea: '$\sqrt{<<b>>} = \sqrt{<<n>>} \times \sqrt{<<m>>}$ : un $\sqrt{<<n>>}$ apparaît deux fois.'
+      method: 'Multiplie à part les coefficients et les racines, puis utilise $(\sqrt{<<n>>})^2$.'
+      first_line: '$<<p>>\sqrt{<<n>>} \times <<q>>\sqrt{<<b>>} = <<p>> \times <<q>> \times \sqrt{<<n>>} \times \sqrt{<<n>>} \times \sqrt{<<m>>}$'
+    solution:
+      - '$<<p>>\sqrt{<<n>>} \times <<q>>\sqrt{<<b>>} = <<p*q>> \times \sqrt{<<n>>} \times \sqrt{<<n>>} \times \sqrt{<<m>>}$'
+      - '$(\sqrt{<<n>>})^2 = <<n>>$'
+      - 'Le résultat est $<<p*q>> \times <<n>> \times \sqrt{<<m>>} = <<p*q*n*sqrt(m)>>$.'
+
+  - id: 3AC-C03.2-t4
+    level: 3
+    params: {n: {choices: [2, 3, 5, 6, 7]}, k: {range: [3, 8]}, j: {range: [2, 5]}}
+    constraints: ['j < k']
+    derived: {a: 'k*k*n', b: 'j*j*n', w: 'k*sqrt(n)', h: 'j*sqrt(n)'}
+    statement: 'Un rectangle $ABCD$ a pour longueur $AB = \sqrt{<<a>>}$ cm et pour largeur $BC = \sqrt{<<b>>}$ cm. Calcule son aire et son périmètre.'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['w', 0]
+        C: ['w', 'h']
+        D: [0, 'h']
+      segments:
+        - {from: A, to: B, label: '$\sqrt{<<a>>}$'}
+        - {from: B, to: C, label: '$\sqrt{<<b>>}$'}
+        - {from: C, to: D}
+        - {from: D, to: A}
+      right_angles: [[D, A, B], [A, B, C], [B, C, D], [C, D, A]]
+      alt: 'Rectangle ABCD de longueur racine de <<a>> et de largeur racine de <<b>>.'
+    fields:
+      - id: aire
+        label: 'Aire (un nombre entier)'
+        type: number
+        answer: 'n*k*j'
+        form: irreducible
+        unit: 'cm²'
+        mistakes:
+          - {when: 'a*b', tag: racine-oubliee, say: 'Tu as multiplié les nombres sous les racines, puis oublié la racine.'}
+          - {when: 'k*j', tag: facteur-oublie, say: '$\sqrt{<<n>>} \times \sqrt{<<n>>}$ ne disparaît pas.'}
+      - id: perimetre
+        label: 'Périmètre, écrit le plus simplement possible'
+        type: expression
+        answer: '2*(k+j)*sqrt(n)'
+        form: simplified_root
+        unit: 'cm'
+        mistakes:
+          - {when: '(k+j)*sqrt(n)', tag: demi-perimetre, say: 'Un rectangle a quatre côtés : tu n''en as compté que deux.'}
+          - {when: '2*sqrt(a+b)', tag: somme-de-racines, say: 'On ne peut pas ajouter les nombres sous deux racines.'}
+    hints:
+      question: 'Quelles formules donnent l''aire et le périmètre d''un rectangle ?'
+      idea: 'L''aire est un produit de racines. Le périmètre est une somme : simplifie les racines avant d''ajouter.'
+      method: 'Écris chaque côté sous la forme $a\sqrt{<<n>>}$, puis multiplie pour l''aire et ajoute pour le périmètre.'
+      first_line: '$\sqrt{<<a>>} = <<k>>\sqrt{<<n>>}$ et $\sqrt{<<b>>} = <<j>>\sqrt{<<n>>}$'
+    solution:
+      - '$AB = <<k>>\sqrt{<<n>>}$ cm et $BC = <<j>>\sqrt{<<n>>}$ cm'
+      - 'Aire $= <<k>>\sqrt{<<n>>} \times <<j>>\sqrt{<<n>>} = <<n*k*j>>$ cm².'
+      - 'Périmètre $= 2 \times (<<k>>\sqrt{<<n>>} + <<j>>\sqrt{<<n>>}) = <<2*(k+j)*sqrt(n)>>$ cm.'

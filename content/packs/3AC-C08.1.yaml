@@ -1,0 +1,315 @@
+skill: 3AC-C08.1
+
+lesson:
+  idea:
+    - 'Un **angle au centre** a son sommet au centre $O$ du cercle. Un **angle inscrit** a son sommet **sur** le cercle. Les deux « regardent » un arc : l''arc intercepté.'
+    - 'Pourquoi l''angle inscrit vaut la moitié ? Le rayon $[OM]$ découpe la figure en triangles isocèles ($OM = OA = OB$), et l''angle au centre est l''angle extérieur de ces triangles : il contient deux fois l''angle à la base.'
+    - 'Conséquence : tous les angles inscrits qui interceptent le même arc sont égaux, car ils valent tous la moitié du même angle au centre.'
+  example:
+    statement: '$A$, $B$ et $M$ sont sur un cercle de centre $O$, et $\widehat{AOB} = 100°$. $M$ est sur le grand arc $AB$. Calcule $\widehat{AMB}$.'
+    steps:
+      - '$\widehat{AMB}$ est un angle inscrit, $\widehat{AOB}$ est un angle au centre.'
+      - 'Ils interceptent le même arc $AB$.'
+      - '$\widehat{AMB} = \frac{\widehat{AOB}}{2} = \frac{100°}{2} = 50°$'
+  remember:
+    - 'Angle inscrit $= \frac{1}{2} \times$ angle au centre qui intercepte le même arc.'
+    - 'Deux angles inscrits qui interceptent le même arc sont égaux.'
+    - 'Si $[AB]$ est un diamètre et $M$ un point du cercle (autre que $A$ et $B$), alors $\widehat{AMB} = 90°$.'
+
+templates:
+  - id: 3AC-C08.1-t1
+    level: 1
+    params: {x: {range: [20, 80]}, t: {range: [-30, 30]}}
+    constraints: ['x != 45', 'x != 60']
+    derived: {c: '2*x'}
+    statement: '$A$, $B$ et $M$ sont sur un cercle de centre $O$, et $M$ est sur le grand arc $AB$. On a $\widehat{AOB} = <<c>>°$. Calcule $\widehat{AMB}$.'
+    figure:
+      points:
+        O: [0, 0]
+        A: ['5*cos_deg(270 - x)', '5*sin_deg(270 - x)']
+        B: ['5*cos_deg(270 + x)', '5*sin_deg(270 + x)']
+        M: ['5*cos_deg(90 + t)', '5*sin_deg(90 + t)']
+      segments:
+        - {from: O, to: A}
+        - {from: O, to: B}
+        - {from: M, to: A}
+        - {from: M, to: B}
+      circles: [{center: O, through: A}]
+      angles:
+        - {at: [A, O, B], label: '$<<c>>°$'}
+        - {at: [A, M, B], label: '$?$'}
+      alt: 'Cercle de centre O, angle au centre AOB et angle inscrit AMB, M étant sur le grand arc AB.'
+    fields:
+      - id: a
+        label: '$\widehat{AMB} =$'
+        type: number
+        answer: 'x'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'c', tag: meme-angle, say: 'Un angle inscrit n''est pas égal à l''angle au centre : les sommets sont à des places différentes.'}
+          - {when: '2*c', tag: double, say: 'Tu as multiplié par 2. Regarde lequel des deux angles est le plus petit.'}
+          - {when: '180 - c', tag: supplementaire, say: 'Aucun angle plat ici : le lien est entre angle inscrit et angle au centre du même arc.'}
+    hints:
+      question: 'Où est le sommet de chacun des deux angles, et quel arc regardent-ils ?'
+      idea: 'Un angle inscrit vaut la moitié de l''angle au centre qui intercepte le même arc.'
+      method: 'Vérifie que les deux angles interceptent l''arc $AB$, puis divise l''angle au centre par 2.'
+      first_line: '$\widehat{AMB} = \frac{\widehat{AOB}}{2}$'
+    solution:
+      - '$\widehat{AMB}$ est inscrit et $\widehat{AOB}$ est au centre.'
+      - 'Ils interceptent le même arc $AB$.'
+      - '$\widehat{AMB} = \frac{<<c>>°}{2} = <<x>>°$'
+
+  - id: 3AC-C08.1-t2
+    level: 1
+    params: {x: {range: [21, 80]}, t: {range: [-30, 30]}}
+    constraints: ['x != 45', 'x != 60']
+    derived: {c: '2*x'}
+    statement: '$R$, $S$ et $T$ sont sur un cercle de centre $O$. L''angle inscrit $\widehat{RTS}$ mesure $<<x>>°$. Calcule l''angle au centre $\widehat{ROS}$ qui intercepte le même arc.'
+    figure:
+      points:
+        O: [0, 0]
+        R: ['5*cos_deg(270 - x)', '5*sin_deg(270 - x)']
+        S: ['5*cos_deg(270 + x)', '5*sin_deg(270 + x)']
+        T: ['5*cos_deg(90 + t)', '5*sin_deg(90 + t)']
+      segments:
+        - {from: O, to: R}
+        - {from: O, to: S}
+        - {from: T, to: R}
+        - {from: T, to: S}
+      circles: [{center: O, through: R}]
+      angles:
+        - {at: [R, T, S], label: '$<<x>>°$'}
+        - {at: [R, O, S], label: '$?$'}
+      alt: 'Cercle de centre O, angle inscrit RTS et angle au centre ROS.'
+    fields:
+      - id: a
+        label: '$\widehat{ROS} =$'
+        type: number
+        answer: 'c'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'x', tag: meme-angle, say: 'L''angle au centre n''est pas égal à l''angle inscrit.'}
+          - {when: 'Rational(x, 2)', tag: moitie, say: 'C''est l''angle inscrit qui est la moitié. L''angle au centre est le plus grand.'}
+          - {when: '180 - x', tag: supplementaire, say: 'Rien ne dit que ces deux angles font 180°.'}
+    hints:
+      question: 'Des deux angles, lequel est le plus grand : celui au centre ou celui sur le cercle ?'
+      idea: 'L''angle au centre vaut le double de l''angle inscrit qui intercepte le même arc.'
+      method: 'Multiplie la mesure de l''angle inscrit par 2.'
+      first_line: '$\widehat{ROS} = 2 \times \widehat{RTS}$'
+    solution:
+      - '$\widehat{RTS}$ (inscrit) et $\widehat{ROS}$ (au centre) interceptent le même arc $RS$.'
+      - '$\widehat{ROS} = 2 \times \widehat{RTS}$'
+      - '$\widehat{ROS} = 2 \times <<x>>° = <<c>>°$'
+
+  - id: 3AC-C08.1-t3
+    level: 1
+    params: {x: {range: [22, 75]}, t: {range: [20, 40]}}
+    constraints: ['x != 60']
+    derived: {c: '2*x'}
+    statement: '$A$, $B$, $M$ et $N$ sont sur un cercle, $M$ et $N$ sur le même arc d''extrémités $A$ et $B$. On a $\widehat{AMB} = <<x>>°$. Calcule $\widehat{ANB}$, puis choisis la propriété utilisée.'
+    figure:
+      points:
+        O: [0, 0]
+        A: ['5*cos_deg(270 - x)', '5*sin_deg(270 - x)']
+        B: ['5*cos_deg(270 + x)', '5*sin_deg(270 + x)']
+        M: ['5*cos_deg(90 + t)', '5*sin_deg(90 + t)']
+        N: ['5*cos_deg(90 - t)', '5*sin_deg(90 - t)']
+      segments:
+        - {from: M, to: A}
+        - {from: M, to: B}
+        - {from: N, to: A}
+        - {from: N, to: B}
+      circles: [{center: O, through: A}]
+      angles:
+        - {at: [A, M, B], label: '$<<x>>°$'}
+        - {at: [A, N, B], label: '$?$'}
+      hidden_labels: [O]
+      alt: 'Cercle avec deux angles inscrits AMB et ANB qui interceptent le même arc AB.'
+    fields:
+      - id: a
+        label: '$\widehat{ANB} =$'
+        type: number
+        answer: 'x'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'c', tag: double, say: 'On double seulement pour passer à l''angle **au centre**. Ici $N$ est sur le cercle.'}
+          - {when: '180 - x', tag: supplementaire, say: '$M$ et $N$ sont sur le même arc : les angles ne sont pas supplémentaires.'}
+      - id: p
+        label: 'Propriété'
+        type: choice
+        options:
+          - 'Deux angles inscrits qui interceptent le même arc sont égaux.'
+          - 'Un angle inscrit vaut la moitié de l''angle au centre.'
+          - 'Un angle inscrit dans un demi-cercle est droit.'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: propriete, say: 'Il n''y a pas d''angle au centre dans cette question.'}
+          - {when: 2, tag: propriete, say: 'Rien ne dit que $[AB]$ est un diamètre.'}
+    hints:
+      question: 'Que partagent les angles $\widehat{AMB}$ et $\widehat{ANB}$ ?'
+      idea: 'Leurs sommets sont sur le cercle et ils regardent le même arc $AB$.'
+      method: 'Reconnais deux angles inscrits sur le même arc, puis applique la propriété qui les relie.'
+      first_line: '$\widehat{AMB}$ et $\widehat{ANB}$ sont deux angles inscrits qui interceptent l''arc $AB$.'
+    solution:
+      - '$\widehat{AMB}$ et $\widehat{ANB}$ sont des angles inscrits.'
+      - 'Ils interceptent le même arc $AB$.'
+      - 'Donc $\widehat{ANB} = \widehat{AMB} = <<x>>°$.'
+
+  - id: 3AC-C08.1-t4
+    level: 2
+    params: {x: {range: [20, 70]}}
+    constraints: ['x != 45']
+    derived: {y: '90 - x'}
+    statement: '$[AB]$ est un diamètre d''un cercle de centre $O$ et $M$ est un point du cercle. On a $\widehat{BAM} = <<x>>°$. Calcule $\widehat{AMB}$, puis $\widehat{ABM}$.'
+    figure:
+      points:
+        O: [0, 0]
+        A: [-5, 0]
+        B: [5, 0]
+        M: ['5*cos_deg(2*x)', '5*sin_deg(2*x)']
+      segments:
+        - {from: A, to: B}
+        - {from: A, to: M}
+        - {from: B, to: M}
+      circles: [{center: O, through: A}]
+      angles:
+        - {at: [B, A, M], label: '$<<x>>°$'}
+        - {at: [A, B, M], label: '$?$'}
+      alt: 'Cercle de diamètre [AB] et triangle AMB avec M sur le cercle.'
+    fields:
+      - id: m
+        label: '$\widehat{AMB} =$'
+        type: number
+        answer: '90'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: '180', tag: diametre, say: '180° est l''angle au centre sur le diamètre. $M$ est sur le cercle.'}
+          - {when: 'x', tag: angles-egaux, say: 'Regarde l''arc intercepté par $\widehat{AMB}$ : c''est un demi-cercle.'}
+      - id: b
+        label: '$\widehat{ABM} =$'
+        type: number
+        answer: 'y'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: '180 - x', tag: somme, say: 'Il y a trois angles dans le triangle : tu as oublié celui en $M$.'}
+          - {when: 'x', tag: isocele, say: 'Rien ne dit que $MA = MB$.'}
+    hints:
+      question: 'Quel est le côté $[AB]$ pour ce cercle, et que dit cela de l''angle en $M$ ?'
+      idea: 'Un angle inscrit qui intercepte un demi-cercle vaut la moitié de 180°.'
+      method: 'Trouve d''abord l''angle en $M$, puis utilise la somme des angles du triangle.'
+      first_line: '$[AB]$ est un diamètre, donc le triangle $AMB$ est rectangle en $M$.'
+    solution:
+      - '$[AB]$ est un diamètre et $M$ est sur le cercle.'
+      - 'Donc $\widehat{AMB} = 90°$.'
+      - 'Dans le triangle $AMB$ : $\widehat{ABM} = 180° - 90° - <<x>>° = <<y>>°$.'
+
+  - id: 3AC-C08.1-t5
+    level: 2
+    params: {x: {range: [20, 78]}, t: {range: [-30, 30]}}
+    constraints: ['x != 45', 'x != 30', 'x != 60']
+    derived: {c: '2*x', y: '90 - x'}
+    statement: '$A$, $B$, $M$ sont sur un cercle de centre $O$, $M$ sur le grand arc $AB$, et $\widehat{AMB} = <<x>>°$. Calcule $\widehat{AOB}$, puis $\widehat{OAB}$.'
+    figure:
+      points:
+        O: [0, 0]
+        A: ['5*cos_deg(270 - x)', '5*sin_deg(270 - x)']
+        B: ['5*cos_deg(270 + x)', '5*sin_deg(270 + x)']
+        M: ['5*cos_deg(90 + t)', '5*sin_deg(90 + t)']
+      segments:
+        - {from: O, to: A}
+        - {from: O, to: B}
+        - {from: A, to: B}
+        - {from: M, to: A}
+        - {from: M, to: B}
+      circles: [{center: O, through: A}]
+      angles:
+        - {at: [A, M, B], label: '$<<x>>°$'}
+        - {at: [O, A, B], label: '$?$'}
+      alt: 'Cercle de centre O, angle inscrit AMB et triangle AOB.'
+    fields:
+      - id: c
+        label: '$\widehat{AOB} =$'
+        type: number
+        answer: 'c'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'x', tag: meme-angle, say: 'L''angle au centre n''est pas égal à l''angle inscrit.'}
+          - {when: 'Rational(x, 2)', tag: moitie, say: 'L''angle au centre est le plus grand des deux.'}
+      - id: a
+        label: '$\widehat{OAB} =$'
+        type: number
+        answer: 'y'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: '180 - c', tag: partage, say: 'Il reste cet angle à partager entre les deux angles à la base.'}
+          - {when: 'x', tag: confusion, say: '$\widehat{OAB}$ n''est pas un angle inscrit qui intercepte l''arc $AB$. Utilise le triangle $AOB$.'}
+    hints:
+      question: 'Quelle sorte de triangle est $AOB$, et pourquoi ?'
+      idea: '$OA$ et $OB$ sont des rayons : les angles en $A$ et en $B$ sont égaux.'
+      method: 'Trouve l''angle au centre avec la propriété, puis partage $180° - \widehat{AOB}$ en deux.'
+      first_line: '$\widehat{AOB} = 2 \times \widehat{AMB}$'
+    solution:
+      - '$\widehat{AOB} = 2 \times \widehat{AMB} = <<c>>°$'
+      - '$OA = OB$ (rayons), donc $\widehat{OAB} = \widehat{OBA}$.'
+      - '$\widehat{OAB} = \frac{180° - <<c>>°}{2} = <<y>>°$'
+
+  - id: 3AC-C08.1-t6
+    level: 3
+    params: {x: {range: [22, 68]}, t: {range: [-25, 25]}}
+    constraints: ['x != 45', 'x != 30', 'x != 60']
+    derived: {y: '90 - x'}
+    statement: '$[AB]$ est un diamètre d''un cercle. $C$ et $D$ sont deux points du cercle, de part et d''autre de $(AB)$. On a $\widehat{ABC} = <<x>>°$. Calcule $\widehat{BAC}$, puis $\widehat{BDC}$.'
+    figure:
+      points:
+        O: [0, 0]
+        A: [-5, 0]
+        B: [5, 0]
+        C: ['5*cos_deg(180 - 2*x)', '5*sin_deg(180 - 2*x)']
+        D: ['5*cos_deg(270 + t)', '5*sin_deg(270 + t)']
+      segments:
+        - {from: A, to: B}
+        - {from: A, to: C}
+        - {from: B, to: C}
+        - {from: D, to: B}
+        - {from: D, to: C}
+      circles: [{center: O, through: A}]
+      angles:
+        - {at: [A, B, C], label: '$<<x>>°$'}
+        - {at: [B, D, C], label: '$?$'}
+      alt: 'Cercle de diamètre [AB], point C au-dessus et point D en dessous, avec les cordes vers B et C.'
+    fields:
+      - id: a
+        label: '$\widehat{BAC} =$'
+        type: number
+        answer: 'y'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'x', tag: angles-egaux, say: '$\widehat{BAC}$ et $\widehat{ABC}$ n''interceptent pas le même arc.'}
+          - {when: '180 - x', tag: angle-droit-oublie, say: 'Regarde l''angle en $C$ : $[AB]$ est un diamètre.'}
+      - id: d
+        label: '$\widehat{BDC} =$'
+        type: number
+        answer: 'y'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'x', tag: mauvais-arc, say: 'Quel arc regarde $\widehat{BDC}$ ? Cherche un autre angle inscrit qui regarde le même.'}
+          - {when: '2*y', tag: double, say: 'Tu as un angle au centre : $D$ est sur le cercle, on ne double pas.'}
+    hints:
+      question: 'Que sais-tu de l''angle $\widehat{ACB}$ ? Et quel arc intercepte $\widehat{BDC}$ ?'
+      idea: 'Deux idées : angle droit sur un diamètre, puis angles inscrits sur le même arc $BC$.'
+      method: 'Calcule $\widehat{BAC}$ dans le triangle $ACB$, puis compare $\widehat{BDC}$ avec lui.'
+      first_line: '$[AB]$ est un diamètre, donc $\widehat{ACB} = 90°$.'
+    solution:
+      - '$[AB]$ est un diamètre, donc $\widehat{ACB} = 90°$.'
+      - '$\widehat{BAC} = 180° - 90° - <<x>>° = <<y>>°$'
+      - '$\widehat{BDC}$ et $\widehat{BAC}$ sont inscrits et interceptent l''arc $BC$.'
+      - 'Donc $\widehat{BDC} = <<y>>°$.'

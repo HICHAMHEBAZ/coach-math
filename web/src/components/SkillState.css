@@ -1,0 +1,3 @@
+.skill-state { display: inline-flex; align-items: center; gap: var(--s1); font-size: var(--fs-0); color: var(--text-2); white-space: nowrap; }
+.skill-solid { color: var(--right); }
+.skill-learning, .skill-review-due { color: var(--ink); }

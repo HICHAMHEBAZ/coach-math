@@ -1,0 +1,168 @@
+skill: 3AC-C05.2
+
+lesson:
+  idea:
+    - 'Pythagore part d''un angle droit et donne une égalité. La **réciproque** fait le chemin inverse : elle part de l''égalité et prouve l''angle droit.'
+    - 'On calcule à part le carré du plus grand côté, et à part la somme des carrés des deux autres. Puis on compare.'
+    - 'Si les deux résultats sont différents, le triangle n''est pas rectangle : sinon Pythagore donnerait l''égalité.'
+  example:
+    statement: 'Le triangle $RST$ a $RS = 9$ cm, $RT = 12$ cm et $ST = 15$ cm. Est-il rectangle ?'
+    steps:
+      - 'Le plus grand côté est $[ST]$ : $ST^2 = 225$.'
+      - '$RS^2 + RT^2 = 81 + 144 = 225$'
+      - '$ST^2 = RS^2 + RT^2$ : d''après la réciproque du théorème de Pythagore, $RST$ est rectangle en $R$.'
+  remember:
+    - 'Réciproque : si $BC^2 = AB^2 + AC^2$, alors $ABC$ est rectangle en $A$.'
+    - 'Si $[BC]$ est le plus grand côté et $BC^2 \neq AB^2 + AC^2$, alors $ABC$ n''est pas rectangle.'
+    - 'On calcule les deux membres **séparément** avant de conclure.'
+
+templates:
+  - id: 3AC-C05.2-t1
+    level: 1
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, k: {range: [1, 3]}, s: {range: [0, 1]}, e: {range: [0, 1]}, v: {choices: ['est', 'n''est pas']}}
+    constraints: ['n < m', '(e == 0 and v == "est") or (e == 1 and v != "est")']
+    derived:
+      p: '((1-s)*(m*m-n*n) + s*2*m*n)*k'
+      q: '(s*(m*m-n*n) + (1-s)*2*m*n)*k'
+      c: '(m*m+n*n)*k + e'
+    statement: 'Le triangle $ABC$ a $AB = <<p>>$ cm, $AC = <<q>>$ cm et $BC = <<c>>$ cm. Est-il rectangle ?'
+    fields:
+      - id: grand
+        label: '$BC^2 =$'
+        type: number
+        answer: 'c*c'
+        form: irreducible
+        mistakes:
+          - {when: '2*c', tag: double, say: 'Le carré d''un nombre, c''est ce nombre multiplié par lui-même.'}
+      - id: somme
+        label: '$AB^2 + AC^2 =$'
+        type: number
+        answer: 'p*p + q*q'
+        form: irreducible
+        mistakes:
+          - {when: '(p+q)**2', tag: carre-de-somme, say: 'Élève chaque longueur au carré, puis ajoute.'}
+          - {when: '2*p + 2*q', tag: double, say: 'Le carré n''est pas le double.'}
+      - id: conclusion
+        label: 'Conclusion'
+        type: choice
+        options: ['Le triangle $ABC$ est rectangle en $A$.', 'Le triangle $ABC$ n''est pas rectangle.']
+        answer: 'e'
+    hints:
+      question: 'Quel est le plus grand côté du triangle ?'
+      idea: 'Compare le carré du plus grand côté avec la somme des carrés des deux autres.'
+      method: 'Calcule $BC^2$, puis à part $AB^2 + AC^2$. Égaux ou différents ?'
+      first_line: '$BC^2 = <<c>>^2$ et $AB^2 + AC^2 = <<p>>^2 + <<q>>^2$'
+    solution:
+      - 'Le plus grand côté est $[BC]$ : $BC^2 = <<c*c>>$.'
+      - '$AB^2 + AC^2 = <<p*p>> + <<q*q>> = <<p*p+q*q>>$'
+      - 'On compare $<<c*c>>$ et $<<p*p+q*q>>$ : le triangle $ABC$ <<v>> rectangle en $A$.'
+
+  - id: 3AC-C05.2-t2
+    level: 1
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, k: {range: [1, 3]}, s: {range: [0, 1]}}
+    constraints: ['n < m']
+    derived:
+      p: '((1-s)*(m*m-n*n) + s*2*m*n)*k'
+      q: '(s*(m*m-n*n) + (1-s)*2*m*n)*k'
+      h: '(m*m+n*n)*k'
+    statement: 'Le triangle $EFG$ a $EF = <<p>>$ cm, $EG = <<q>>$ cm et $FG = <<h>>$ cm. Range les lignes pour prouver qu''il est rectangle en $E$.'
+    fields:
+      - id: preuve
+        label: 'La preuve, dans l''ordre'
+        type: order
+        options:
+          - 'On repère le plus grand côté : c''est $[FG]$.'
+          - 'D''une part, le carré de ce côté est $FG^2 = <<h*h>>$.'
+          - 'D''autre part, $EF^2 + EG^2 = <<p*p>> + <<q*q>> = <<h*h>>$.'
+          - 'On constate donc que $FG^2 = EF^2 + EG^2$.'
+          - 'D''après la réciproque du théorème de Pythagore, $EFG$ est rectangle en $E$.'
+    hints:
+      question: 'Que faut-il connaître avant de pouvoir parler d''angle droit ?'
+      idea: 'La conclusion vient toujours à la fin, après l''égalité des carrés.'
+      method: 'Commence par le plus grand côté, puis « d''une part », « d''autre part », la comparaison, la conclusion.'
+      first_line: 'La première ligne désigne le plus grand côté.'
+    solution:
+      - 'On repère le plus grand côté : $[FG]$.'
+      - 'D''une part, $FG^2 = <<h*h>>$.'
+      - 'D''autre part, $EF^2 + EG^2 = <<h*h>>$.'
+      - 'Donc $FG^2 = EF^2 + EG^2$.'
+      - 'D''après la réciproque de Pythagore, $EFG$ est rectangle en $E$.'
+
+  - id: 3AC-C05.2-t3
+    level: 2
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, k: {range: [1, 3]}, w: {range: [0, 2]}, som: {choices: ['M', 'N', 'P']}}
+    constraints: ['n < m', '(w == 0 and som == "M") or (w == 1 and som == "N") or (w == 2 and som == "P")']
+    derived:
+      p: '(m*m-n*n)*k'
+      q: '2*m*n*k'
+      h: '(m*m+n*n)*k'
+      np: '(w-1)*(w-2)/2*h + w*(2-w)*q + w*(w-1)/2*q'
+      mp: '(w-1)*(w-2)/2*q + w*(2-w)*h + w*(w-1)/2*p'
+      mn: '(w-1)*(w-2)/2*p + w*(2-w)*p + w*(w-1)/2*h'
+    statement: 'Un artisan découpe une plaque triangulaire $MNP$ avec $MN = <<mn>>$ cm, $NP = <<np>>$ cm et $MP = <<mp>>$ cm. La plaque a un angle droit. En quel sommet ?'
+    fields:
+      - id: sommet
+        label: 'Le triangle $MNP$ est'
+        type: choice
+        options: ['rectangle en $M$', 'rectangle en $N$', 'rectangle en $P$']
+        answer: 'w'
+    hints:
+      question: 'Quel est le plus grand côté de la plaque ?'
+      idea: 'L''angle droit est toujours face au plus grand côté.'
+      method: 'Vérifie l''égalité de Pythagore avec le plus grand côté, puis regarde le sommet qui n''est pas sur ce côté.'
+      first_line: 'Les carrés des côtés sont $MN^2 = <<mn*mn>>$, $NP^2 = <<np*np>>$ et $MP^2 = <<mp*mp>>$.'
+    solution:
+      - '$MN^2 = <<mn*mn>>$, $NP^2 = <<np*np>>$, $MP^2 = <<mp*mp>>$'
+      - 'Le plus grand carré vaut $<<h*h>>$ et $<<p*p>> + <<q*q>> = <<h*h>>$.'
+      - 'D''après la réciproque de Pythagore, le triangle $MNP$ est rectangle en $<<som>>$, le sommet opposé au côté de $<<h>>$ cm.'
+
+  - id: 3AC-C05.2-t4
+    level: 3
+    params: {k: {range: [1, 5]}, f: {range: [0, 1]}, s: {range: [0, 1]}, e: {range: [0, 1]}, v: {choices: ['est', 'n''est pas']}}
+    constraints: ['(e == 0 and v == "est") or (e == 1 and v != "est")']
+    derived:
+      p: '((1-s)*(3+6*f) + s*(4+8*f))*k'
+      q: '(s*(3+6*f) + (1-s)*(4+8*f))*k'
+      h: '(5+10*f)*k'
+      d: '(12-4*f)*k'
+      g: '(13+4*f)*k + e'
+      co: '(h*h + d*d - g*g)/(2*h*d)'
+      si: 'sqrt(1 - co*co)'
+      dx: 'q + d*(co*(-q) + si*p)/h'
+      dy: 'd*(co*p + si*q)/h'
+    statement: 'Un terrain $ABCD$ est formé de deux triangles. $ABC$ est rectangle en $B$ avec $AB = <<p>>$ m et $BC = <<q>>$ m. De plus $CD = <<d>>$ m et $AD = <<g>>$ m. Calcule $AC$, puis dis si $ACD$ est rectangle.'
+    figure:
+      points: {B: [0, 0], A: [0, 'p'], C: ['q', 0], D: ['dx', 'dy']}
+      segments:
+        - {from: A, to: B, label: '$<<p>>$'}
+        - {from: B, to: C, label: '$<<q>>$'}
+        - {from: C, to: D, label: '$<<d>>$'}
+        - {from: D, to: A, label: '$<<g>>$'}
+        - {from: A, to: C, style: dashed}
+      right_angles: [[A, B, C]]
+      alt: 'Quadrilatère ABCD partagé par la diagonale AC, avec un angle droit en B. AB = <<p>> m, BC = <<q>> m, CD = <<d>> m, AD = <<g>> m.'
+    fields:
+      - id: ac
+        label: '$AC =$'
+        type: number
+        answer: 'h'
+        form: irreducible
+        unit: 'm'
+        mistakes:
+          - {when: 'p + q', tag: longueurs-ajoutees, say: 'Ce sont les **carrés** qui s''ajoutent.'}
+          - {when: 'p*p + q*q', tag: racine-oubliee, say: 'Tu as trouvé $AC^2$. Il reste une étape.'}
+      - id: conclusion
+        label: 'Le triangle $ACD$'
+        type: choice
+        options: ['est rectangle en $C$', 'n''est pas rectangle']
+        answer: 'e'
+    hints:
+      question: 'Quel triangle donne la longueur $AC$ ?'
+      idea: 'D''abord Pythagore dans $ABC$, ensuite la réciproque dans $ACD$.'
+      method: 'Calcule $AC$, puis compare $AD^2$ avec $AC^2 + CD^2$.'
+      first_line: '$AC^2 = AB^2 + BC^2 = <<p>>^2 + <<q>>^2$'
+    solution:
+      - '$ABC$ est rectangle en $B$ : $AC^2 = <<p*p>> + <<q*q>> = <<h*h>>$, donc $AC = <<h>>$ m.'
+      - '$AD^2 = <<g*g>>$'
+      - '$AC^2 + CD^2 = <<h*h>> + <<d*d>> = <<h*h+d*d>>$'
+      - 'On compare $<<g*g>>$ et $<<h*h+d*d>>$ : le triangle $ACD$ <<v>> rectangle en $C$.'

@@ -1,0 +1,25 @@
+.row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 200px; align-items: flex-start; }
+.skill-link { display: inline-flex; align-items: center; min-height: 28px; color: var(--text); font-weight: 500; text-decoration-color: var(--line); }
+.h-row { font-size: var(--fs-1); }
+.ok { color: var(--right); font-weight: 500; }
+.steps { list-style: decimal; padding-left: var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
+.steps:empty { display: none; }
+.remember { padding-left: var(--s5); display: flex; flex-direction: column; gap: var(--s2); }
+.pick { display: flex; align-items: center; gap: var(--s3); min-height: var(--target); padding: var(--s2) var(--s3); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-control); cursor: pointer; font-weight: 400; }
+.pick:has(:checked) { border-color: var(--action); background: var(--right-tint); }
+.pick > span { min-width: 0; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.pairs-column { list-style: none; display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.pair { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 64px; padding: var(--s2); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-control); cursor: pointer; min-width: 0; }
+.pair > span:first-child { max-width: 100%; }
+.pair[aria-pressed='true'] { border: 2px solid var(--action); background: var(--right-tint); }
+.pair[data-paired] { border-color: var(--ink); }
+.pair-number { font-size: var(--fs-0); color: var(--ink); }
+.cost { font-variant-numeric: tabular-nums; }
+.field { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.preview { padding: var(--s3); border: 1px dashed var(--line); border-radius: var(--r-control); min-height: var(--target); }
+.file-pick { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.file-input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+.darija { font-size: var(--fs-2); align-self: stretch; }
+.heard { align-self: stretch; padding-top: var(--s2); }
+.not-heard { color: var(--wrong); font-weight: 500; }

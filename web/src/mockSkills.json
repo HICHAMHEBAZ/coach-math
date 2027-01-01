@@ -1,0 +1,315 @@
+{
+ "chapters": [
+  {
+   "id": "C01",
+   "title": "Développement et factorisation"
+  },
+  {
+   "id": "C02",
+   "title": "Puissances"
+  },
+  {
+   "id": "C03",
+   "title": "Racines carrées"
+  },
+  {
+   "id": "C04",
+   "title": "Théorème de Thalès"
+  },
+  {
+   "id": "C05",
+   "title": "Théorème de Pythagore"
+  },
+  {
+   "id": "C06",
+   "title": "Ordre et opérations"
+  },
+  {
+   "id": "C07",
+   "title": "Trigonométrie"
+  },
+  {
+   "id": "C08",
+   "title": "Angles inscrits"
+  },
+  {
+   "id": "C09",
+   "title": "Triangles isométriques et semblables"
+  },
+  {
+   "id": "BASES",
+   "title": "Bases des années précédentes"
+  }
+ ],
+ "skills": [
+  {
+   "id": "1AC-F01",
+   "title": "Priorités et parenthèses",
+   "chapter": "BASES",
+   "prerequisites": []
+  },
+  {
+   "id": "1AC-F02",
+   "title": "Nombres relatifs",
+   "chapter": "BASES",
+   "prerequisites": [
+    "1AC-F01"
+   ]
+  },
+  {
+   "id": "1AC-F03",
+   "title": "Fractions",
+   "chapter": "BASES",
+   "prerequisites": [
+    "1AC-F01"
+   ]
+  },
+  {
+   "id": "1AC-F04",
+   "title": "Proportionnalité",
+   "chapter": "BASES",
+   "prerequisites": [
+    "1AC-F03"
+   ]
+  },
+  {
+   "id": "1AC-F07",
+   "title": "Angles et triangles",
+   "chapter": "BASES",
+   "prerequisites": []
+  },
+  {
+   "id": "2AC-F01",
+   "title": "Nombres rationnels",
+   "chapter": "BASES",
+   "prerequisites": [
+    "1AC-F02",
+    "1AC-F03"
+   ]
+  },
+  {
+   "id": "2AC-F02",
+   "title": "Puissances, premiers calculs",
+   "chapter": "BASES",
+   "prerequisites": [
+    "2AC-F01"
+   ]
+  },
+  {
+   "id": "2AC-F03",
+   "title": "Calcul littéral",
+   "chapter": "BASES",
+   "prerequisites": [
+    "2AC-F01"
+   ]
+  },
+  {
+   "id": "2AC-F04",
+   "title": "Équations simples",
+   "chapter": "BASES",
+   "prerequisites": [
+    "2AC-F03"
+   ]
+  },
+  {
+   "id": "2AC-F05",
+   "title": "Ordre et opérations",
+   "chapter": "BASES",
+   "prerequisites": [
+    "2AC-F01"
+   ]
+  },
+  {
+   "id": "2AC-F06",
+   "title": "Pythagore, première approche",
+   "chapter": "BASES",
+   "prerequisites": [
+    "2AC-F02",
+    "1AC-F07"
+   ]
+  },
+  {
+   "id": "2AC-F08",
+   "title": "Parallèles dans un triangle",
+   "chapter": "BASES",
+   "prerequisites": [
+    "1AC-F04",
+    "1AC-F07"
+   ]
+  },
+  {
+   "id": "3AC-C01.1",
+   "title": "Développer un produit de deux parenthèses",
+   "chapter": "C01",
+   "prerequisites": [
+    "2AC-F03"
+   ]
+  },
+  {
+   "id": "3AC-C01.2",
+   "title": "Développer avec les identités remarquables",
+   "chapter": "C01",
+   "prerequisites": [
+    "3AC-C01.1"
+   ]
+  },
+  {
+   "id": "3AC-C01.3",
+   "title": "Factoriser par un facteur commun",
+   "chapter": "C01",
+   "prerequisites": [
+    "3AC-C01.1"
+   ]
+  },
+  {
+   "id": "3AC-C01.4",
+   "title": "Factoriser avec les identités remarquables",
+   "chapter": "C01",
+   "prerequisites": [
+    "3AC-C01.2",
+    "3AC-C01.3"
+   ]
+  },
+  {
+   "id": "3AC-C02.1",
+   "title": "Règles des puissances",
+   "chapter": "C02",
+   "prerequisites": [
+    "2AC-F02"
+   ]
+  },
+  {
+   "id": "3AC-C02.2",
+   "title": "Écriture scientifique",
+   "chapter": "C02",
+   "prerequisites": [
+    "3AC-C02.1"
+   ]
+  },
+  {
+   "id": "3AC-C03.1",
+   "title": "Racine carrée : sens et simplification",
+   "chapter": "C03",
+   "prerequisites": [
+    "2AC-F02"
+   ]
+  },
+  {
+   "id": "3AC-C03.2",
+   "title": "Produits et quotients de racines",
+   "chapter": "C03",
+   "prerequisites": [
+    "3AC-C03.1"
+   ]
+  },
+  {
+   "id": "3AC-C03.3",
+   "title": "Rendre un dénominateur rationnel",
+   "chapter": "C03",
+   "prerequisites": [
+    "3AC-C03.2",
+    "3AC-C01.2"
+   ]
+  },
+  {
+   "id": "3AC-C04.1",
+   "title": "Thalès : calculer une longueur",
+   "chapter": "C04",
+   "prerequisites": [
+    "2AC-F08",
+    "2AC-F04"
+   ]
+  },
+  {
+   "id": "3AC-C04.2",
+   "title": "Réciproque de Thalès",
+   "chapter": "C04",
+   "prerequisites": [
+    "3AC-C04.1"
+   ]
+  },
+  {
+   "id": "3AC-C05.1",
+   "title": "Pythagore : calculer une longueur",
+   "chapter": "C05",
+   "prerequisites": [
+    "2AC-F06",
+    "3AC-C03.1"
+   ]
+  },
+  {
+   "id": "3AC-C05.2",
+   "title": "Réciproque de Pythagore",
+   "chapter": "C05",
+   "prerequisites": [
+    "3AC-C05.1"
+   ]
+  },
+  {
+   "id": "3AC-C06.1",
+   "title": "Comparer des nombres",
+   "chapter": "C06",
+   "prerequisites": [
+    "2AC-F05",
+    "3AC-C03.1"
+   ]
+  },
+  {
+   "id": "3AC-C06.2",
+   "title": "Ordre, somme et produit",
+   "chapter": "C06",
+   "prerequisites": [
+    "2AC-F05"
+   ]
+  },
+  {
+   "id": "3AC-C06.3",
+   "title": "Encadrer une expression",
+   "chapter": "C06",
+   "prerequisites": [
+    "3AC-C06.2"
+   ]
+  },
+  {
+   "id": "3AC-C07.1",
+   "title": "Cosinus, sinus, tangente",
+   "chapter": "C07",
+   "prerequisites": [
+    "3AC-C05.1"
+   ]
+  },
+  {
+   "id": "3AC-C07.2",
+   "title": "Relations trigonométriques",
+   "chapter": "C07",
+   "prerequisites": [
+    "3AC-C07.1"
+   ]
+  },
+  {
+   "id": "3AC-C08.1",
+   "title": "Angles inscrits et angles au centre",
+   "chapter": "C08",
+   "prerequisites": [
+    "1AC-F07"
+   ]
+  },
+  {
+   "id": "3AC-C09.1",
+   "title": "Triangles isométriques",
+   "chapter": "C09",
+   "prerequisites": [
+    "1AC-F07"
+   ]
+  },
+  {
+   "id": "3AC-C09.2",
+   "title": "Triangles semblables",
+   "chapter": "C09",
+   "prerequisites": [
+    "3AC-C04.1",
+    "3AC-C09.1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+skill: 2AC-F01
+
+lesson:
+  idea:
+    - 'Un nombre rationnel est un quotient de deux entiers, avec un dénominateur différent de zéro. Il a un signe, comme les nombres relatifs.'
+    - 'On calcule avec les règles des fractions, et avec les règles des signes des nombres relatifs en même temps.'
+  example:
+    statement: 'Calcule $\frac{-5}{6} + \frac{1}{3}$.'
+    steps:
+      - '$\frac{1}{3} = \frac{2}{6}$'
+      - '$\frac{-5}{6} + \frac{2}{6} = \frac{-3}{6}$'
+      - 'On simplifie : $\frac{-3}{6} = -\frac{1}{2}$.'
+  remember:
+    - '$\frac{-a}{b} = \frac{a}{-b} = -\frac{a}{b}$ (avec $b \neq 0$).'
+    - 'Pour ajouter, on réduit au même dénominateur, puis on ajoute les numérateurs avec leurs signes.'
+
+templates:
+  - id: 2AC-F01-t1
+    level: 1
+    params: {a: {range: [1, 7]}, b: {range: [2, 7]}, k: {range: [2, 4]}, c: {range: [1, 17]}}
+    constraints: ['gcd(a, b) == 1', 'gcd(c, b*k) == 1', 'c != a*k*k', 'c < 2*b*k']
+    derived: {d: 'b*k', n: 'c - a*k'}
+    statement: 'Calcule et simplifie : $\frac{-<<a>>}{<<b>>} + \frac{<<c>>}{<<d>>}$'
+    fields:
+      - id: r
+        label: 'Résultat simplifié'
+        type: number
+        answer: 'Rational(c - a*k, b*k)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(c - a, b + b*k)', tag: ajoute-denominateurs, say: 'On n''ajoute pas les dénominateurs : réduis d''abord au même dénominateur.'}
+          - {when: 'Rational(c - a, b*k)', tag: numerateur-oublie, say: 'En changeant le dénominateur, multiplie aussi le numérateur.'}
+          - {when: 'Rational(c + a*k, b*k)', tag: signe, say: 'La première fraction est négative : garde son signe dans l''addition.'}
+    hints:
+      question: 'Quel dénominateur commun peux-tu choisir, et quel est le signe de chaque fraction ?'
+      idea: '$<<d>>$ est un multiple de $<<b>>$ : il peut servir de dénominateur commun.'
+      method: 'Écris la première fraction sur $<<d>>$, ajoute les numérateurs avec leurs signes, puis simplifie.'
+      first_line: '$\frac{-<<a>>}{<<b>>} = \frac{-<<a*k>>}{<<d>>}$'
+    solution:
+      - 'Même dénominateur : $\frac{-<<a>>}{<<b>>} = \frac{-<<a*k>>}{<<d>>}$'
+      - '$\frac{-<<a*k>>}{<<d>>} + \frac{<<c>>}{<<d>>} = \frac{<<n>>}{<<d>>}$'
+      - 'Sous forme simplifiée, le résultat est $<<Rational(n, d)>>$.'
+
+  - id: 2AC-F01-t2
+    level: 2
+    params: {a: {range: [1, 6]}, b: {range: [2, 7]}, c: {range: [2, 4]}, d: {range: [1, 7]}, e: {range: [2, 7]}}
+    constraints: ['a < b', 'gcd(a, b) == 1', 'gcd(d, e) == 1', 'Rational((c*b - a)*d, b*e) != Rational(a, b)', 'Rational((c*b - a)*d, b*e) != c', 'Rational((c*b - a)*d, b*e) != b']
+    derived: {m: 'a - c*b'}
+    statement: 'Calcule et simplifie : $\left(\frac{<<a>>}{<<b>>} - <<c>>\right) \times \left(-\frac{<<d>>}{<<e>>}\right)$'
+    fields:
+      - id: r
+        label: 'Résultat simplifié'
+        type: number
+        answer: 'Rational(c*b - a, b) * Rational(d, e)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(a - c*b, b) * Rational(d, e)', tag: regle-des-signes, say: 'Regarde le signe de chaque facteur : deux facteurs de même signe donnent un produit positif.'}
+          - {when: 'Rational(c - a, b) * Rational(d, e)', tag: entier-en-fraction, say: 'Pour écrire $<<c>>$ sur $<<b>>$, il faut multiplier : $<<c>> = \frac{<<c*b>>}{<<b>>}$.'}
+          - {when: 'Rational(a, b) + c*Rational(d, e)', tag: parentheses, say: 'Calcule d''abord toute la première parenthèse, puis multiplie.'}
+    hints:
+      question: 'Quel est le signe de la première parenthèse ? Et celui de la deuxième ?'
+      idea: 'La parenthèse d''abord : écris $<<c>>$ comme une fraction de dénominateur $<<b>>$.'
+      method: 'Calcule la différence, puis multiplie les numérateurs entre eux et les dénominateurs entre eux, en appliquant la règle des signes.'
+      first_line: '$\frac{<<a>>}{<<b>>} - <<c>> = \frac{<<a>> - <<c*b>>}{<<b>>}$'
+    solution:
+      - '$\frac{<<a>>}{<<b>>} - <<c>> = \frac{<<a>> - <<c*b>>}{<<b>>} = \frac{<<m>>}{<<b>>}$'
+      - 'Les deux facteurs sont négatifs, donc le produit est positif.'
+      - '$\frac{<<-m>>}{<<b>>} \times \frac{<<d>>}{<<e>>} = \frac{<<-m*d>>}{<<b*e>>}$'
+      - 'Sous forme simplifiée, le résultat est $<<Rational(-m*d, b*e)>>$.'

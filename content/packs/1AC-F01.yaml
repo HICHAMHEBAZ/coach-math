@@ -1,0 +1,65 @@
+skill: 1AC-F01
+
+lesson:
+  idea:
+    - 'Pour que tout le monde trouve le même résultat, on calcule toujours dans le même ordre.'
+    - 'Une multiplication est une addition répétée : $3 \times 4$ veut dire $4+4+4$. C''est un seul bloc, on le calcule avant d''ajouter.'
+  example:
+    statement: 'Calcule $5 + 2 \times (9 - 3)$.'
+    steps:
+      - 'La parenthèse d''abord : $9 - 3 = 6$.'
+      - 'Puis la multiplication : $2 \times 6 = 12$.'
+      - 'Enfin l''addition : $5 + 12 = 17$.'
+  remember:
+    - 'On calcule d''abord les parenthèses, puis les multiplications et divisions, puis les additions et soustractions.'
+    - 'Quand il reste seulement des $+$ et des $-$ (ou des $\times$ et des $:$), on calcule de gauche à droite.'
+
+templates:
+  - id: 1AC-F01-t1
+    level: 1
+    params: {a: {range: [2, 12]}, b: {range: [2, 9]}, c: {range: [2, 9]}}
+    constraints: ['b + c != b*c']
+    statement: 'Calcule : $<<a>> + <<b>> \times <<c>>$'
+    fields:
+      - id: r
+        label: 'Résultat'
+        type: number
+        answer: 'a + b*c'
+        form: irreducible
+        mistakes:
+          - {when: '(a+b)*c', tag: priorite, say: 'Tu as fait l''addition en premier. La multiplication passe avant.'}
+          - {when: 'a + b + c', tag: signe-operation, say: 'Regarde bien l''opération entre $<<b>>$ et $<<c>>$ : c''est une multiplication.'}
+    hints:
+      question: 'Quelles opérations vois-tu, et laquelle est prioritaire ?'
+      idea: 'La multiplication se calcule avant l''addition.'
+      method: 'Calcule d''abord $<<b>> \times <<c>>$, puis ajoute le nombre qui reste.'
+      first_line: '$<<a>> + <<b>> \times <<c>> = <<a>> + <<b*c>>$'
+    solution:
+      - 'La multiplication est prioritaire : $<<b>> \times <<c>> = <<b*c>>$.'
+      - '$<<a>> + <<b>> \times <<c>> = <<a>> + <<b*c>>$'
+      - '$<<a>> + <<b>> \times <<c>> = <<a + b*c>>$'
+
+  - id: 1AC-F01-t2
+    level: 2
+    params: {a: {range: [2, 9]}, b: {range: [2, 9]}, c: {range: [2, 6]}, q: {range: [2, 9]}, e: {range: [2, 6]}}
+    constraints: ['(a+b)*c > q', 'q != e']
+    derived: {d: 'q*e', s: 'a+b'}
+    statement: 'Calcule : $(<<a>> + <<b>>) \times <<c>> - <<d>> : <<e>>$'
+    fields:
+      - id: r
+        label: 'Résultat'
+        type: number
+        answer: '(a+b)*c - q'
+        form: irreducible
+        mistakes:
+          - {when: 'a + b*c - q', tag: parentheses, say: 'La parenthèse se calcule en premier : c''est toute la somme qui est multipliée.'}
+          - {when: 'Rational((a+b)*c - d, e)', tag: gauche-droite, say: 'La division ne porte que sur $<<d>>$, et elle se fait avant la soustraction.'}
+    hints:
+      question: 'Qu''est-ce qu''il faut calculer en premier dans cette expression ?'
+      idea: 'D''abord la parenthèse, ensuite la multiplication et la division, à la fin la soustraction.'
+      method: 'Remplace la parenthèse par sa valeur, calcule le produit et le quotient séparément, puis soustrais.'
+      first_line: '$(<<a>> + <<b>>) \times <<c>> - <<d>> : <<e>> = <<s>> \times <<c>> - <<d>> : <<e>>$'
+    solution:
+      - 'Parenthèse : $<<a>> + <<b>> = <<s>>$.'
+      - 'Produit et quotient : $<<s>> \times <<c>> = <<s*c>>$ et $<<d>> : <<e>> = <<q>>$.'
+      - 'Soustraction : $<<s*c>> - <<q>> = <<s*c - q>>$.'

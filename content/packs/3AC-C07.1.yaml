@@ -1,0 +1,201 @@
+skill: 3AC-C07.1
+
+lesson:
+  idea:
+    - 'Dans un triangle rectangle, chaque angle aigu a un côté **adjacent** (il touche l''angle) et un côté **opposé** (en face). Le troisième est l''hypoténuse.'
+    - 'Deux triangles rectangles qui ont le même angle aigu sont des agrandissements l''un de l''autre : les rapports de leurs côtés ne changent pas.'
+    - 'Ces rapports ne dépendent donc que de l''angle : on les appelle cosinus, sinus et tangente.'
+  example:
+    statement: 'Le triangle $ABC$ est rectangle en $A$ avec $AB = 4$, $AC = 3$ et $BC = 5$. Calcule les rapports de l''angle $\widehat{B}$.'
+    steps:
+      - 'Pour $\widehat{B}$ : côté adjacent $[AB]$, côté opposé $[AC]$, hypoténuse $[BC]$.'
+      - '$\cos\widehat{B} = \frac{4}{5}$ et $\sin\widehat{B} = \frac{3}{5}$'
+      - '$\tan\widehat{B} = \frac{3}{4}$'
+  remember:
+    - '$\cos = \frac{\text{adjacent}}{\text{hypoténuse}}$ (dans un triangle rectangle, pour un angle aigu).'
+    - '$\sin = \frac{\text{opposé}}{\text{hypoténuse}}$'
+    - '$\tan = \frac{\text{opposé}}{\text{adjacent}}$'
+    - 'Pour un angle aigu, le cosinus et le sinus sont compris entre $0$ et $1$.'
+
+templates:
+  - id: 3AC-C07.1-t1
+    level: 1
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, k: {range: [2, 4]}, s: {range: [0, 1]}}
+    constraints: ['n < m']
+    derived:
+      p: '((1-s)*(m*m-n*n) + s*2*m*n)*k'
+      q: '(s*(m*m-n*n) + (1-s)*2*m*n)*k'
+      h: '(m*m+n*n)*k'
+    statement: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = <<p>>$, $AC = <<q>>$ et $BC = <<h>>$ (en cm). Donne $\cos\widehat{B}$ et $\sin\widehat{B}$ en fractions irréductibles.'
+    figure:
+      points: {A: [0, 0], B: ['p', 0], C: [0, 'q']}
+      segments:
+        - {from: A, to: B, label: '$<<p>>$'}
+        - {from: B, to: C, label: '$<<h>>$'}
+        - {from: C, to: A, label: '$<<q>>$'}
+      right_angles: [[B, A, C]]
+      angles: [{at: [A, B, C]}]
+      alt: 'Triangle ABC rectangle en A, AB = <<p>> cm, AC = <<q>> cm, BC = <<h>> cm, avec l''angle en B marqué.'
+    fields:
+      - id: cos
+        label: '$\cos\widehat{B} =$'
+        type: number
+        answer: 'Rational(p, h)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(q, h)', tag: sinus, say: 'Tu as pris le côté **opposé** à $B$. Le cosinus utilise le côté adjacent.'}
+          - {when: 'Rational(h, p)', tag: rapport-inverse, say: 'Un cosinus est plus petit que $1$ : l''hypoténuse va en bas.'}
+          - {when: 'Rational(p, q)', tag: hypotenuse, say: 'Le cosinus se calcule avec l''hypoténuse en bas.'}
+      - id: sin
+        label: '$\sin\widehat{B} =$'
+        type: number
+        answer: 'Rational(q, h)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(p, h)', tag: cosinus, say: 'Tu as pris le côté **adjacent** à $B$. Le sinus utilise le côté opposé.'}
+          - {when: 'Rational(h, q)', tag: rapport-inverse, say: 'Un sinus est plus petit que $1$ : l''hypoténuse va en bas.'}
+          - {when: 'Rational(q, p)', tag: tangente, say: 'Tu as calculé opposé sur adjacent : ce n''est pas le sinus.'}
+    hints:
+      question: 'Pour l''angle en $B$, quel côté est en face et quel côté le touche ?'
+      idea: 'Cosinus : adjacent sur hypoténuse. Sinus : opposé sur hypoténuse.'
+      method: 'Nomme les trois côtés vus depuis $B$, écris les deux rapports, puis simplifie.'
+      first_line: 'Vu depuis $B$ : $[AB]$ est adjacent, $[AC]$ est opposé, $[BC]$ est l''hypoténuse.'
+    solution:
+      - '$\cos\widehat{B} = \frac{AB}{BC}$ et $\sin\widehat{B} = \frac{AC}{BC}$'
+      - '$\cos\widehat{B} = \frac{<<p>>}{<<h>>} = <<Rational(p, h)>>$'
+      - '$\sin\widehat{B} = \frac{<<q>>}{<<h>>} = <<Rational(q, h)>>$'
+
+  - id: 3AC-C07.1-t2
+    level: 1
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, k: {range: [2, 4]}, s: {range: [0, 1]}}
+    constraints: ['n < m']
+    derived:
+      p: '((1-s)*(m*m-n*n) + s*2*m*n)*k'
+      q: '(s*(m*m-n*n) + (1-s)*2*m*n)*k'
+      h: '(m*m+n*n)*k'
+    statement: 'Le triangle $RST$ est rectangle en $R$, avec $RS = <<p>>$, $RT = <<q>>$ et $ST = <<h>>$ (en cm). Donne $\tan\widehat{T}$ et $\cos\widehat{T}$ en fractions irréductibles.'
+    figure:
+      points: {R: [0, 0], S: ['p', 0], T: [0, 'q']}
+      segments:
+        - {from: R, to: S, label: '$<<p>>$'}
+        - {from: S, to: T, label: '$<<h>>$'}
+        - {from: T, to: R, label: '$<<q>>$'}
+      right_angles: [[S, R, T]]
+      angles: [{at: [R, T, S]}]
+      alt: 'Triangle RST rectangle en R, RS = <<p>> cm, RT = <<q>> cm, ST = <<h>> cm, avec l''angle en T marqué.'
+    fields:
+      - id: tan
+        label: '$\tan\widehat{T} =$'
+        type: number
+        answer: 'Rational(p, q)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(q, p)', tag: rapport-inverse, say: 'La tangente, c''est opposé sur adjacent. Regarde quel côté touche $T$.'}
+          - {when: 'Rational(p, h)', tag: sinus, say: 'La tangente n''utilise pas l''hypoténuse.'}
+      - id: cos
+        label: '$\cos\widehat{T} =$'
+        type: number
+        answer: 'Rational(q, h)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(p, h)', tag: sinus, say: 'Tu as pris le côté **opposé** à $T$. Le cosinus utilise le côté adjacent.'}
+          - {when: 'Rational(h, q)', tag: rapport-inverse, say: 'Un cosinus est plus petit que $1$ : l''hypoténuse va en bas.'}
+    hints:
+      question: 'Pour l''angle en $T$, quel côté est en face et quel côté le touche ?'
+      idea: 'Tangente : opposé sur adjacent. Cosinus : adjacent sur hypoténuse.'
+      method: 'Nomme les trois côtés vus depuis $T$, écris les deux rapports, puis simplifie.'
+      first_line: 'Vu depuis $T$ : $[RS]$ est opposé, $[RT]$ est adjacent, $[ST]$ est l''hypoténuse.'
+    solution:
+      - '$\tan\widehat{T} = \frac{RS}{RT}$ et $\cos\widehat{T} = \frac{RT}{ST}$'
+      - '$\tan\widehat{T} = \frac{<<p>>}{<<q>>} = <<Rational(p, q)>>$'
+      - '$\cos\widehat{T} = \frac{<<q>>}{<<h>>} = <<Rational(q, h)>>$'
+
+  - id: 3AC-C07.1-t3
+    level: 2
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, j: {range: [2, 5]}, s: {range: [0, 1]}}
+    constraints: ['n < m']
+    derived:
+      p: '(1-s)*(m*m-n*n) + s*2*m*n'
+      q: 's*(m*m-n*n) + (1-s)*2*m*n'
+      h: 'm*m+n*n'
+      big: 'h*j'
+      ab: 'p*j'
+      ac: 'q*j'
+    statement: 'Le triangle $ABC$ est rectangle en $A$, avec $BC = <<big>>$ cm et $\cos\widehat{B} = <<Rational(p, h)>>$. Calcule $AB$, puis $AC$.'
+    fields:
+      - id: ab
+        label: '$AB =$'
+        type: number
+        answer: 'ab'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'Rational(big*h, p)', tag: operation-inverse, say: '$[AB]$ est plus court que l''hypoténuse : multiplie $BC$ par le cosinus.'}
+          - {when: 'ac', tag: mauvais-cote, say: 'Le cosinus de $B$ donne le côté qui **touche** $B$.'}
+      - id: ac
+        label: '$AC =$'
+        type: number
+        answer: 'ac'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'big - ab', tag: longueurs-soustraites, say: 'Avec Pythagore, on soustrait les **carrés**.'}
+          - {when: 'big**2 - ab**2', tag: racine-oubliee, say: 'Tu as trouvé $AC^2$. Il reste une étape.'}
+    hints:
+      question: 'Quel côté apparaît avec $BC$ dans le cosinus de $\widehat{B}$ ?'
+      idea: '$\cos\widehat{B} = \frac{AB}{BC}$, puis Pythagore donne le troisième côté.'
+      method: 'Écris $AB = BC \times \cos\widehat{B}$. Ensuite $AC^2 = BC^2 - AB^2$.'
+      first_line: '$\frac{AB}{<<big>>} = <<Rational(p, h)>>$'
+    solution:
+      - '$AB = BC \times \cos\widehat{B} = <<big>> \times <<Rational(p, h)>> = <<ab>>$ cm'
+      - '$AC^2 = <<big>>^2 - <<ab>>^2 = <<ac**2>>$'
+      - '$AC = <<ac>>$ cm'
+
+  - id: 3AC-C07.1-t4
+    level: 3
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, j: {range: [1, 4]}, s: {range: [0, 1]}}
+    constraints: ['n < m']
+    derived:
+      p: '(1-s)*(m*m-n*n) + s*2*m*n'
+      q: 's*(m*m-n*n) + (1-s)*2*m*n'
+      h: 'm*m+n*n'
+      d: 'q*j'
+      haut: 'p*j'
+      cab: 'h*j'
+    statement: 'Un câble relie le sommet $S$ d''un poteau vertical $[SP]$ au point $C$ du sol horizontal, avec $PC = <<d>>$ m. La tangente de l''angle $\widehat{PCS}$ vaut $<<Rational(p, q)>>$. Calcule la hauteur du poteau, puis la longueur du câble.'
+    figure:
+      points: {P: [0, 0], C: ['d', 0], S: [0, 'haut']}
+      segments:
+        - {from: P, to: C, label: '$<<d>>$'}
+        - {from: C, to: S, style: dashed}
+        - {from: S, to: P}
+      right_angles: [[S, P, C]]
+      angles: [{at: [P, C, S]}]
+      alt: 'Triangle PCS rectangle en P : PS est le poteau, CS le câble, PC = <<d>> m sur le sol.'
+    fields:
+      - id: hauteur
+        label: '$PS =$'
+        type: number
+        answer: 'haut'
+        form: irreducible
+        unit: 'm'
+        mistakes:
+          - {when: 'Rational(d*q, p)', tag: rapport-inverse, say: 'La tangente est opposé sur adjacent : ici $\frac{PS}{PC}$.'}
+      - id: cable
+        label: '$CS =$'
+        type: number
+        answer: 'cab'
+        form: irreducible
+        unit: 'm'
+        mistakes:
+          - {when: 'd + haut', tag: longueurs-ajoutees, say: 'Ce sont les **carrés** qui s''ajoutent.'}
+          - {when: 'd**2 + haut**2', tag: racine-oubliee, say: 'Tu as trouvé $CS^2$. Il reste une étape.'}
+    hints:
+      question: 'Vus depuis $C$, quels côtés sont $[PS]$ et $[PC]$ ?'
+      idea: 'La tangente relie la hauteur et la distance au sol ; Pythagore donne ensuite le câble.'
+      method: 'Écris $PS = PC \times \tan\widehat{PCS}$, puis applique Pythagore dans $PCS$.'
+      first_line: '$\frac{PS}{<<d>>} = <<Rational(p, q)>>$'
+    solution:
+      - '$PS = <<d>> \times <<Rational(p, q)>> = <<haut>>$ m'
+      - '$CS^2 = <<d>>^2 + <<haut>>^2 = <<cab**2>>$'
+      - '$CS = <<cab>>$ m'

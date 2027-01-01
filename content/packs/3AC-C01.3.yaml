@@ -1,0 +1,130 @@
+skill: 3AC-C01.3
+
+lesson:
+  idea:
+    - 'Factoriser, c''est l''inverse de développer : on transforme une somme en un produit.'
+    - 'Si le même facteur $k$ est dans tous les termes, on l''écrit une seule fois devant une parenthèse, car $ka+kb$ est exactement ce que donne $k(a+b)$.'
+    - 'Le facteur commun peut être un nombre, une lettre ou une parenthèse entière. Pour vérifier, développe ton résultat.'
+  example:
+    statement: 'Factorise $(x+2)(3x-1) + (x+2)(x+5)$.'
+    steps:
+      - 'Le facteur commun est la parenthèse $(x+2)$.'
+      - '$(x+2)[(3x-1)+(x+5)]$'
+      - '$(x+2)(4x+4)$, puis $4(x+2)(x+1)$.'
+  remember:
+    - '$ka + kb = k(a+b)$ et $ka - kb = k(a-b)$'
+    - 'Quand un terme est le facteur commun seul, il reste $1$ : $ka + k = k(a+1)$.'
+    - 'Avec une soustraction, change les signes dans la seconde parenthèse.'
+
+templates:
+  - id: 3AC-C01.3-t1
+    level: 1
+    params: {k: {range: [2, 9]}, a: {range: [2, 7]}, b: {choices: [-9, -7, -5, -3, -2, 2, 3, 5, 7, 9]}}
+    constraints: ['gcd(a, b) == 1']
+    statement: 'Factorise au maximum $E = <<k*a>>x <<signed(k*b)>>$ : écris $E = k \times (\ldots)$ avec le plus grand nombre $k$ possible.'
+    fields:
+      - id: k
+        label: 'Nombre $k$'
+        type: number
+        answer: 'k'
+        mistakes:
+          - {when: '1', tag: aucun-facteur, say: 'Cherche un nombre plus grand qui divise les deux termes.'}
+          - {when: 'k*a', tag: facteur-d-un-seul-terme, say: 'Le nombre doit diviser les **deux** termes, pas un seul.'}
+      - id: p
+        label: 'Ce qui reste dans la parenthèse'
+        type: expression
+        answer: 'a*x + b'
+        form: expanded
+        mistakes:
+          - {when: 'a*x + k*b', tag: terme-non-divise, say: 'Le second terme aussi doit être divisé par $k$.'}
+          - {when: 'a*x - b', tag: signe, say: 'Vérifie le signe du second terme : développe pour contrôler.'}
+    hints:
+      question: 'Quel est le plus grand nombre qui divise à la fois $<<k*a>>$ et $<<abs(k*b)>>$ ?'
+      idea: 'Écris chaque terme comme un produit contenant ce nombre.'
+      method: 'Trouve $k$, puis divise chaque terme par $k$ pour remplir la parenthèse. Développe pour vérifier.'
+      first_line: 'Les diviseurs communs de $<<k*a>>$ et $<<abs(k*b)>>$ sont à chercher : prends le plus grand.'
+    solution:
+      - 'Le plus grand diviseur commun de $<<k*a>>$ et $<<abs(k*b)>>$ est $<<k>>$.'
+      - '$<<k*a>>x = <<k>> \times <<a>>x$ et $<<k*abs(b)>> = <<k>> \times <<abs(b)>>$'
+      - '$E = <<k>>(<<a>>x <<signed(b)>>)$'
+
+  - id: 3AC-C01.3-t2
+    level: 1
+    params: {k: {range: [2, 7]}, a: {range: [2, 5]}, b: {choices: [-7, -5, -3, -2, 2, 3, 5, 7]}}
+    constraints: ['gcd(a, b) == 1']
+    statement: 'Factorise au maximum $E = <<k*a>>x^2 <<sterm(k*b, "x")>>$ : écris $E = F \times (\ldots)$, où $F$ est le plus grand facteur commun.'
+    fields:
+      - id: f
+        label: 'Facteur commun $F$'
+        type: expression
+        answer: 'k*x'
+        form: expanded
+        mistakes:
+          - {when: 'k', tag: lettre-oubliee, say: 'La lettre $x$ est aussi dans les deux termes.'}
+          - {when: 'x', tag: nombre-oublie, say: 'Les deux nombres ont aussi un diviseur commun.'}
+      - id: p
+        label: 'Ce qui reste dans la parenthèse'
+        type: expression
+        answer: 'a*x + b'
+        form: expanded
+        mistakes:
+          - {when: 'a*x**2 + b*x', tag: lettre-non-divisee, say: 'Tu as sorti $x$ : divise aussi chaque terme par $x$.'}
+          - {when: 'a*x + k*b', tag: terme-non-divise, say: 'Le second terme aussi doit être divisé par le facteur commun.'}
+          - {when: 'a*x - b', tag: signe, say: 'Vérifie le signe du second terme.'}
+    hints:
+      question: 'Qu''est-ce qui est présent dans les deux termes : un nombre, la lettre $x$, ou les deux ?'
+      idea: '$x^2 = x \times x$ : chaque terme contient au moins un $x$.'
+      method: 'Prends le plus grand diviseur commun des deux nombres, colle-lui $x$, puis divise chaque terme par ce facteur.'
+      first_line: '$<<k*a>>x^2 = <<k>> \times <<a>> \times x \times x$'
+    solution:
+      - '$<<k*a>>x^2 = <<k>>x \times <<term(a, "x")>>$'
+      - '$<<abs(k*b)>>x = <<k>>x \times <<abs(b)>>$'
+      - '$E = <<k>>x(<<term(a, "x")>> <<signed(b)>>)$'
+
+  - id: 3AC-C01.3-t3
+    level: 2
+    params: {a: {choices: [-7, -5, -3, -2, 2, 3, 5, 7]}, p: {range: [3, 7]}, r: {range: [1, 2]}, q: {range: [1, 9]}, s: {range: [1, 9]}}
+    constraints: ['q != s', 'gcd(p-r, q-s) == 1']
+    statement: 'Factorise : $E = (x <<signed(a)>>)(<<p>>x+<<q>>) - (x <<signed(a)>>)(<<term(r, "x")>>+<<s>>)$'
+    fields:
+      - id: r
+        label: '$E =$'
+        type: expression
+        answer: '(x+a)*((p-r)*x + q - s)'
+        form: factored
+        mistakes:
+          - {when: '(x+a)*((p-r)*x + q + s)', tag: signes-soustraction, say: 'Le « moins » change le signe de **tous** les termes de la seconde parenthèse.'}
+          - {when: '(x+a)*((p+r)*x + q + s)', tag: somme-au-lieu-de-difference, say: 'Les deux produits sont **soustraits**, pas ajoutés.'}
+    hints:
+      question: 'Quelle parenthèse retrouves-tu dans les deux produits ?'
+      idea: 'Cette parenthèse est le facteur commun : on l''écrit une seule fois.'
+      method: 'Écris le facteur commun, puis entre crochets la première autre parenthèse moins la seconde. Réduis les crochets.'
+      first_line: 'Écris $E = (x <<signed(a)>>)[\ldots - \ldots]$ avec les deux autres parenthèses entre les crochets.'
+    solution:
+      - '$E = (x <<signed(a)>>)[(<<p>>x+<<q>>) - (<<term(r, "x")>>+<<s>>)]$'
+      - '$E = (x <<signed(a)>>)(<<p>>x+<<q>> - <<term(r, "x")>> - <<s>>)$'
+      - '$E = (x <<signed(a)>>)(<<term(p-r, "x")>> <<signed(q-s)>>)$'
+
+  - id: 3AC-C01.3-t4
+    level: 3
+    params: {p: {range: [2, 6]}, q: {range: [1, 9]}, c: {range: [2, 7]}}
+    constraints: ['gcd(p, q) == 1']
+    statement: 'Factorise : $E = (<<p>>x+<<q>>)(x-<<c>>) - <<p>>x - <<q>>$'
+    fields:
+      - id: r
+        label: '$E =$'
+        type: expression
+        answer: '(p*x+q)*(x-c-1)'
+        form: factored
+        mistakes:
+          - {when: '(p*x+q)*(x-c)', tag: un-oublie, say: 'Quand le facteur commun est seul dans un terme, il reste $1$ à sa place.'}
+          - {when: '(p*x+q)*(x-c+1)', tag: signe, say: 'Les deux derniers termes sont soustraits : vérifie le signe de ce qui reste.'}
+    hints:
+      question: 'Les deux derniers termes ressemblent-ils à une parenthèse déjà écrite ?'
+      idea: '$-<<p>>x - <<q>>$ est l''opposé de $<<p>>x+<<q>>$.'
+      method: 'Mets les deux derniers termes entre parenthèses avec un « moins » devant, multiplie par $1$, puis sors le facteur commun.'
+      first_line: '$E = (<<p>>x+<<q>>)(x-<<c>>) - (<<p>>x+<<q>>) \times 1$'
+    solution:
+      - '$E = (<<p>>x+<<q>>)(x-<<c>>) - (<<p>>x+<<q>>) \times 1$'
+      - '$E = (<<p>>x+<<q>>)(x - <<c>> - 1)$'
+      - '$E = (<<p>>x+<<q>>)(x - <<c+1>>)$'

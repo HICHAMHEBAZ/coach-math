@@ -1,0 +1,205 @@
+skill: 3AC-C06.3
+
+lesson:
+  idea:
+    - 'Encadrer un nombre, c''est le placer entre deux valeurs : $a < x < b$.'
+    - 'Pour une somme, la plus petite valeur vient des deux plus petites. Pour une **différence** $x - y$, on retire le plus possible pour la plus petite valeur : $x$ petit et $y$ grand.'
+    - 'Pour un produit ou un carré, les règles directes demandent des nombres **positifs**. Avec un multiplicateur négatif, les bornes échangent leur place.'
+  example:
+    statement: 'Sachant que $2 < x < 5$ et $1 < y < 3$, encadre $x - y$.'
+    steps:
+      - 'Multiplie $1 < y < 3$ par $-1$ : $-3 < -y < -1$.'
+      - 'Ajoute membre à membre : $2 + (-3) < x - y < 5 + (-1)$.'
+      - '$-1 < x - y < 4$'
+  remember:
+    - 'Si $a < x < b$ et $c < y < d$ : $a+c < x+y < b+d$.'
+    - 'Et $a-d < x-y < b-c$.'
+    - 'Si tout est positif : $ac < xy < bd$ et $a^2 < x^2 < b^2$.'
+    - 'On ne soustrait **jamais** deux encadrements membre à membre.'
+
+templates:
+  - id: 3AC-C06.3-t1
+    level: 1
+    params: {a: {range: [1, 6]}, u: {range: [1, 4]}, c: {range: [-5, 5]}, w: {range: [1, 5]}}
+    derived: {b: 'a+u', d: 'c+w'}
+    constraints: ['a*c != a+c', '(a+u)*(c+w) != a+u+c+w', 'c != 0', 'c+w != 0']
+    statement: 'On sait que $<<a>> < x < <<b>>$ et $<<c>> < y < <<d>>$. Encadre $x + y$.'
+    fields:
+      - id: bas
+        label: 'Borne inférieure'
+        type: number
+        answer: 'a+c'
+        mistakes:
+          - {when: 'a+d', tag: bornes-melangees, say: 'La plus petite somme vient des deux plus petites valeurs.'}
+          - {when: 'a*c', tag: produit, say: 'On encadre une **somme**.'}
+      - id: haut
+        label: 'Borne supérieure'
+        type: number
+        answer: 'b+d'
+        mistakes:
+          - {when: 'b+c', tag: bornes-melangees, say: 'La plus grande somme vient des deux plus grandes valeurs.'}
+          - {when: 'b*d', tag: produit, say: 'On encadre une **somme**.'}
+    hints:
+      question: 'Quelle est la plus petite valeur possible de chaque nombre ?'
+      idea: 'On peut ajouter membre à membre deux encadrements de même sens.'
+      method: 'Ajoute les deux bornes de gauche, puis les deux bornes de droite.'
+      first_line: '$<<a>> <<signed(c)>> < x + y < <<b>> <<signed(d)>>$'
+    solution:
+      - 'On ajoute membre à membre.'
+      - '$<<a>> <<signed(c)>> < x + y < <<b>> <<signed(d)>>$'
+      - '$<<a+c>> < x + y < <<b+d>>$'
+
+  - id: 3AC-C06.3-t2
+    level: 1
+    params: {a: {range: [2, 7]}, u: {range: [1, 4]}, c: {range: [2, 7]}, w: {range: [1, 4]}}
+    derived: {b: 'a+u', d: 'c+w'}
+    constraints: ['a*c != a+c', '(a+u)*(c+w) != a+u+c+w']
+    statement: 'On sait que $<<a>> < x < <<b>>$ et $<<c>> < y < <<d>>$. Encadre le produit $xy$.'
+    fields:
+      - id: bas
+        label: 'Borne inférieure'
+        type: number
+        answer: 'a*c'
+        mistakes:
+          - {when: 'a+c', tag: somme, say: 'On encadre un **produit**.'}
+          - {when: 'a*d', tag: bornes-melangees, say: 'Avec des nombres positifs, les plus petits donnent le plus petit produit.'}
+      - id: haut
+        label: 'Borne supérieure'
+        type: number
+        answer: 'b*d'
+        mistakes:
+          - {when: 'b+d', tag: somme, say: 'On encadre un **produit**.'}
+          - {when: 'b*c', tag: bornes-melangees, say: 'Les plus grandes valeurs donnent le plus grand produit.'}
+    hints:
+      question: 'Les nombres $x$ et $y$ sont-ils positifs ?'
+      idea: 'Avec des nombres positifs, on multiplie les encadrements membre à membre.'
+      method: 'Multiplie les deux bornes de gauche, puis les deux bornes de droite.'
+      first_line: '$<<a>> \times <<c>> < xy < <<b>> \times <<d>>$'
+    solution:
+      - 'Tout est positif : on multiplie membre à membre.'
+      - '$<<a>> \times <<c>> < xy < <<b>> \times <<d>>$'
+      - '$<<a*c>> < xy < <<b*d>>$'
+
+  - id: 3AC-C06.3-t3
+    level: 2
+    params: {a: {range: [1, 9]}, u: {range: [1, 4]}, c: {range: [1, 9]}, w: {range: [1, 4]}}
+    derived: {b: 'a+u', d: 'c+w'}
+    statement: 'On sait que $<<a>> < x < <<b>>$ et $<<c>> < y < <<d>>$. Encadre $x - y$.'
+    fields:
+      - id: bas
+        label: 'Borne inférieure'
+        type: number
+        answer: 'a-d'
+        mistakes:
+          - {when: 'a-c', tag: soustraction-membre-a-membre, say: 'On ne soustrait pas membre à membre : encadre d''abord $-y$.'}
+          - {when: 'a+c', tag: somme, say: 'On encadre une différence.'}
+      - id: haut
+        label: 'Borne supérieure'
+        type: number
+        answer: 'b-c'
+        mistakes:
+          - {when: 'b-d', tag: soustraction-membre-a-membre, say: 'Pour la plus grande différence, il faut retirer le moins possible.'}
+          - {when: 'b+d', tag: somme, say: 'On encadre une différence.'}
+    hints:
+      question: 'Que vaut l''encadrement de $-y$ ?'
+      idea: '$x - y = x + (-y)$, et multiplier par un nombre négatif renverse l''ordre.'
+      method: 'Encadre $-y$ en mettant les bornes dans le bon ordre, puis ajoute à l''encadrement de $x$.'
+      first_line: '$-<<d>> < -y < -<<c>>$'
+    solution:
+      - '$-<<d>> < -y < -<<c>>$'
+      - '$<<a>> - <<d>> < x + (-y) < <<b>> - <<c>>$'
+      - '$<<a-d>> < x - y < <<b-c>>$'
+
+  - id: 3AC-C06.3-t4
+    level: 2
+    params: {a: {range: [-4, 5]}, u: {range: [1, 4]}, k: {range: [2, 6]}, m: {range: [1, 20]}}
+    constraints: ['a != 0', 'a != 1', '(m-k)*a != m-k*(a+u)', '(m-k)*(a+u) != m-k*a']
+    derived: {b: 'a+u'}
+    statement: 'On sait que $<<a>> < x < <<b>>$. Encadre $E = <<m>> - <<k>>x$.'
+    fields:
+      - id: bas
+        label: 'Borne inférieure'
+        type: number
+        answer: 'm - k*b'
+        mistakes:
+          - {when: 'm - k*a', tag: ordre-non-renverse, say: 'Multiplier par un nombre négatif renverse l''ordre.'}
+          - {when: '(m-k)*a', tag: priorite, say: 'Multiplie d''abord $x$, puis fais la soustraction.'}
+      - id: haut
+        label: 'Borne supérieure'
+        type: number
+        answer: 'm - k*a'
+        mistakes:
+          - {when: 'm - k*b', tag: ordre-non-renverse, say: 'Quand $x$ est le plus grand, on retire le plus : que vaut alors $E$ ?'}
+          - {when: '(m-k)*b', tag: priorite, say: 'Multiplie d''abord $x$, puis fais la soustraction.'}
+    hints:
+      question: 'Quel est le signe du nombre qui multiplie $x$ ?'
+      idea: 'En multipliant par un nombre négatif, les bornes échangent leur place.'
+      method: 'Encadre d''abord le terme en $x$, puis ajoute le nombre aux trois membres.'
+      first_line: '$-<<k>> \times <<paren(b)>> < -<<k>>x < -<<k>> \times <<paren(a)>>$'
+    solution:
+      - '$-<<k>> \times <<paren(b)>> < -<<k>>x < -<<k>> \times <<paren(a)>>$'
+      - '$<<-k*b>> < -<<k>>x < <<-k*a>>$'
+      - '$<<m-k*b>> < <<m>> - <<k>>x < <<m-k*a>>$'
+
+  - id: 3AC-C06.3-t5
+    level: 2
+    params: {a: {range: [1, 9]}, u: {range: [1, 5]}}
+    derived: {b: 'a+u'}
+    statement: 'On sait que $-<<b>> < x < -<<a>>$. Encadre $x^2$.'
+    fields:
+      - id: bas
+        label: 'Borne inférieure'
+        type: number
+        answer: 'a**2'
+        mistakes:
+          - {when: 'b**2', tag: ordre-des-negatifs, say: 'Les nombres sont négatifs : le carré le plus petit vient du nombre le plus proche de zéro.'}
+          - {when: '-b**2', tag: signe-du-carre, say: 'Un carré est toujours positif.'}
+      - id: haut
+        label: 'Borne supérieure'
+        type: number
+        answer: 'b**2'
+        mistakes:
+          - {when: 'a**2', tag: ordre-des-negatifs, say: 'Le plus grand carré vient du nombre le plus loin de zéro.'}
+          - {when: '-a**2', tag: signe-du-carre, say: 'Un carré est toujours positif.'}
+    hints:
+      question: 'Quel est le signe de $x$, et celui de $x^2$ ?'
+      idea: 'Passe par $-x$, qui est positif et a le même carré que $x$.'
+      method: 'Encadre $-x$, puis élève au carré les trois membres positifs.'
+      first_line: '$<<a>> < -x < <<b>>$'
+    solution:
+      - '$<<a>> < -x < <<b>>$'
+      - 'Les trois membres sont positifs : $<<a>>^2 < (-x)^2 < <<b>>^2$.'
+      - '$<<a**2>> < x^2 < <<b**2>>$'
+
+  - id: 3AC-C06.3-t6
+    level: 3
+    params: {a: {range: [10, 15]}, u: {range: [1, 3]}, c: {range: [8, 9]}, w: {range: [1, 2]}, e: {range: [3, 5]}, s: {range: [1, 2]}}
+    derived: {b: 'a+u', d: 'c+w', f: 'e+s'}
+    statement: 'Un terrain rectangulaire a une longueur $L$ et une largeur $l$, avec $<<a>> < L < <<b>>$ et $<<c>> < l < <<d>>$ (en m). On y construit une pièce carrée de côté $t$, avec $<<e>> < t < <<f>>$. Encadre l''aire libre restante $S = L \times l - t^2$.'
+    fields:
+      - id: bas
+        label: 'Borne inférieure de $S$'
+        type: number
+        answer: 'a*c - f**2'
+        unit: 'm²'
+        mistakes:
+          - {when: 'a*c - e**2', tag: soustraction-membre-a-membre, say: 'Pour la plus petite aire libre, la pièce doit être la plus grande possible.'}
+          - {when: 'a*c', tag: piece-oubliee, say: 'Il faut retirer l''aire de la pièce.'}
+      - id: haut
+        label: 'Borne supérieure de $S$'
+        type: number
+        answer: 'b*d - e**2'
+        unit: 'm²'
+        mistakes:
+          - {when: 'b*d - f**2', tag: soustraction-membre-a-membre, say: 'Pour la plus grande aire libre, il faut retirer le moins possible.'}
+          - {when: 'b*d', tag: piece-oubliee, say: 'Il faut retirer l''aire de la pièce.'}
+    hints:
+      question: 'Quels deux encadrements faut-il d''abord trouver ?'
+      idea: 'Encadre le produit $L \times l$ et le carré $t^2$, puis fais la différence comme une somme avec l''opposé.'
+      method: 'Écris l''encadrement de $L \times l$, celui de $t^2$, renverse celui de $-t^2$, puis ajoute.'
+      first_line: '$<<a*c>> < L \times l < <<b*d>>$'
+    solution:
+      - '$<<a*c>> < L \times l < <<b*d>>$'
+      - '$<<e**2>> < t^2 < <<f**2>>$ donc $-<<f**2>> < -t^2 < -<<e**2>>$'
+      - '$<<a*c>> - <<f**2>> < S < <<b*d>> - <<e**2>>$'
+      - '$<<a*c - f**2>> < S < <<b*d - e**2>>$'

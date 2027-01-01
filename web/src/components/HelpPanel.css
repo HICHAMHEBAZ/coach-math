@@ -1,0 +1,7 @@
+.help > .btn { align-self: stretch; }
+.help-hints { list-style: none; display: flex; flex-direction: column; }
+.help-hints > li { padding-block: var(--s3); border-top: 1px solid var(--line); }
+.help-hints h3 { font-size: var(--fs-1); margin-bottom: var(--s1); }
+.help-lines { padding-left: var(--s5); margin-top: var(--s2); }
+.help-talk { list-style: none; display: flex; flex-direction: column; gap: var(--s3); }
+.help-you { color: var(--ink); }

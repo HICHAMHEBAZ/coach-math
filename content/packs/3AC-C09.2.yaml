@@ -1,0 +1,283 @@
+skill: 3AC-C09.2
+
+lesson:
+  idea:
+    - 'Deux triangles **semblables** ont la même forme, mais pas forcément la même taille : l''un est un agrandissement ou une réduction de l''autre.'
+    - 'Leurs angles sont égaux deux à deux, et tous les côtés sont multipliés par le même nombre : le **rapport de similitude** $k$. On n''ajoute pas une longueur, on multiplie.'
+    - 'Les aires, elles, sont multipliées par $k^2$ : dans une figure deux fois plus large **et** deux fois plus haute, l''aire est 4 fois plus grande.'
+  example:
+    statement: '$ABC$ et $DEF$ sont semblables ($A$ avec $D$, $B$ avec $E$, $C$ avec $F$). $AB = 4$, $DE = 6$ et $BC = 10$. Calcule $EF$.'
+    steps:
+      - 'Rapport de $ABC$ vers $DEF$ : $k = \frac{DE}{AB} = \frac{6}{4} = \frac{3}{2}$.'
+      - '$EF$ correspond à $BC$.'
+      - '$EF = k \times BC = \frac{3}{2} \times 10 = 15$'
+  remember:
+    - 'Deux angles égaux deux à deux : les triangles sont semblables.'
+    - 'Les trois côtés proportionnels, ou deux côtés proportionnels avec l''angle compris égal : semblables aussi.'
+    - 'Côtés correspondants : on multiplie par le rapport $k$.'
+    - 'Aires : on multiplie par $k^2$.'
+
+templates:
+  - id: 3AC-C09.2-t1
+    level: 1
+    params: {a: {range: [35, 80]}, b: {range: [40, 85]}, d: {choices: [0]}}
+    constraints: ['a + b != 90', 'a + b <= 140', 'a != b', '180 - a - b != a', '180 - a - b != b', '180 - a - b + 10*d != b', '180 - a - b + 10*d != a', '180 - a - b + 10*d > 15']
+    derived: {g: '180 - a - b', f: '180 - a - b + 10*d'}
+    statement: 'Dans le triangle $ABC$, $\widehat{A} = <<a>>°$ et $\widehat{B} = <<b>>°$. Dans le triangle $DEF$, $\widehat{D} = <<a>>°$ et $\widehat{F} = <<f>>°$. Calcule $\widehat{C}$, puis conclus.'
+    fields:
+      - id: c
+        label: '$\widehat{C} =$'
+        type: number
+        answer: 'g'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'a + b', tag: somme, say: 'C''est la somme des deux angles connus. Le troisième complète à 180°.'}
+          - {when: '180 - a', tag: oubli-angle, say: 'Tu n''as enlevé qu''un des deux angles connus.'}
+      - id: s
+        label: 'Les triangles $ABC$ et $DEF$'
+        type: choice
+        options:
+          - 'sont semblables : ils ont deux angles égaux deux à deux.'
+          - 'ne sont pas semblables : leurs angles ne sont pas les mêmes.'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: conclusion, say: 'Compare $\widehat{C}$ avec la mesure connue dans $DEF$.'}
+    hints:
+      question: 'Combien d''angles égaux faut-il pour dire que deux triangles sont semblables ?'
+      idea: 'Deux angles égaux suffisent : le troisième suit automatiquement.'
+      method: 'Calcule $\widehat{C}$, puis compare les angles de $ABC$ à ceux de $DEF$.'
+      first_line: '$\widehat{C} = 180° - <<a>>° - <<b>>°$'
+    solution:
+      - '$\widehat{C} = 180° - <<a>>° - <<b>>° = <<g>>°$'
+      - '$\widehat{A} = \widehat{D} = <<a>>°$. On compare $\widehat{C} = <<g>>°$ avec $\widehat{F} = <<f>>°$.'
+      - '$\widehat{C} = \widehat{F}$ : deux angles égaux deux à deux, les triangles sont semblables.'
+
+
+  - id: 3AC-C09.2-t2
+    level: 1
+    params: {p: {range: [2, 7]}, q: {range: [2, 5]}, u: {range: [2, 5]}, v: {range: [2, 7]}}
+    constraints: ['p != q', 'gcd(p, q) == 1', 'u != v', 'q*v + (p-q)*u > 0']
+    derived: {ab: 'q*u', de: 'p*u', bc: 'q*v', ef: 'p*v'}
+    statement: 'Les triangles $ABC$ et $DEF$ sont semblables : $A$ correspond à $D$, $B$ à $E$ et $C$ à $F$. On a $AB = <<ab>>$, $BC = <<bc>>$ et $DE = <<de>>$ (en cm). Calcule le rapport $k = \frac{DE}{AB}$, puis $EF$.'
+    fields:
+      - id: k
+        label: '$k =$'
+        type: number
+        answer: 'Rational(p, q)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(q, p)', tag: rapport-inverse, say: 'Le rapport demandé est $\frac{DE}{AB}$ : $DE$ au numérateur.'}
+          - {when: 'de - ab', tag: difference, say: 'Un rapport est un **quotient**, pas une différence.'}
+      - id: ef
+        label: '$EF =$'
+        type: number
+        answer: 'ef'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'bc + de - ab', tag: addition, say: 'On n''ajoute pas la même longueur : on multiplie par $k$.'}
+          - {when: 'Rational(bc*q, p)', tag: rapport-inverse, say: 'Tu as divisé par $k$ au lieu de multiplier.'}
+    hints:
+      question: 'Quels côtés se correspondent dans les deux triangles ?'
+      idea: '$[DE]$ correspond à $[AB]$, et $[EF]$ à $[BC]$.'
+      method: 'Calcule $k$ avec la paire connue et simplifie, puis multiplie $BC$ par $k$.'
+      first_line: '$k = \frac{<<de>>}{<<ab>>}$'
+    solution:
+      - '$k = \frac{DE}{AB} = \frac{<<de>>}{<<ab>>} = <<Rational(p, q)>>$'
+      - '$EF = k \times BC$'
+      - '$EF = <<Rational(p, q)>> \times <<bc>> = <<ef>>$ cm.'
+
+  - id: 3AC-C09.2-t3
+    level: 2
+    params: {x: {range: [2, 5]}, y: {range: [3, 7]}, z: {range: [4, 9]}, p: {range: [2, 5]}, q: {range: [2, 3]}, d: {choices: [0]}}
+    constraints: ['x < y', 'y < z', 'z < x + y - 1', 'p != q', 'gcd(p, q) == 1', 'p*z + d > p*y', 'p*z + d < p*(x + y)']
+    derived: {ab: 'q*x', bc: 'q*y', ac: 'q*z', de: 'p*x', ef: 'p*y', df: 'p*z + d'}
+    statement: 'Triangle $ABC$ : $AB = <<ab>>$, $BC = <<bc>>$, $AC = <<ac>>$. Triangle $DEF$ : $DE = <<de>>$, $EF = <<ef>>$, $DF = <<df>>$. Calcule $\frac{DE}{AB}$, puis dis si les triangles sont semblables.'
+    fields:
+      - id: k
+        label: '$\frac{DE}{AB} =$'
+        type: number
+        answer: 'Rational(p, q)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(q, p)', tag: rapport-inverse, say: 'Le rapport est à l''envers : $DE$ au numérateur.'}
+          - {when: 'de - ab', tag: difference, say: 'Un rapport est un quotient, pas une différence.'}
+      - id: s
+        label: 'Les triangles'
+        type: choice
+        options:
+          - 'sont semblables : les trois côtés sont proportionnels.'
+          - 'ne sont pas semblables : les trois quotients ne sont pas égaux.'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: conclusion, say: 'Simplifie les trois quotients avant de les comparer.'}
+    hints:
+      question: 'Quels côtés faut-il associer : dans quel ordre de taille ?'
+      idea: 'Associe le plus petit au plus petit, le plus grand au plus grand, puis compare les trois quotients.'
+      method: 'Calcule $\frac{DE}{AB}$, $\frac{EF}{BC}$ et $\frac{DF}{AC}$, simplifie et compare.'
+      first_line: '$\frac{DE}{AB} = \frac{<<de>>}{<<ab>>}$'
+    solution:
+      - '$\frac{DE}{AB} = \frac{<<de>>}{<<ab>>} = <<Rational(p, q)>>$'
+      - '$\frac{EF}{BC} = \frac{<<ef>>}{<<bc>>} = <<Rational(p, q)>>$'
+      - 'Avec $DF = <<df>>$ et $AC = <<ac>>$ : $\frac{DF}{AC} = <<Rational(df, ac)>>$.'
+      - 'Les trois quotients sont égaux : les triangles sont semblables.'
+
+
+  - id: 3AC-C09.2-t4
+    level: 2
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, p: {range: [2, 5]}, q: {range: [1, 3]}}
+    constraints: ['n < m', 'p != q', 'gcd(p, q) == 1']
+    derived: {a: 'm**2 - n**2', b: '2*m*n', c: 'm**2 + n**2', ab: 'q*a', ac: 'q*b', bc: 'q*c', de: 'p*a', df: 'p*b', ef: 'p*c', dx: 'q*a + max(q*a, p*a)/2 + 2'}
+    statement: '$ABC$ est rectangle en $A$ avec $AB = <<ab>>$, $AC = <<ac>>$ et $BC = <<bc>>$. $DEF$ est rectangle en $D$ avec $DE = <<de>>$ et $DF = <<df>>$. Choisis la raison de leur similitude, puis calcule $EF$.'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['ab', 0]
+        C: [0, 'ac']
+        D: ['dx', 0]
+        E: ['dx + de', 0]
+        F: ['dx', 'df']
+      segments:
+        - {from: A, to: B, label: '$<<ab>>$'}
+        - {from: A, to: C, label: '$<<ac>>$'}
+        - {from: B, to: C, label: '$<<bc>>$'}
+        - {from: D, to: E, label: '$<<de>>$'}
+        - {from: D, to: F, label: '$<<df>>$'}
+        - {from: E, to: F, label: '$?$'}
+      right_angles: [[B, A, C], [E, D, F]]
+      alt: 'Deux triangles rectangles ABC et DEF de tailles différentes.'
+    fields:
+      - id: cas
+        label: 'Raison'
+        type: choice
+        options:
+          - 'Deux côtés proportionnels et l''angle compris égal.'
+          - 'Ils ont juste un angle droit chacun.'
+          - 'Ils ont un côté de même longueur.'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: un-angle, say: 'Un seul angle égal ne suffit pas : deux triangles rectangles peuvent avoir des formes très différentes.'}
+          - {when: 2, tag: cas, say: 'La similitude compare des **rapports** de côtés, pas des longueurs identiques.'}
+      - id: ef
+        label: '$EF =$'
+        type: number
+        answer: 'ef'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(bc*q, p)', tag: rapport-inverse, say: 'Tu as pris le rapport à l''envers : va de $ABC$ vers $DEF$.'}
+          - {when: 'bc + de - ab', tag: addition, say: 'On multiplie les côtés par un même nombre, on n''ajoute pas.'}
+    hints:
+      question: 'Que valent les quotients $\frac{DE}{AB}$ et $\frac{DF}{AC}$ ?'
+      idea: 'Les deux côtés de l''angle droit sont proportionnels, et l''angle droit est entre eux.'
+      method: 'Calcule le rapport $k$ avec les côtés de l''angle droit, puis $EF = k \times BC$.'
+      first_line: '$\frac{DE}{AB} = \frac{<<de>>}{<<ab>>}$ et $\frac{DF}{AC} = \frac{<<df>>}{<<ac>>}$'
+    solution:
+      - '$\frac{DE}{AB} = \frac{DF}{AC} = <<Rational(p, q)>>$'
+      - '$\widehat{A} = \widehat{D} = 90°$ : les triangles sont semblables.'
+      - '$EF = <<Rational(p, q)>> \times <<bc>> = <<ef>>$'
+
+  - id: 3AC-C09.2-t5
+    level: 3
+    params: {p: {range: [2, 5]}, q: {range: [1, 3]}, u: {range: [2, 5]}, m: {range: [2, 9]}}
+    constraints: ['p > q', 'gcd(p, q) == 1', 'p != 2*q']
+    derived: {ab: 'q*u', de: 'p*u', s: 'm*q**2', big: 'm*p**2'}
+    statement: 'Un artisan agrandit un carreau de zellige triangulaire. Le petit triangle $ABC$ a une aire de $<<s>>$ cm² et $AB = <<ab>>$ cm. Le grand triangle $DEF$, semblable à $ABC$, a le côté correspondant $DE = <<de>>$ cm. Donne le rapport d''agrandissement $k$, puis l''aire de $DEF$.'
+    fields:
+      - id: k
+        label: '$k =$'
+        type: number
+        answer: 'Rational(p, q)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(q, p)', tag: rapport-inverse, say: 'C''est un agrandissement : $k$ doit être plus grand que 1.'}
+          - {when: 'de - ab', tag: difference, say: 'Le rapport est un quotient de longueurs, pas une différence.'}
+      - id: aire
+        label: 'Aire de $DEF$'
+        type: number
+        answer: 'big'
+        form: irreducible
+        unit: 'cm²'
+        mistakes:
+          - {when: 'Rational(s*p, q)', tag: aire-k, say: 'Les longueurs sont multipliées par $k$, mais l''aire grandit dans deux directions.'}
+          - {when: 'Rational(2*s*p, q)', tag: double, say: 'Élever au carré n''est pas multiplier par 2.'}
+          - {when: 'Rational(s*q**2, p**2)', tag: sens, say: 'Le triangle $DEF$ est plus grand : son aire doit dépasser celle de $ABC$.'}
+    hints:
+      question: 'Si toutes les longueurs sont multipliées par $k$, que devient une base **et** une hauteur ?'
+      idea: 'L''aire est multipliée par $k^2$, pas par $k$.'
+      method: 'Calcule $k = \frac{DE}{AB}$, élève-le au carré, puis multiplie l''aire de $ABC$.'
+      first_line: '$k = \frac{<<de>>}{<<ab>>}$'
+    solution:
+      - '$k = \frac{DE}{AB} = \frac{<<de>>}{<<ab>>} = <<Rational(p, q)>>$'
+      - 'Les aires sont multipliées par $k^2 = <<Rational(p**2, q**2)>>$.'
+      - 'Aire de $DEF = <<s>> \times <<Rational(p**2, q**2)>> = <<big>>$ cm².'
+
+  - id: 3AC-C09.2-t6
+    level: 1
+    params: {a: {range: [35, 80]}, b: {range: [40, 85]}, d: {choices: [-1, 1]}}
+    constraints: ['a + b != 90', 'a + b <= 140', 'a != b', '180 - a - b != a', '180 - a - b != b', '180 - a - b + 10*d != b', '180 - a - b + 10*d != a', '180 - a - b + 10*d > 15']
+    derived: {g: '180 - a - b', f: '180 - a - b + 10*d'}
+    statement: 'Dans le triangle $ABC$, $\widehat{A} = <<a>>°$ et $\widehat{B} = <<b>>°$. Dans le triangle $DEF$, $\widehat{D} = <<a>>°$ et $\widehat{F} = <<f>>°$. Calcule $\widehat{C}$, puis conclus.'
+    fields:
+      - id: c
+        label: '$\widehat{C} =$'
+        type: number
+        answer: 'g'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'a + b', tag: somme, say: 'C''est la somme des deux angles connus. Le troisième complète à 180°.'}
+          - {when: '180 - a', tag: oubli-angle, say: 'Tu n''as enlevé qu''un des deux angles connus.'}
+      - id: s
+        label: 'Les triangles $ABC$ et $DEF$'
+        type: choice
+        options:
+          - 'sont semblables : ils ont deux angles égaux deux à deux.'
+          - 'ne sont pas semblables : leurs angles ne sont pas les mêmes.'
+        answer: '1'
+        mistakes:
+          - {when: 0, tag: conclusion, say: 'Deux angles égaux sont nécessaires : compare le deuxième.'}
+    hints:
+      question: 'Combien d''angles égaux faut-il pour dire que deux triangles sont semblables ?'
+      idea: 'Deux angles égaux suffisent : le troisième suit automatiquement.'
+      method: 'Calcule $\widehat{C}$, puis compare les angles de $ABC$ à ceux de $DEF$.'
+      first_line: '$\widehat{C} = 180° - <<a>>° - <<b>>°$'
+    solution:
+      - '$\widehat{C} = 180° - <<a>>° - <<b>>° = <<g>>°$'
+      - '$\widehat{A} = \widehat{D} = <<a>>°$. On compare $\widehat{C} = <<g>>°$ avec $\widehat{F} = <<f>>°$.'
+      - '$\widehat{C} \neq \widehat{F}$ : les angles ne sont pas les mêmes, les triangles ne sont pas semblables.'
+
+  - id: 3AC-C09.2-t7
+    level: 2
+    params: {x: {range: [2, 5]}, y: {range: [3, 7]}, z: {range: [4, 9]}, p: {range: [2, 5]}, q: {range: [2, 3]}, d: {choices: [-1, 1]}}
+    constraints: ['x < y', 'y < z', 'z < x + y - 1', 'p != q', 'gcd(p, q) == 1', 'p*z + d > p*y', 'p*z + d < p*(x + y)']
+    derived: {ab: 'q*x', bc: 'q*y', ac: 'q*z', de: 'p*x', ef: 'p*y', df: 'p*z + d'}
+    statement: 'Triangle $ABC$ : $AB = <<ab>>$, $BC = <<bc>>$, $AC = <<ac>>$. Triangle $DEF$ : $DE = <<de>>$, $EF = <<ef>>$, $DF = <<df>>$. Calcule $\frac{DE}{AB}$, puis dis si les triangles sont semblables.'
+    fields:
+      - id: k
+        label: '$\frac{DE}{AB} =$'
+        type: number
+        answer: 'Rational(p, q)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(q, p)', tag: rapport-inverse, say: 'Le rapport est à l''envers : $DE$ au numérateur.'}
+          - {when: 'de - ab', tag: difference, say: 'Un rapport est un quotient, pas une différence.'}
+      - id: s
+        label: 'Les triangles'
+        type: choice
+        options:
+          - 'sont semblables : les trois côtés sont proportionnels.'
+          - 'ne sont pas semblables : les trois quotients ne sont pas égaux.'
+        answer: '1'
+        mistakes:
+          - {when: 0, tag: conclusion, say: 'Vérifie aussi le troisième quotient, $\frac{DF}{AC}$.'}
+    hints:
+      question: 'Quels côtés faut-il associer : dans quel ordre de taille ?'
+      idea: 'Associe le plus petit au plus petit, le plus grand au plus grand, puis compare les trois quotients.'
+      method: 'Calcule $\frac{DE}{AB}$, $\frac{EF}{BC}$ et $\frac{DF}{AC}$, simplifie et compare.'
+      first_line: '$\frac{DE}{AB} = \frac{<<de>>}{<<ab>>}$'
+    solution:
+      - '$\frac{DE}{AB} = \frac{<<de>>}{<<ab>>} = <<Rational(p, q)>>$'
+      - '$\frac{EF}{BC} = \frac{<<ef>>}{<<bc>>} = <<Rational(p, q)>>$'
+      - 'Avec $DF = <<df>>$ et $AC = <<ac>>$ : $\frac{DF}{AC} = <<Rational(df, ac)>>$.'
+      - 'Les quotients ne sont pas tous égaux : les triangles ne sont pas semblables.'

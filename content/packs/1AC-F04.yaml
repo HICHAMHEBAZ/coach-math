@@ -1,0 +1,68 @@
+skill: 1AC-F04
+
+lesson:
+  idea:
+    - 'Deux grandeurs sont proportionnelles quand on passe de l''une à l''autre en multipliant toujours par le même nombre.'
+    - 'Avec le prix d''un seul kilo, on trouve le prix de n''importe quelle quantité : c''est le passage par l''unité.'
+  example:
+    statement: '$3$ kg d''oranges coûtent $18$ DH. Combien coûtent $5$ kg ?'
+    steps:
+      - '$1$ kg coûte $18 : 3 = 6$ DH.'
+      - '$5$ kg coûtent $5 \times 6 = 30$ DH.'
+  remember:
+    - 'Dans un tableau de proportionnalité, les produits en croix sont égaux.'
+    - 'Prendre $t\,\%$ d''un nombre, c''est le multiplier par $\frac{t}{100}$.'
+
+templates:
+  - id: 1AC-F04-t1
+    level: 1
+    params: {u: {range: [3, 15]}, n: {range: [2, 6]}, m: {range: [3, 12]}, f: {choices: ['pommes', 'tomates', 'carottes', 'bananes', 'clémentines']}}
+    constraints: ['m != n']
+    derived: {p: 'n*u'}
+    statement: 'Au marché, $<<n>>$ kg de <<f>> coûtent $<<p>>$ DH. Quel est le prix de $<<m>>$ kg ?'
+    fields:
+      - id: r
+        label: 'Prix'
+        type: number
+        answer: 'm*u'
+        form: irreducible
+        unit: 'DH'
+        mistakes:
+          - {when: 'p + m - n', tag: additif, say: 'Ajouter le même nombre des deux côtés ne garde pas la proportion : cherche le prix d''un kilo.'}
+          - {when: 'p*m', tag: sans-diviser, say: '$<<p>>$ DH est le prix de $<<n>>$ kg, pas d''un seul kilo.'}
+    hints:
+      question: 'Combien coûte un seul kilo ?'
+      idea: 'Le prix est proportionnel à la masse : on passe par le prix d''un kilo.'
+      method: 'Divise le prix par le nombre de kilos, puis multiplie par $<<m>>$.'
+      first_line: 'Prix d''un kilo : $<<p>> : <<n>>$'
+    solution:
+      - '$1$ kg coûte $<<p>> : <<n>> = <<u>>$ DH.'
+      - '$<<m>>$ kg coûtent $<<m>> \times <<u>>$ DH.'
+      - 'Le prix est $<<m*u>>$ DH.'
+
+  - id: 1AC-F04-t2
+    level: 2
+    params: {k: {range: [3, 30]}, t: {choices: [10, 20, 25, 30, 40]}, o: {choices: ['Un cartable', 'Une paire de chaussures', 'Un blouson', 'Une lampe', 'Un ballon']}}
+    constraints: ['k != 5']
+    derived: {p: '20*k', r: 'p*t/100'}
+    statement: '<<o>> coûte $<<p>>$ DH. Pendant les soldes, son prix baisse de $<<t>>\,\%$. Quel est le nouveau prix ?'
+    fields:
+      - id: r
+        label: 'Nouveau prix'
+        type: number
+        answer: 'p - r'
+        form: irreducible
+        unit: 'DH'
+        mistakes:
+          - {when: 'p - t', tag: pourcent-en-dh, say: 'Une baisse de $<<t>>\,\%$ n''est pas une baisse de $<<t>>$ DH : le pourcentage se calcule sur le prix.'}
+          - {when: 'r', tag: remise-seule, say: 'Tu as trouvé la réduction. La question demande le prix **après** la réduction.'}
+          - {when: 'p + r', tag: hausse, say: 'Le prix baisse : il doit être plus petit qu''au départ.'}
+    hints:
+      question: 'Combien de dirhams représentent $<<t>>\,\%$ de $<<p>>$ DH ?'
+      idea: 'La réduction est une partie du prix de départ : on l''enlève ensuite.'
+      method: 'Calcule $<<p>> \times \frac{<<t>>}{100}$, puis soustrais ce montant du prix.'
+      first_line: 'Réduction $= <<p>> \times \frac{<<t>>}{100}$'
+    solution:
+      - 'Réduction : $<<p>> \times \frac{<<t>>}{100} = <<r>>$ DH.'
+      - 'Nouveau prix : $<<p>> - <<r>>$.'
+      - 'Le nouveau prix est $<<p - r>>$ DH.'

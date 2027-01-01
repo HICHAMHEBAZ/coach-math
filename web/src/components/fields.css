@@ -1,0 +1,11 @@
+.choice { display: flex; align-items: center; gap: var(--s3); min-height: var(--target); padding: var(--s2) var(--s3); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-control); cursor: pointer; font-weight: 400; }
+.choice:has(:checked) { border-color: var(--action); background: var(--right-tint); }
+.choice > span { min-width: 0; }
+.order { list-style: none; display: flex; flex-direction: column; gap: var(--s2); }
+.order li { display: flex; align-items: center; gap: var(--s1); padding: var(--s1); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-control); }
+.order li.order-drag { border-color: var(--action); box-shadow: var(--shadow-pop); }
+.order-grip { display: grid; place-items: center; width: 32px; min-height: var(--target); color: var(--text-2); cursor: grab; touch-action: none; flex: none; }
+.order-text { flex: 1; min-width: 0; }
+.order-buttons { display: flex; flex: none; }
+.order-buttons .btn { padding: 0; }
+.order-buttons .btn[aria-disabled='true'] { color: var(--line); cursor: default; background: transparent; }

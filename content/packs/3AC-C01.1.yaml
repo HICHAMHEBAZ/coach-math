@@ -1,0 +1,151 @@
+skill: 3AC-C01.1
+
+lesson:
+  idea:
+    - 'Développer, c''est transformer un produit en une somme. Avec deux parenthèses, **chaque** terme de la première multiplie **chaque** terme de la seconde.'
+    - 'Pense à un rectangle de côtés $a+b$ et $c+d$ : il se découpe en quatre petits rectangles, d''aires $ac$, $ad$, $bc$ et $bd$. Il y a donc quatre produits.'
+    - 'Garde le signe avec son terme : dans $x-5$, le second terme est $-5$. Ensuite, réduis les termes semblables.'
+  example:
+    statement: 'Développe et réduis : $(x+3)(x-5)$.'
+    steps:
+      - '$(x+3)(x-5) = x \times x + x \times (-5) + 3 \times x + 3 \times (-5)$'
+      - '$(x+3)(x-5) = x^2 - 5x + 3x - 15$'
+      - '$(x+3)(x-5) = x^2 - 2x - 15$'
+  remember:
+    - '$(a+b)(c+d) = ac + ad + bc + bd$'
+    - 'Règle des signes : $(-) \times (-)$ donne $(+)$, et $(+) \times (-)$ donne $(-)$.'
+    - 'Un signe « moins » devant un produit change le signe de **tous** les termes développés.'
+
+templates:
+  - id: 3AC-C01.1-t1
+    level: 1
+    params: {a: {range: [2, 9]}, b: {range: [1, 9]}}
+    constraints: ['a*b != a+b']
+    statement: 'Développe et réduis : $(x+<<a>>)(x+<<b>>)$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'expand((x+a)*(x+b))'
+        form: expanded
+        mistakes:
+          - {when: 'x**2 + a*b', tag: termes-croises, say: 'Il manque des produits : chaque terme de la première parenthèse multiplie les **deux** termes de la seconde.'}
+          - {when: 'x**2 + (a+b)*x + a + b', tag: somme-au-lieu-de-produit, say: 'Le dernier terme est un **produit** des deux nombres, pas une somme.'}
+    hints:
+      question: 'Combien de multiplications faut-il faire quand chaque parenthèse a deux termes ?'
+      idea: 'Il en faut quatre : chaque terme de la première fois chaque terme de la seconde.'
+      method: 'Multiplie d''abord $x$ par les deux termes de la seconde, puis $<<a>>$ par les deux termes. Réduis les termes en $x$.'
+      first_line: '$(x+<<a>>)(x+<<b>>) = x \times x + x \times <<b>> + <<a>> \times x + <<a>> \times <<b>>$'
+    solution:
+      - '$(x+<<a>>)(x+<<b>>) = x \times x + x \times <<b>> + <<a>> \times x + <<a>> \times <<b>>$'
+      - '$(x+<<a>>)(x+<<b>>) = x^2 + <<term(b, "x")>> + <<a>>x + <<a*b>>$'
+      - '$(x+<<a>>)(x+<<b>>) = <<expand((x+a)*(x+b))>>$'
+
+  - id: 3AC-C01.1-t2
+    level: 1
+    params: {a: {range: [2, 5]}, b: {range: [1, 7]}, c: {range: [2, 8]}}
+    constraints: ['b != a*c']
+    statement: 'Développe et réduis : $(<<a>>x+<<b>>)(x-<<c>>)$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'expand((a*x+b)*(x-c))'
+        form: expanded
+        mistakes:
+          - {when: 'a*x**2 - b*c', tag: termes-croises, say: 'Tu as oublié les deux produits « croisés ».'}
+          - {when: 'a*x**2 + (a*c+b)*x - b*c', tag: signe-croise, say: 'Vérifie le signe de $<<a>>x$ multiplié par $-<<c>>$.'}
+          - {when: 'a*x**2 + (b-a*c)*x + b*c', tag: signe-constante, say: 'Un nombre positif fois un nombre négatif donne un résultat négatif.'}
+    hints:
+      question: 'Quel est le signe du second terme de la seconde parenthèse ?'
+      idea: 'Ce terme est $-<<c>>$ : le signe « moins » le suit dans les multiplications.'
+      method: 'Écris les quatre produits avec leurs signes, puis réduis les deux termes en $x$.'
+      first_line: '$(<<a>>x+<<b>>)(x-<<c>>) = <<a>>x \times x - <<a>>x \times <<c>> + <<b>> \times x - <<b>> \times <<c>>$'
+    solution:
+      - '$(<<a>>x+<<b>>)(x-<<c>>) = <<a>>x \times x - <<a>>x \times <<c>> + <<b>> \times x - <<b>> \times <<c>>$'
+      - '$(<<a>>x+<<b>>)(x-<<c>>) = <<a>>x^2 - <<a*c>>x + <<term(b, "x")>> - <<b*c>>$'
+      - '$(<<a>>x+<<b>>)(x-<<c>>) = <<expand((a*x+b)*(x-c))>>$'
+
+  - id: 3AC-C01.1-t3
+    level: 2
+    params: {k: {range: [3, 7]}, a: {range: [2, 7]}, b: {range: [1, 9]}}
+    constraints: ['a != b']
+    statement: 'Développe et réduis : $E = <<k>>x^2 - (x-<<a>>)(x+<<b>>)$'
+    fields:
+      - id: r
+        label: '$E =$'
+        type: expression
+        answer: 'expand(k*x**2 - (x-a)*(x+b))'
+        form: expanded
+        mistakes:
+          - {when: 'expand(k*x**2 - x**2 + (b-a)*x - a*b)', tag: moins-devant-parenthese, say: 'Le signe « moins » porte sur **tout** le produit, pas seulement sur le premier terme.'}
+          - {when: 'expand(k*x**2 + x**2 + (b-a)*x - a*b)', tag: moins-oublie, say: 'Tu as ajouté le produit, alors qu''il est **soustrait**.'}
+          - {when: 'expand(k*x**2 - x**2 + a*b)', tag: termes-croises, say: 'Il manque les produits « croisés » en $x$.'}
+    hints:
+      question: 'Qu''est-ce que le signe « moins » placé devant les deux parenthèses soustrait exactement ?'
+      idea: 'Il soustrait tout le produit : développe d''abord le produit, entre parenthèses.'
+      method: 'Écris $E = <<k>>x^2 - (\ldots)$ avec le développement dans la parenthèse, puis change tous les signes et réduis.'
+      first_line: '$E = <<k>>x^2 - (x^2 + <<term(b, "x")>> - <<a>>x - <<a*b>>)$'
+    solution:
+      - '$E = <<k>>x^2 - (x^2 + <<term(b, "x")>> - <<a>>x - <<a*b>>)$'
+      - '$E = <<k>>x^2 - (<<expand((x-a)*(x+b))>>)$'
+      - '$E = <<expand(k*x**2 - (x-a)*(x+b))>>$'
+
+  - id: 3AC-C01.1-t4
+    level: 3
+    params: {a: {range: [2, 6]}, b: {range: [1, 3]}, v: {range: [5, 15]}}
+    derived: {L: '8 + a', W: '8', d: 'b', total: '(v+a+2*b)*(v+2*b)', inside: '(v+a)*v'}
+    statement: 'Une photo rectangulaire a pour largeur $x$ et pour longueur $x+<<a>>$ (en cm). Elle est entourée d''un cadre de largeur $<<b>>$ cm sur ses quatre côtés.'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['L + 2*d', 0]
+        C: ['L + 2*d', 'W + 2*d']
+        D: [0, 'W + 2*d']
+        E: ['d', 'd']
+        F: ['L + d', 'd']
+        G: ['L + d', 'W + d']
+        H: ['d', 'W + d']
+        M: ['L + d', 'W/2']
+        N: ['L + 2*d', 'W/2']
+      segments:
+        - {from: A, to: B}
+        - {from: B, to: C}
+        - {from: C, to: D}
+        - {from: D, to: A}
+        - {from: E, to: F, label: '$x+<<a>>$'}
+        - {from: F, to: G}
+        - {from: G, to: H}
+        - {from: H, to: E, label: '$x$'}
+        - {from: M, to: N, label: '$<<b>>$', style: dashed}
+      right_angles: [[E, F, G], [A, B, C]]
+      hidden_labels: [A, B, C, D, E, F, G, H, M, N]
+      alt: 'Un rectangle (la photo) de côtés x et x+<<a>>, placé au centre d''un rectangle plus grand : le cadre a partout la largeur <<b>>.'
+    fields:
+      - id: aire
+        label: 'Aire du cadre seul, développée et réduite'
+        type: expression
+        answer: 'expand((x+a+2*b)*(x+2*b) - x*(x+a))'
+        form: expanded
+        unit: 'cm²'
+        mistakes:
+          - {when: 'expand((x+a+b)*(x+b) - x*(x+a))', tag: un-seul-bord, say: 'Le cadre est des **deux** côtés : chaque dimension augmente de deux fois sa largeur.'}
+          - {when: 'expand((x+a+2*b)*(x+2*b))', tag: aire-totale, say: 'C''est l''aire du grand rectangle. Il faut retirer la photo.'}
+      - id: valeur
+        label: 'Aire du cadre quand $x = <<v>>$'
+        type: number
+        answer: 'total - inside'
+        unit: 'cm²'
+        mistakes:
+          - {when: 'total', tag: aire-totale, say: 'Tu as calculé l''aire avec la photo. Retire l''aire de la photo.'}
+          - {when: '(v+a+b)*(v+b) - inside', tag: un-seul-bord, say: 'La largeur du cadre compte deux fois dans chaque dimension.'}
+    hints:
+      question: 'Quelles sont la largeur et la longueur du grand rectangle, cadre compris ?'
+      idea: 'Aire du cadre $=$ aire du grand rectangle $-$ aire de la photo.'
+      method: 'Ajoute deux fois $<<b>>$ à chaque dimension, développe les deux produits, soustrais, puis remplace $x$ par $<<v>>$.'
+      first_line: 'Cadre $= (x+<<a+2*b>>)(x+<<2*b>>) - x(x+<<a>>)$'
+    solution:
+      - 'Le grand rectangle mesure $x+<<2*b>>$ sur $x+<<a+2*b>>$.'
+      - 'Cadre $= (x+<<a+2*b>>)(x+<<2*b>>) - x(x+<<a>>)$'
+      - 'Cadre $= (<<expand((x+a+2*b)*(x+2*b))>>) - (<<expand(x*(x+a))>>) = <<expand((x+a+2*b)*(x+2*b) - x*(x+a))>>$'
+      - 'Pour $x = <<v>>$, l''aire du cadre est $<<total - inside>>$ cm².'

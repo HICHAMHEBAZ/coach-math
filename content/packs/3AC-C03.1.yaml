@@ -1,0 +1,182 @@
+skill: 3AC-C03.1
+
+lesson:
+  idea:
+    - 'La racine carrée de $a$ (avec $a \geq 0$) est le nombre **positif** dont le carré vaut $a$. On l''écrit $\sqrt{a}$ : $\sqrt{25} = 5$ car $5^2 = 25$.'
+    - 'Le carré efface le signe : $(-5)^2 = 25$. Comme une racine est positive, $\sqrt{(-5)^2} = 5$ et non $-5$.'
+    - 'Pour simplifier $\sqrt{18}$, on cherche un carré parfait caché : $18 = 9 \times 2$, et le $9$ sort de la racine sous la forme $3$.'
+    - 'L''équation $x^2 = 25$ a deux solutions, car deux nombres ont pour carré $25$ : $5$ et $-5$.'
+  example:
+    statement: 'Simplifie $\sqrt{50}$, puis résous $x^2 = 50$.'
+    steps:
+      - '$50 = 25 \times 2 = 5^2 \times 2$'
+      - '$\sqrt{50} = \sqrt{5^2} \times \sqrt{2} = 5\sqrt{2}$'
+      - 'Les solutions de $x^2 = 50$ sont $5\sqrt{2}$ et $-5\sqrt{2}$.'
+  remember:
+    - 'Pour $a \geq 0$ : $(\sqrt{a})^2 = a$ et $\sqrt{a} \geq 0$.'
+    - 'Pour tout nombre $a$ : $\sqrt{a^2} = a$ si $a \geq 0$, et $\sqrt{a^2} = -a$ si $a < 0$.'
+    - 'Pour $a \geq 0$ et $b \geq 0$ : $\sqrt{a^2 b} = a\sqrt{b}$.'
+    - 'Si $a > 0$, $x^2 = a$ a deux solutions : $\sqrt{a}$ et $-\sqrt{a}$. Si $a = 0$ : une seule, $0$. Si $a < 0$ : aucune.'
+
+templates:
+  - id: 3AC-C03.1-t1
+    level: 1
+    params: {a: {range: [2, 12]}, b: {choices: [2, 3, 5, 6, 7, 10, 11, 13, 15]}}
+    constraints: ['a != b']
+    statement: 'Calcule : $E = \sqrt{(-<<a>>)^2} + (\sqrt{<<b>>})^2$'
+    fields:
+      - id: r
+        label: '$E =$'
+        type: number
+        answer: 'a + b'
+        form: irreducible
+        mistakes:
+          - {when: 'b - a', tag: racine-negative, say: 'Une racine carrée n''est jamais négative : que vaut $(-<<a>>)^2$ avant de prendre la racine ?'}
+          - {when: 'a**2 + b', tag: racine-oubliee, say: 'Tu as calculé le carré, mais il reste à prendre la racine du premier terme.'}
+          - {when: 'a + b**2', tag: carre-en-trop, say: '$(\sqrt{<<b>>})^2$ : le carré annule la racine, il ne met pas $<<b>>$ au carré.'}
+    hints:
+      question: 'Que vaut $(-<<a>>)^2$ ? Et qu''obtient-on quand on met une racine carrée au carré ?'
+      idea: 'Pour $x \geq 0$, $(\sqrt{x})^2 = x$. Et $\sqrt{t^2}$ est toujours positif ou nul.'
+      method: 'Calcule les deux termes séparément, puis additionne-les.'
+      first_line: '$\sqrt{(-<<a>>)^2} = \sqrt{<<a**2>>}$'
+    solution:
+      - '$\sqrt{(-<<a>>)^2} = \sqrt{<<a**2>>} = <<a>>$'
+      - '$(\sqrt{<<b>>})^2 = <<b>>$'
+      - '$E = <<a>> + <<b>> = <<a+b>>$'
+
+  - id: 3AC-C03.1-t2
+    level: 1
+    params: {k: {range: [2, 7]}, n: {choices: [2, 3, 5, 6, 7, 10, 11]}}
+    constraints: ['k != n']
+    derived: {m: 'k*k*n'}
+    statement: 'Écris sous la forme $a\sqrt{b}$, avec $b$ le plus petit possible : $\sqrt{<<m>>}$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'k*sqrt(n)'
+        form: simplified_root
+        mistakes:
+          - {when: 'k**2*sqrt(n)', tag: carre-sorti, say: 'Quand le carré parfait sort de la racine, on prend sa racine carrée.'}
+          - {when: 'n*sqrt(k)', tag: facteurs-inverses, say: 'Seul le carré parfait sort de la racine. L''autre facteur reste dessous.'}
+          - {when: 'k + sqrt(n)', tag: addition, say: 'Entre le nombre sorti et la racine, c''est une **multiplication**.'}
+    hints:
+      question: 'Quel est le plus grand carré parfait qui divise $<<m>>$ ?'
+      idea: '$\sqrt{a^2 \times b} = a\sqrt{b}$ quand $a$ et $b$ sont positifs.'
+      method: 'Écris $<<m>>$ comme (carré parfait) $\times$ (autre nombre), puis sépare les deux racines.'
+      first_line: '$\sqrt{<<m>>} = \sqrt{<<k**2>> \times <<n>>}$'
+    solution:
+      - '$<<m>> = <<k**2>> \times <<n>>$'
+      - '$\sqrt{<<m>>} = \sqrt{<<k**2>>} \times \sqrt{<<n>>}$'
+      - '$\sqrt{<<m>>} = <<k>>\sqrt{<<n>>}$'
+
+  - id: 3AC-C03.1-t3
+    level: 2
+    params: {k: {range: [2, 12]}, c: {range: [2, 7]}}
+    constraints: ['c != k']
+    derived: {a: 'k*k', d: 'c*k*k'}
+    statement: 'Résous l''équation $<<c>>x^2 = <<d>>$. Écris toutes les solutions, séparées par un point-virgule.'
+    fields:
+      - id: s
+        label: 'Solutions'
+        type: set
+        answer: ['k', '-k']
+        mistakes:
+          - {when: ['k'], tag: solution-negative, say: 'Un autre nombre a le même carré. Pense au signe.'}
+          - {when: ['a', '-a'], tag: racine-oubliee, say: 'Tu as trouvé $x^2$, pas encore $x$.'}
+          - {when: ['sqrt(d)', '-sqrt(d)'], tag: coefficient, say: 'Divise d''abord les deux membres par $<<c>>$.'}
+    hints:
+      question: 'Que vaut $x^2$ tout seul ?'
+      idea: 'Si $a > 0$, l''équation $x^2 = a$ a deux solutions opposées.'
+      method: 'Divise les deux membres par le nombre devant $x^2$, puis prends la racine carrée, avec les deux signes.'
+      first_line: '$x^2 = \frac{<<d>>}{<<c>>}$'
+    solution:
+      - '$x^2 = \frac{<<d>>}{<<c>>} = <<a>>$'
+      - '$x = \sqrt{<<a>>}$ ou $x = -\sqrt{<<a>>}$'
+      - 'Les solutions sont $<<k>>$ et $<<-k>>$.'
+
+  - id: 3AC-C03.1-t6
+    level: 2
+    params: {k: {range: [2, 7]}, n: {choices: [2, 3, 5, 6, 7, 10]}}
+    constraints: ['k != n']
+    derived: {a: 'k*k*n'}
+    statement: 'L''équation $x^2 = <<a>>$ a deux solutions. Écris-les le plus simplement possible.'
+    fields:
+      - id: pos
+        label: 'Solution positive'
+        type: expression
+        answer: 'k*sqrt(n)'
+        form: simplified_root
+        mistakes:
+          - {when: 'a', tag: racine-oubliee, say: 'Tu as recopié $x^2$. Il faut trouver $x$.'}
+          - {when: 'Rational(a, 2)', tag: moitie, say: 'Prendre la racine carrée, ce n''est pas diviser par 2.'}
+      - id: neg
+        label: 'Solution négative'
+        type: expression
+        answer: '-k*sqrt(n)'
+        form: simplified_root
+        mistakes:
+          - {when: 'k*sqrt(n)', tag: signe, say: 'On demande la solution **négative**.'}
+          - {when: '-a', tag: racine-oubliee, say: 'Il faut prendre la racine carrée avant de changer le signe.'}
+    hints:
+      question: 'Quels nombres ont pour carré $<<a>>$ ?'
+      idea: 'Pour $a > 0$, les solutions de $x^2 = a$ sont deux nombres opposés : des racines carrées.'
+      method: 'Écris la racine de $<<a>>$, fais sortir le plus grand carré parfait s''il y en a un, puis prends l''opposé.'
+      first_line: '$x = \sqrt{<<a>>}$ ou $x = -\sqrt{<<a>>}$'
+    solution:
+      - '$x = \sqrt{<<a>>}$ ou $x = -\sqrt{<<a>>}$'
+      - '$<<a>> = <<k*k>> \times <<n>>$'
+      - 'Les solutions sont $<<k*sqrt(n)>>$ et $<<-k*sqrt(n)>>$.'
+
+  - id: 3AC-C03.1-t4
+    level: 2
+    params: {k: {range: [2, 8]}, n: {choices: [2, 3, 5, 6, 7]}}
+    constraints: ['k != n']
+    derived: {s: 'k*k*n'}
+    statement: 'Un tapis carré a une aire de $<<s>>$ dm². Quelle est la longueur exacte de son côté, écrite le plus simplement possible ?'
+    fields:
+      - id: r
+        label: 'Côté'
+        type: expression
+        answer: 'k*sqrt(n)'
+        form: simplified_root
+        unit: 'dm'
+        mistakes:
+          - {when: 'Rational(k*k*n, 4)', tag: perimetre, say: 'Diviser par 4 sert avec le **périmètre**. Ici on connaît l''aire.'}
+          - {when: 'Rational(k*k*n, 2)', tag: moitie, say: 'Aire $=$ côté $\times$ côté : ce n''est pas le double du côté.'}
+          - {when: 'k**2*sqrt(n)', tag: carre-sorti, say: 'Le carré parfait sort de la racine sous la forme de sa racine.'}
+    hints:
+      question: 'Quel calcul relie le côté d''un carré à son aire ?'
+      idea: 'Si $c$ est le côté, alors $c^2 = <<s>>$ et $c$ est positif.'
+      method: 'Prends la racine carrée de l''aire, puis fais sortir le carré parfait.'
+      first_line: '$c^2 = <<s>>$, donc $c = \sqrt{<<s>>}$'
+    solution:
+      - '$c^2 = <<s>>$ avec $c > 0$, donc $c = \sqrt{<<s>>}$'
+      - '$c = \sqrt{<<k**2>> \times <<n>>}$'
+      - '$c = <<k>>\sqrt{<<n>>}$ dm'
+
+  - id: 3AC-C03.1-t5
+    level: 3
+    params: {c: {range: [2, 5]}, d: {range: [2, 5]}, e: {range: [2, 6]}, p: {range: [2, 3]}, n: {choices: [2, 3, 5, 7]}}
+    constraints: ['c != d', 'c != e', 'd != e', 'c + p*d - e != 0', 'c + p*d - e != 1', 'c*c + p*d*d - e*e != c + p*d - e']
+    derived: {u: 'c*c*n', v: 'd*d*n', w: 'e*e*n', r: 'c + p*d - e'}
+    statement: 'Simplifie : $F = \sqrt{<<u>>} + <<p>>\sqrt{<<v>>} - \sqrt{<<w>>}$'
+    fields:
+      - id: r
+        label: '$F =$'
+        type: expression
+        answer: 'r*sqrt(n)'
+        form: simplified_root
+        mistakes:
+          - {when: '(c*c + p*d*d - e*e)*sqrt(n)', tag: carre-sorti, say: 'Quand un carré sort de la racine, prends sa racine carrée.'}
+          - {when: '(c + d - e)*sqrt(n)', tag: coefficient-oublie, say: 'Le coefficient $<<p>>$ devant la deuxième racine a disparu.'}
+          - {when: '(c + p*d + e)*sqrt(n)', tag: signe, say: 'Le dernier terme est **soustrait**.'}
+    hints:
+      question: 'Les trois nombres sous les racines ont-ils un facteur commun qui n''est pas un carré ?'
+      idea: 'On ne peut ajouter que des racines identiques : $a\sqrt{n} + b\sqrt{n} = (a+b)\sqrt{n}$.'
+      method: 'Écris chaque nombre comme carré $\times <<n>>$, simplifie chaque racine, puis réduis.'
+      first_line: '$F = \sqrt{<<c*c>> \times <<n>>} + <<p>>\sqrt{<<d*d>> \times <<n>>} - \sqrt{<<e*e>> \times <<n>>}$'
+    solution:
+      - '$F = <<c>>\sqrt{<<n>>} + <<p>> \times <<d>>\sqrt{<<n>>} - <<e>>\sqrt{<<n>>}$'
+      - '$F = <<c>>\sqrt{<<n>>} + <<p*d>>\sqrt{<<n>>} - <<e>>\sqrt{<<n>>}$'
+      - '$F = <<r*sqrt(n)>>$'

@@ -1,0 +1,179 @@
+skill: 3AC-C07.2
+
+lesson:
+  idea:
+    - 'Dans un triangle rectangle, Pythagore dit : adjacent² $+$ opposé² $=$ hypoténuse². En divisant par hypoténuse², on obtient $\cos^2\alpha + \sin^2\alpha = 1$.'
+    - 'En divisant le sinus par le cosinus, l''hypoténuse se simplifie : il reste opposé sur adjacent, c''est la tangente.'
+    - 'Les deux angles aigus d''un triangle rectangle s''ajoutent à $90°$. Le côté opposé à l''un est adjacent à l''autre : sinus et cosinus s''échangent.'
+  example:
+    statement: 'L''angle $\alpha$ est aigu et $\sin\alpha = \frac{3}{5}$. Calcule $\cos\alpha$ et $\tan\alpha$.'
+    steps:
+      - '$\cos^2\alpha = 1 - \sin^2\alpha = 1 - \frac{9}{25} = \frac{16}{25}$'
+      - 'Pour un angle aigu, $\cos\alpha > 0$, donc $\cos\alpha = \frac{4}{5}$.'
+      - '$\tan\alpha = \frac{\sin\alpha}{\cos\alpha} = \frac{3}{4}$'
+  remember:
+    - 'Pour un angle aigu $\alpha$ : $\cos^2\alpha + \sin^2\alpha = 1$.'
+    - '$\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$'
+    - 'Si $\alpha + \beta = 90°$ : $\cos\alpha = \sin\beta$ et $\sin\alpha = \cos\beta$.'
+
+templates:
+  - id: 3AC-C07.2-t1
+    level: 1
+    params: {m: {range: [2, 8]}, n: {range: [1, 7]}, s: {range: [0, 1]}}
+    constraints: ['n < m', 'gcd(m, n) == 1', 'gcd(m - n, 2) == 1']
+    derived:
+      p: '(1-s)*(m*m-n*n) + s*2*m*n'
+      q: 's*(m*m-n*n) + (1-s)*2*m*n'
+      h: 'm*m+n*n'
+    statement: 'L''angle $\alpha$ est aigu et $\sin\alpha = <<Rational(p, h)>>$. Calcule $\cos\alpha$.'
+    fields:
+      - id: cos
+        label: '$\cos\alpha =$'
+        type: number
+        answer: 'Rational(q, h)'
+        form: irreducible
+        mistakes:
+          - {when: '1 - Rational(p, h)', tag: carres-oublies, say: 'La relation porte sur les **carrés** du cosinus et du sinus.'}
+          - {when: '1 - Rational(p, h)**2', tag: racine-oubliee, say: 'Tu as trouvé $\cos^2\alpha$. Il reste une étape.'}
+          - {when: 'Rational(p, h)', tag: sinus-recopie, say: 'C''est le sinus. Utilise la relation entre les deux.'}
+    hints:
+      question: 'Quelle égalité relie toujours le cosinus et le sinus d''un même angle ?'
+      idea: '$\cos^2\alpha + \sin^2\alpha = 1$, et $\cos\alpha$ est positif car $\alpha$ est aigu.'
+      method: 'Calcule $\sin^2\alpha$, soustrais-le de $1$, puis prends la racine.'
+      first_line: '$\cos^2\alpha = 1 - \left(<<Rational(p, h)>>\right)^2$'
+    solution:
+      - '$\cos^2\alpha = 1 - \sin^2\alpha$'
+      - '$\cos^2\alpha = 1 - <<Rational(p*p, h*h)>> = <<Rational(q*q, h*h)>>$'
+      - '$\cos\alpha = <<Rational(q, h)>>$'
+
+  - id: 3AC-C07.2-t2
+    level: 1
+    params: {t: {range: [5, 85]}, k: {range: [2, 9]}}
+    constraints: ['t != 45']
+    derived: {u: '90 - t'}
+    statement: 'Sans calculatrice. Trouve l''angle aigu $x$ tel que $\cos x° = \sin <<t>>°$, puis calcule $E = \sin^2 <<t>>° + \sin^2 <<u>>° + <<k>>$.'
+    fields:
+      - id: x
+        label: '$x =$'
+        type: number
+        answer: 'u'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 't', tag: meme-angle, say: 'Le sinus et le cosinus s''échangent entre deux angles **complémentaires**.'}
+          - {when: '180 - t', tag: supplementaire, say: 'Des angles complémentaires s''ajoutent à $90°$, pas à $180°$.'}
+      - id: e
+        label: '$E =$'
+        type: number
+        answer: '1 + k'
+        form: irreducible
+        mistakes:
+          - {when: '2 + k', tag: carres, say: 'La somme des deux carrés ne vaut pas $2$ : remplace un sinus par un cosinus.'}
+          - {when: 'k', tag: somme-oubliee, say: 'Les deux carrés ne s''annulent pas.'}
+    hints:
+      question: 'Que vaut $<<t>> + <<u>>$ ?'
+      idea: 'Les angles $<<t>>°$ et $<<u>>°$ sont complémentaires : le sinus de l''un est le cosinus de l''autre.'
+      method: 'Trouve le complément de $<<t>>°$. Dans $E$, remplace $\sin <<u>>°$ par un cosinus, puis utilise la relation des carrés.'
+      first_line: '$\sin <<u>>° = \cos <<t>>°$'
+    solution:
+      - '$\sin <<t>>° = \cos (90° - <<t>>°)$, donc $x = <<u>>°$.'
+      - '$E = \sin^2 <<t>>° + \cos^2 <<t>>° + <<k>>$'
+      - '$E = 1 + <<k>> = <<1+k>>$'
+
+  - id: 3AC-C07.2-t3
+    level: 2
+    params: {m: {range: [2, 8]}, n: {range: [1, 7]}, s: {range: [0, 1]}}
+    constraints: ['n < m', 'gcd(m, n) == 1', 'gcd(m - n, 2) == 1']
+    derived:
+      p: '(1-s)*(m*m-n*n) + s*2*m*n'
+      q: 's*(m*m-n*n) + (1-s)*2*m*n'
+      h: 'm*m+n*n'
+    statement: 'L''angle $\alpha$ est aigu et $\cos\alpha = <<Rational(p, h)>>$. Calcule $\sin\alpha$, puis $\tan\alpha$.'
+    fields:
+      - id: sin
+        label: '$\sin\alpha =$'
+        type: number
+        answer: 'Rational(q, h)'
+        form: irreducible
+        mistakes:
+          - {when: '1 - Rational(p, h)', tag: carres-oublies, say: 'La relation porte sur les **carrés**.'}
+          - {when: '1 - Rational(p, h)**2', tag: racine-oubliee, say: 'Tu as trouvé $\sin^2\alpha$. Il reste une étape.'}
+      - id: tan
+        label: '$\tan\alpha =$'
+        type: number
+        answer: 'Rational(q, p)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(p, q)', tag: rapport-inverse, say: 'La tangente est le **sinus** divisé par le cosinus.'}
+          - {when: 'Rational(p*q, h*h)', tag: produit, say: 'Il faut diviser, pas multiplier.'}
+    hints:
+      question: 'Quelle relation utiliser d''abord : celle des carrés ou celle de la tangente ?'
+      idea: 'Le sinus vient de $\cos^2\alpha + \sin^2\alpha = 1$ ; la tangente est le quotient.'
+      method: 'Calcule $\sin^2\alpha$, prends la racine positive, puis divise par le cosinus.'
+      first_line: '$\sin^2\alpha = 1 - \left(<<Rational(p, h)>>\right)^2$'
+    solution:
+      - '$\sin^2\alpha = 1 - <<Rational(p*p, h*h)>> = <<Rational(q*q, h*h)>>$'
+      - '$\sin\alpha = <<Rational(q, h)>>$ car $\alpha$ est aigu.'
+      - '$\tan\alpha = \frac{\sin\alpha}{\cos\alpha} = <<Rational(q, p)>>$'
+
+  - id: 3AC-C07.2-t4
+    level: 2
+    params: {m: {range: [2, 8]}, n: {range: [1, 7]}, s: {range: [0, 1]}}
+    constraints: ['n < m', 'gcd(m, n) == 1', 'gcd(m - n, 2) == 1']
+    derived:
+      p: '(1-s)*(m*m-n*n) + s*2*m*n'
+      q: 's*(m*m-n*n) + (1-s)*2*m*n'
+      h: 'm*m+n*n'
+    statement: 'Le triangle $ABC$ est rectangle en $A$ et $\cos\widehat{B} = <<Rational(p, h)>>$. Donne $\sin\widehat{C}$, puis $\cos\widehat{C}$.'
+    fields:
+      - id: sinc
+        label: '$\sin\widehat{C} =$'
+        type: number
+        answer: 'Rational(p, h)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(q, h)', tag: complementaires, say: 'Les angles $\widehat{B}$ et $\widehat{C}$ sont complémentaires : cosinus et sinus s''échangent.'}
+          - {when: '1 - Rational(p, h)', tag: soustraction, say: 'Deux angles complémentaires n''ont pas des rapports qui s''ajoutent à $1$.'}
+      - id: cosc
+        label: '$\cos\widehat{C} =$'
+        type: number
+        answer: 'Rational(q, h)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(p, h)', tag: meme-angle, say: 'Le cosinus de $\widehat{C}$ n''est pas celui de $\widehat{B}$.'}
+          - {when: '1 - Rational(p, h)**2', tag: racine-oubliee, say: 'Tu as trouvé un carré. Il reste une étape.'}
+    hints:
+      question: 'Que vaut la somme des angles $\widehat{B}$ et $\widehat{C}$ ?'
+      idea: '$\widehat{B} + \widehat{C} = 90°$ : le sinus de l''un est le cosinus de l''autre.'
+      method: 'Lis d''abord $\sin\widehat{C}$ grâce aux angles complémentaires, puis utilise la relation des carrés.'
+      first_line: '$\widehat{C} = 90° - \widehat{B}$'
+    solution:
+      - '$\sin\widehat{C} = \cos\widehat{B} = <<Rational(p, h)>>$'
+      - '$\cos^2\widehat{C} = 1 - \sin^2\widehat{C} = <<Rational(q*q, h*h)>>$'
+      - '$\cos\widehat{C} = <<Rational(q, h)>>$'
+
+  - id: 3AC-C07.2-t5
+    level: 3
+    params: {p: {range: [1, 7]}, q: {range: [2, 7]}, a: {range: [2, 5]}, b: {range: [1, 6]}}
+    constraints: ['gcd(p, q) == 1', 'p != q']
+    derived: {res: 'Rational(a*p, q) + b'}
+    statement: 'L''angle $\alpha$ est aigu et $\tan\alpha = <<Rational(p, q)>>$. Calcule $E = \frac{<<a>>\sin\alpha + <<term(b, "\\cos\\alpha")>>}{\cos\alpha}$.'
+    fields:
+      - id: e
+        label: '$E =$'
+        type: number
+        answer: 'res'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(a*q, p) + b', tag: tangente-inversee, say: 'La tangente est le sinus sur le cosinus, pas l''inverse.'}
+          - {when: 'Rational(a*p, q)', tag: terme-perdu, say: 'Le second terme se divise aussi par $\cos\alpha$ : il ne disparaît pas.'}
+          - {when: 'Rational((a+b)*p, q)', tag: partage, say: 'Sépare la fraction : seul le premier terme donne une tangente.'}
+    hints:
+      question: 'Peux-tu couper cette fraction en deux fractions ?'
+      idea: '$\frac{\sin\alpha}{\cos\alpha} = \tan\alpha$ et $\frac{\cos\alpha}{\cos\alpha} = 1$.'
+      method: 'Divise chaque terme du haut par $\cos\alpha$, puis remplace la tangente par sa valeur.'
+      first_line: '$E = <<a>> \times \frac{\sin\alpha}{\cos\alpha} + <<b>> \times \frac{\cos\alpha}{\cos\alpha}$'
+    solution:
+      - '$E = <<a>> \times \frac{\sin\alpha}{\cos\alpha} + <<b>>$'
+      - '$E = <<a>> \times \tan\alpha + <<b>>$'
+      - '$E = <<a>> \times <<Rational(p, q)>> + <<b>> = <<res>>$'

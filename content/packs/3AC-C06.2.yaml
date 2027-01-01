@@ -1,0 +1,146 @@
+skill: 3AC-C06.2
+
+lesson:
+  idea:
+    - 'Ajouter ou soustraire un même nombre aux deux membres d''une inégalité ne change pas l''ordre : on décale les deux nombres de la même façon.'
+    - 'Multiplier par un nombre **positif** garde l''ordre. Multiplier par un nombre **négatif** le renverse : $2 < 5$, mais $-2 > -5$.'
+    - 'Pour comparer deux expressions, tu peux étudier le signe de leur différence.'
+  example:
+    statement: 'On sait que $x < y$. Compare $-3x+1$ et $-3y+1$.'
+    steps:
+      - '$x < y$'
+      - 'On multiplie par $-3$, négatif, donc l''ordre change : $-3x > -3y$.'
+      - 'On ajoute $1$ : $-3x+1 > -3y+1$.'
+  remember:
+    - 'Si $a < b$, alors $a + c < b + c$ et $a - c < b - c$.'
+    - 'Si $a < b$ et $c > 0$, alors $ac < bc$.'
+    - 'Si $a < b$ et $c < 0$, alors $ac > bc$.'
+    - 'Si $a - b > 0$, alors $a > b$.'
+
+templates:
+  - id: 3AC-C06.2-t1
+    level: 1
+    params: {u: {choices: ['a', 'm', 'x']}, v: {choices: ['b', 'n', 'y']}, k: {choices: [-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9]}}
+    statement: 'On sait que $<<u>> < <<v>>$. Compare $<<k>><<u>>$ et $<<k>><<v>>$.'
+    fields:
+      - id: r
+        label: 'Quelle écriture est vraie ?'
+        type: choice
+        options: ['$<<k>><<u>> < <<k>><<v>>$', '$<<k>><<u>> > <<k>><<v>>$', 'On ne peut pas savoir.']
+        answer: '(1 - k/abs(k))/2'
+        mistakes:
+          - {when: '(1 + k/abs(k))/2', tag: sens-de-l-ordre, say: 'Regarde le signe du nombre par lequel tu multiplies.'}
+          - {when: '2', tag: information-suffisante, say: 'Tu connais l''ordre des deux nombres et le signe du multiplicateur : cela suffit.'}
+    hints:
+      question: 'Le nombre par lequel on multiplie est-il positif ou négatif ?'
+      idea: 'Un multiplicateur positif garde l''ordre, un multiplicateur négatif le renverse.'
+      method: 'Regarde le signe de $<<k>>$, puis essaie avec des nombres, par exemple $1 < 2$.'
+      first_line: 'On part de $<<u>> < <<v>>$ et on multiplie les deux membres par $<<k>>$.'
+    solution:
+      - 'On part de $<<u>> < <<v>>$.'
+      - 'On regarde le signe de $<<k>>$ : s''il est négatif, le sens de l''inégalité change.'
+      - '$<<k>><<v>> - (<<k>><<u>>) = <<k>>(<<v>> - <<u>>)$, avec $<<v>> - <<u>> > 0$.'
+      - 'La différence $<<k>><<v>> - (<<k>><<u>>)$ a donc le signe de $<<k>>$.'
+      - 'Donc $<<k>><<u>> <<rel(0, k)>> <<k>><<v>>$.'
+
+  - id: 3AC-C06.2-t2
+    level: 1
+    params: {p: {range: [-9, 9]}, c: {choices: [-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9]}}
+    constraints: ['p != 0', 'p*c != p+c']
+    statement: 'On sait que $x < <<p>>$. Complète avec le plus petit nombre possible : $x <<signed(c)>> < \ldots$'
+    fields:
+      - id: r
+        label: 'Nombre'
+        type: number
+        answer: 'p+c'
+        mistakes:
+          - {when: 'p-c', tag: operation-inversee, say: 'Fais à droite la même opération qu''à gauche.'}
+          - {when: 'p*c', tag: produit, say: 'Ici on ajoute un nombre, on ne multiplie pas.'}
+    hints:
+      question: 'Quelle opération a-t-on faite sur $x$ ?'
+      idea: 'On fait la même opération sur les deux membres, et l''ordre ne change pas.'
+      method: 'Applique à $<<p>>$ exactement ce qui est fait à $x$.'
+      first_line: '$x <<signed(c)>> < <<p>> <<signed(c)>>$'
+    solution:
+      - 'On fait la même opération des deux côtés : l''ordre est gardé.'
+      - '$x <<signed(c)>> < <<p>> <<signed(c)>>$'
+      - '$x <<signed(c)>> < <<p+c>>$'
+
+  - id: 3AC-C06.2-t3
+    level: 2
+    params: {k: {choices: [-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9]}, c: {choices: [-9, -7, -5, -3, -2, 2, 3, 5, 7, 9]}}
+    statement: 'On sait que $a > b$. Compare $A = <<k>>a <<signed(c)>>$ et $B = <<k>>b <<signed(c)>>$.'
+    fields:
+      - id: r
+        label: 'Quelle écriture est vraie ?'
+        type: choice
+        options: ['$A > B$', '$A < B$', 'On ne peut pas savoir.']
+        answer: '(1 - k/abs(k))/2'
+        mistakes:
+          - {when: '(1 + k/abs(k))/2', tag: sens-de-l-ordre, say: 'Le sens dépend du signe du nombre qui **multiplie**, pas de celui qu''on ajoute.'}
+          - {when: '2', tag: information-suffisante, say: 'Fais les deux opérations une par une à partir de $a > b$ : on peut conclure.'}
+    hints:
+      question: 'Quelles deux opérations transforment $a$ en $A$ ?'
+      idea: 'La multiplication peut changer le sens, l''addition ne le change jamais.'
+      method: 'Multiplie d''abord les deux membres de $a > b$ en regardant le signe, puis ajoute.'
+      first_line: 'Multiplie les deux membres de $a > b$ par $<<k>>$.'
+    solution:
+      - 'On part de $a > b$.'
+      - 'On multiplie par $<<k>>$ : le sens change seulement si ce nombre est négatif.'
+      - 'On ajoute $<<c>>$ : le sens ne change pas.'
+      - '$A - B = <<k>>(a-b)$ avec $a - b > 0$.'
+      - '$A - B$ a donc le signe de $<<k>>$.'
+      - 'Donc $A <<rel(k, 0)>> B$.'
+
+  - id: 3AC-C06.2-t4
+    level: 3
+    params: {p: {range: [1, 7]}, q: {range: [1, 7]}, r: {range: [1, 40]}}
+    constraints: ['p*q != r', 'p*q + r != r - p*q']
+    derived: {d: 'p*q - r'}
+    statement: 'Pour tout nombre $x$, on pose $A = (x+<<p>>)(x+<<q>>)$ et $B = x^2 + <<p+q>>x + <<r>>$. Compare $A$ et $B$.'
+    fields:
+      - id: diff
+        label: '$A - B =$'
+        type: number
+        answer: 'd'
+        mistakes:
+          - {when: 'r - p*q', tag: ordre-soustraction, say: 'On demande $A - B$, pas $B - A$.'}
+          - {when: 'p*q + r', tag: signe-soustraction, say: 'En soustrayant $B$, tous les termes de $B$ changent de signe.'}
+      - id: conclusion
+        label: 'Conclusion'
+        type: choice
+        options: ['$A > B$ pour tout $x$', '$A < B$ pour tout $x$', 'Cela dépend de la valeur de $x$']
+        answer: '(1 - d/abs(d))/2'
+        mistakes:
+          - {when: '(1 + d/abs(d))/2', tag: sens-de-la-difference, say: 'Le signe de $A - B$ donne l''ordre : positif veut dire que $A$ est le plus grand.'}
+          - {when: '2', tag: x-disparait, say: 'Regarde ta différence : $x$ y est-il encore ?'}
+    hints:
+      question: 'Que reste-t-il si tu calcules $A - B$ ?'
+      idea: 'Le signe de $A - B$ indique lequel des deux est le plus grand.'
+      method: 'Développe $A$, soustrais $B$ en changeant tous les signes, réduis, puis regarde le signe.'
+      first_line: '$A = x^2 + <<p+q>>x + <<p*q>>$'
+    solution:
+      - '$A = x^2 + <<p+q>>x + <<p*q>>$'
+      - '$A - B = x^2 + <<p+q>>x + <<p*q>> - x^2 - <<p+q>>x - <<r>>$'
+      - '$A - B = <<d>>$'
+      - 'Le signe de $<<d>>$ ne dépend pas de $x$.'
+      - '$<<d>> <<rel(d, 0)>> 0$, donc $A <<rel(d, 0)>> B$ pour tout $x$.'
+
+  - id: 3AC-C06.2-t5
+    level: 2
+    params: {k: {range: [2, 40]}, c: {range: [1, 40]}}
+    statement: 'On sait que $a < b$. Remets dans l''ordre la démonstration de $<<c>> - <<k>>a > <<c>> - <<k>>b$.'
+    fields:
+      - id: r
+        label: 'Les étapes dans l''ordre'
+        type: order
+        options: ['On part de $a < b$.', 'On multiplie par $-<<k>>$, négatif : $-<<k>>a > -<<k>>b$.', 'On ajoute $<<c>>$ : $<<c>> - <<k>>a > <<c>> - <<k>>b$.']
+    hints:
+      question: 'De quoi part-on, et à quoi veut-on arriver ?'
+      idea: 'On construit l''expression à partir de $a$ et $b$, une opération à la fois.'
+      method: 'Cherche d''abord l''hypothèse, puis la ligne qui transforme $a$, puis celle qui termine l''expression.'
+      first_line: 'La première ligne est l''hypothèse donnée dans l''énoncé.'
+    solution:
+      - 'Hypothèse : $a < b$.'
+      - 'Multiplication par un nombre négatif : l''ordre change.'
+      - 'Addition de $<<c>>$ : l''ordre est gardé, donc $<<c>> - <<k>>a > <<c>> - <<k>>b$.'

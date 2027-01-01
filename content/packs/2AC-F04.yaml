@@ -1,0 +1,67 @@
+skill: 2AC-F04
+
+lesson:
+  idea:
+    - 'Une équation est une égalité avec un nombre inconnu $x$. La résoudre, c''est trouver la valeur de $x$ qui la rend vraie.'
+    - 'Une égalité est comme une balance : si on fait la même opération des deux côtés, elle reste en équilibre.'
+  example:
+    statement: 'Résous $5x - 4 = 2x + 11$.'
+    steps:
+      - 'On enlève $2x$ des deux côtés : $3x - 4 = 11$.'
+      - 'On ajoute $4$ des deux côtés : $3x = 15$.'
+      - 'On divise par $3$ : $x = 5$.'
+      - 'Vérification : $5 \times 5 - 4 = 21$ et $2 \times 5 + 11 = 21$.'
+  remember:
+    - 'On peut ajouter ou soustraire le même nombre aux deux membres.'
+    - 'On peut multiplier ou diviser les deux membres par le même nombre **non nul**.'
+
+templates:
+  - id: 2AC-F04-t1
+    level: 1
+    params: {a: {range: [2, 9]}, b: {choices: [-15, -12, -9, -7, -5, -4, -3, -2, 2, 3, 4, 5, 7, 9, 12, 15]}, s: {choices: [-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9]}}
+    constraints: ['a*(s - 1) != s']
+    derived: {c: 'a*s + b'}
+    statement: 'Résous l''équation : $<<a>>x <<signed(b)>> = <<c>>$'
+    fields:
+      - id: r
+        label: '$x =$'
+        type: number
+        answer: 's'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(c + b, a)', tag: signe-transposition, say: 'Pour supprimer $<<signed(b)>>$, fais l''opération contraire des deux côtés.'}
+          - {when: 'c - b - a', tag: soustrait-au-lieu-diviser, say: '$<<a>>x$ veut dire $<<a>>$ fois $x$ : pour isoler $x$, on divise.'}
+    hints:
+      question: 'Qu''est-ce qui a été fait à $x$, et dans quel ordre ?'
+      idea: 'On fait les opérations contraires, la même des deux côtés.'
+      method: 'Supprime d''abord le nombre ajouté à $<<a>>x$, puis divise par le coefficient de $x$.'
+      first_line: '$<<a>>x = <<c>> <<signed(-b)>>$'
+    solution:
+      - '$<<a>>x = <<c>> <<signed(-b)>>$'
+      - '$<<a>>x = <<a*s>>$'
+      - '$x = \frac{<<a*s>>}{<<a>>} = <<s>>$'
+
+  - id: 2AC-F04-t2
+    level: 2
+    params: {a: {range: [4, 9]}, c: {range: [2, 6]}, b: {choices: [-12, -9, -7, -5, -3, -2, 2, 3, 5, 7, 9, 12]}, s: {choices: [-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]}}
+    constraints: ['a - c >= 2', '(a - c)*s + b != 0']
+    derived: {d: '(a - c)*s + b', m: 'a - c'}
+    statement: 'Résous l''équation : $<<a>>x <<signed(b)>> = <<c>>x <<signed(d)>>$'
+    fields:
+      - id: r
+        label: '$x =$'
+        type: number
+        answer: 's'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(d - b, a + c)', tag: signe-terme-x, say: 'Quand tu enlèves $<<c>>x$ du membre de droite, il faut aussi le soustraire à gauche.'}
+          - {when: 'Rational(d + b, a - c)', tag: signe-constante, say: 'Pour supprimer $<<signed(b)>>$, fais l''opération contraire des deux côtés.'}
+    hints:
+      question: 'Comment mettre tous les termes en $x$ du même côté ?'
+      idea: 'Les $x$ d''un côté, les nombres de l''autre.'
+      method: 'Soustrais $<<c>>x$ des deux côtés, puis supprime le nombre à gauche, puis divise.'
+      first_line: '$<<a>>x - <<c>>x = <<d>> <<signed(-b)>>$'
+    solution:
+      - '$<<a>>x - <<c>>x = <<d>> <<signed(-b)>>$'
+      - '$<<term(m, "x")>> = <<m*s>>$'
+      - 'On divise par $<<m>>$ : $x = <<s>>$.'

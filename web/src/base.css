@@ -1,0 +1,58 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 400 var(--fs-1) / 1.55 var(--font);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { font-weight: 650; line-height: 1.25; text-wrap: balance; margin: 0; }
+h1 { font-size: var(--fs-4); }
+h2 { font-size: var(--fs-3); }
+h3 { font-size: var(--fs-2); }
+p { margin: 0; max-width: 65ch; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+a { color: var(--action); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Focus moved by script (titles, result messages) is for screen readers, not a control. */
+[tabindex='-1']:focus { outline: none; }
+::selection { background: var(--chalk); color: var(--on-chalk); }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea {
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--s2) var(--s3);
+  background: var(--sheet);
+  border: 1px solid var(--text-2);
+  border-radius: var(--r-control);
+  caret-color: var(--ink);
+}
+textarea { min-height: 96px; resize: vertical; }
+input[type='radio'] { width: 20px; height: 20px; min-height: 0; accent-color: var(--action); flex: none; }
+input[type='file'] { border: 0; padding: 0; }
+label, legend { font-weight: 500; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: var(--s2); }
+
+.stack { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.stack-l { display: flex; flex-direction: column; gap: var(--s6); min-width: 0; }
+.stack-s { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.muted { color: var(--text-2); }
+.small { font-size: var(--fs-0); }
+.lead { font-size: var(--fs-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.panel { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-sheet); padding: var(--s4); }
+.rows { list-style: none; border-top: 1px solid var(--line); }
+.rows > li { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; justify-content: space-between; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+.rows > li:last-child { border-bottom: 0; }
+/* Maths and keys read left to right, even inside an Arabic sentence. */
+.math { font-size: 1.1em; direction: ltr; unicode-bidi: isolate; }
+.math .katex { font-size: 1.05em; }
+.math-scroll { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 2px 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,9 @@
+.answer { display: flex; flex-direction: column; gap: var(--s3); }
+.answer-field { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.answer-line { display: flex; gap: var(--s2); align-items: center; }
+.answer-unit { flex: none; font-weight: 500; }
+.answer-missing { color: var(--wrong); font-weight: 500; }
+.answer > .btn { align-self: flex-start; min-width: 160px; }
+.answer-dock { position: sticky; bottom: max(var(--bottom-nav, 0px), var(--kbd-h)); z-index: 5; background: var(--ground); padding-block: var(--s3); margin-block: calc(-1 * var(--s2)); }
+.answer-dock > .btn { align-self: stretch; }
+@media (min-width: 600px) { .answer-dock > .btn { align-self: flex-start; } }

@@ -1,0 +1,381 @@
+skill: 3AC-C04.2
+
+lesson:
+  idea:
+    - 'Le théorème de Thalès part de droites parallèles pour trouver des longueurs. La **réciproque** fait le chemin inverse : elle part des longueurs pour prouver que deux droites sont parallèles.'
+    - 'Si $\frac{AM}{AB} = \frac{AN}{AC}$, le point $N$ est placé sur $(AC)$ exactement comme $M$ sur $(AB)$. Mais il faut aussi le **même ordre** : sinon $N$ part du mauvais côté de $A$, et les droites ne sont plus parallèles.'
+    - 'Si les deux rapports sont différents, les droites ne peuvent pas être parallèles : sinon Thalès les rendrait égaux. C''est la **contraposée**.'
+  example:
+    statement: '$M \in [AB]$ et $N \in [AC]$ avec $AM = 2$, $AB = 6$, $AN = 3$ et $AC = 9$. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?'
+    steps:
+      - '$\frac{AM}{AB} = \frac{2}{6} = \frac{1}{3}$'
+      - '$\frac{AN}{AC} = \frac{3}{9} = \frac{1}{3}$'
+      - 'Donc $\frac{AM}{AB} = \frac{AN}{AC}$, et les points $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés dans le même ordre.'
+      - 'D''après la réciproque du théorème de Thalès, $(MN) // (BC)$.'
+  remember:
+    - 'Réciproque : si $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés **dans le même ordre** et si $\frac{AM}{AB} = \frac{AN}{AC}$, alors $(MN) // (BC)$.'
+    - 'Contraposée : si $\frac{AM}{AB} \neq \frac{AN}{AC}$, alors $(MN)$ et $(BC)$ ne sont pas parallèles.'
+    - 'Calcule les deux rapports **séparément**, puis compare-les.'
+
+templates:
+  - id: 3AC-C04.2-t1
+    level: 1
+    params: {p: {range: [1, 5]}, q: {range: [2, 7]}, u: {range: [2, 5]}, w: {range: [2, 6]}, d: {choices: [0]}}
+    constraints: ['p < q', 'gcd(p, q) == 1', 'u != w', '3*w <= 5*u', '3*u <= 5*w', 'p*w + d > 0', 'p*w + d < q*w']
+    derived: {am: 'p*u', ab: 'q*u', an: 'p*w + d', ac: 'q*w'}
+    statement: 'Dans le triangle $ABC$, $M \in [AB]$ et $N \in [AC]$. On donne $AM = <<am>>$, $AB = <<ab>>$, $AN = <<an>>$ et $AC = <<ac>>$. Calcule les deux rapports, puis conclus.'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['-ab/2', '-ab*sqrt(3)/2']
+        C: ['ac/2', '-ac*sqrt(3)/2']
+        M: ['-am/2', '-am*sqrt(3)/2']
+        N: ['an/2', '-an*sqrt(3)/2']
+      segments:
+        - {from: A, to: M}
+        - {from: M, to: B}
+        - {from: A, to: N}
+        - {from: N, to: C}
+        - {from: B, to: C}
+        - {from: M, to: N}
+      alt: 'Triangle ABC avec un point M sur [AB] et un point N sur [AC], reliés par un segment.'
+    fields:
+      - id: r1
+        label: '$\frac{AM}{AB} =$'
+        type: number
+        answer: 'Rational(am, ab)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(am, ab - am)', tag: mauvais-segment, say: 'Tu as divisé par $MB$. Le rapport demandé a $AB$ au dénominateur.'}
+          - {when: 'Rational(ab, am)', tag: rapport-inverse, say: 'Le rapport est à l''envers : $AM$ au numérateur.'}
+      - id: r2
+        label: '$\frac{AN}{AC} =$'
+        type: number
+        answer: 'Rational(an, ac)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(an, ac - an)', tag: mauvais-segment, say: 'Tu as divisé par $NC$. Le dénominateur est $AC$.'}
+          - {when: 'Rational(ac, an)', tag: rapport-inverse, say: 'Le rapport est à l''envers : $AN$ au numérateur.'}
+      - id: c
+        label: 'Conclusion'
+        type: choice
+        options:
+          - '$(MN) // (BC)$, d''après la réciproque du théorème de Thalès.'
+          - '$(MN)$ et $(BC)$ ne sont pas parallèles, d''après la contraposée du théorème de Thalès.'
+          - 'On ne peut rien dire, car $BC$ est inconnu.'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: conclusion, say: 'Simplifie bien les deux quotients avant de les comparer.'}
+          - {when: 2, tag: longueur-inutile, say: 'La réciproque n''a pas besoin de la longueur $BC$.'}
+    hints:
+      question: 'Quels deux quotients partant de $A$ faut-il comparer ?'
+      idea: 'Des rapports égaux (et des points dans le même ordre) donnent des droites parallèles. Des rapports différents, non.'
+      method: 'Calcule $\frac{AM}{AB}$ et $\frac{AN}{AC}$, simplifie chacun, puis compare.'
+      first_line: '$\frac{AM}{AB} = \frac{<<am>>}{<<ab>>}$, puis fais la même chose sur $(AC)$.'
+    solution:
+      - '$\frac{AM}{AB} = \frac{<<am>>}{<<ab>>} = <<Rational(am, ab)>>$'
+      - 'Avec $AN = <<an>>$ et $AC = <<ac>>$ : $\frac{AN}{AC} = <<Rational(an, ac)>>$.'
+      - 'Les points sont dans le même ordre : on compare les deux rapports.'
+      - 'Les rapports sont égaux, donc d''après la réciproque de Thalès, $(MN) // (BC)$.'
+
+
+  - id: 3AC-C04.2-t2
+    level: 1
+    params: {p: {range: [1, 5]}, q: {range: [2, 6]}, u: {range: [2, 5]}, w: {range: [2, 6]}}
+    constraints: ['p != q', 'gcd(p, q) == 1', '5*p >= 2*q', '5*p <= 8*q', 'u != w', '3*w <= 5*u', '3*u <= 5*w']
+    derived: {am: 'p*u', ab: 'q*u', an: 'p*w', ac: 'q*w'}
+    statement: 'Les droites $(BM)$ et $(CN)$ se coupent en $A$. Les points $M$, $A$, $B$ sont alignés dans cet ordre, et les points $N$, $A$, $C$ aussi. On donne $AM = <<am>>$, $AB = <<ab>>$, $AN = <<an>>$ et $AC = <<ac>>$. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?'
+    fields:
+      - id: r
+        label: '$\frac{AM}{AB} =$'
+        type: number
+        answer: 'Rational(am, ab)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(ab, am)', tag: rapport-inverse, say: 'Le rapport est à l''envers : $AM$ au numérateur.'}
+          - {when: 'Rational(am, am + ab)', tag: longueur-totale, say: 'Le dénominateur est $AB$, pas la longueur $MB$.'}
+      - id: c
+        label: 'Conclusion'
+        type: choice
+        options:
+          - 'Oui : $(MN) // (BC)$, d''après la réciproque du théorème de Thalès.'
+          - 'Non : les points ne sont pas alignés dans le même ordre.'
+          - 'Non : les deux rapports ne sont pas égaux.'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: ordre, say: 'Compare : $M$, $A$, $B$ et $N$, $A$, $C$. Où se trouve $A$ dans chaque liste ?'}
+          - {when: 2, tag: rapports, say: 'Calcule et simplifie aussi $\frac{AN}{AC}$ avant de conclure.'}
+    hints:
+      question: 'Que faut-il vérifier : seulement des rapports, ou aussi autre chose ?'
+      idea: 'La réciproque demande deux choses : l''ordre des points et l''égalité des rapports.'
+      method: 'Regarde la place de $A$ dans les deux alignements, puis calcule $\frac{AM}{AB}$ et $\frac{AN}{AC}$.'
+      first_line: '$\frac{AM}{AB} = \frac{<<am>>}{<<ab>>}$ et $\frac{AN}{AC} = \frac{<<an>>}{<<ac>>}$'
+    solution:
+      - '$\frac{AM}{AB} = \frac{<<am>>}{<<ab>>} = <<Rational(am, ab)>>$'
+      - '$\frac{AN}{AC} = \frac{<<an>>}{<<ac>>} = <<Rational(an, ac)>>$'
+      - '$M$, $A$, $B$ et $N$, $A$, $C$ sont alignés dans le même ordre.'
+      - 'D''après la réciproque du théorème de Thalès, $(MN) // (BC)$.'
+
+  - id: 3AC-C04.2-t3
+    level: 2
+    params: {p: {range: [1, 5]}, q: {range: [2, 7]}, u: {range: [2, 5]}, w: {range: [2, 6]}}
+    constraints: ['p < q', 'gcd(p, q) == 1', 'u != w']
+    derived: {am: 'p*u', ab: 'q*u', an: 'p*w', ac: 'q*w'}
+    statement: 'Les droites $(BM)$ et $(CN)$ se coupent en $A$. Les points $M$, $A$, $B$ sont alignés dans cet ordre, mais le point $N$ est sur le segment $[AC]$. On donne $AM = <<am>>$, $AB = <<ab>>$, $AN = <<an>>$ et $AC = <<ac>>$. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?'
+    fields:
+      - id: r
+        label: '$\frac{AN}{AC} =$'
+        type: number
+        answer: 'Rational(an, ac)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(an, ac - an)', tag: mauvais-segment, say: 'Tu as divisé par $NC$. Le dénominateur est $AC$.'}
+          - {when: 'Rational(ac, an)', tag: rapport-inverse, say: 'Le rapport est à l''envers : $AN$ au numérateur.'}
+      - id: c
+        label: 'Conclusion'
+        type: choice
+        options:
+          - 'Oui : $(MN) // (BC)$, d''après la réciproque du théorème de Thalès.'
+          - 'Non : les points ne sont pas alignés dans le même ordre.'
+          - 'Non : les deux rapports ne sont pas égaux.'
+        answer: '1'
+        mistakes:
+          - {when: 0, tag: ordre-oublie, say: 'Des rapports égaux ne suffisent pas. Fais un dessin : de quel côté de $A$ sont $M$ et $N$ ?'}
+          - {when: 2, tag: rapports, say: 'Calcule les deux rapports et simplifie-les avant de dire qu''ils sont différents.'}
+    hints:
+      question: 'Où est $A$ par rapport à $M$ et $B$ ? Et par rapport à $N$ et $C$ ?'
+      idea: 'La réciproque exige que $A$, $M$, $B$ et $A$, $N$, $C$ soient dans le même ordre.'
+      method: 'Fais un croquis des deux droites, place les points, puis vérifie l''ordre avant de comparer les rapports.'
+      first_line: 'Dans l''ordre : $M$, $A$, $B$ sur une droite, et $A$, $N$, $C$ sur l''autre.'
+    solution:
+      - '$\frac{AM}{AB} = \frac{<<am>>}{<<ab>>} = <<Rational(am, ab)>>$'
+      - '$\frac{AN}{AC} = \frac{<<an>>}{<<ac>>} = <<Rational(an, ac)>>$'
+      - '$A$ est entre $M$ et $B$, mais $A$ n''est pas entre $N$ et $C$ : l''ordre est différent.'
+      - 'Les rapports sont égaux, mais $(MN)$ et $(BC)$ ne sont pas parallèles.'
+
+  - id: 3AC-C04.2-t4
+    level: 2
+    params: {p: {range: [1, 5]}, q: {range: [2, 7]}, u: {range: [2, 5]}, w: {range: [2, 7]}}
+    constraints: ['p < q', 'gcd(p, q) == 1', 'q != 2*p', 'u != w', 'q*w > (q-p)*u']
+    derived: {am: 'p*u', ab: 'q*u', an: 'p*w', ac: 'q*w'}
+    statement: '$M \in [AB]$ avec $AM = <<am>>$ cm et $AB = <<ab>>$ cm. On a $AC = <<ac>>$ cm. Où placer $N$ sur $[AC]$ pour que $(MN)$ soit parallèle à $(BC)$ ? Donne $AN$.'
+    fields:
+      - id: an
+        label: '$AN =$'
+        type: number
+        answer: 'an'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'Rational(ac*ab, am)', tag: rapport-inverse, say: '$N$ est sur $[AC]$ : $AN$ ne peut pas dépasser $AC$. Ton rapport est à l''envers.'}
+          - {when: 'ac - (ab - am)', tag: soustraction, say: 'Il faut des **rapports** égaux, pas des morceaux égaux.'}
+          - {when: 'ac - an', tag: mauvais-segment, say: 'C''est $NC$ que tu as trouvé. La question demande $AN$.'}
+    hints:
+      question: 'Quelle égalité entre rapports doit être vraie pour avoir $(MN) // (BC)$ ?'
+      idea: 'Avec les points dans le même ordre, il suffit que $\frac{AN}{AC} = \frac{AM}{AB}$.'
+      method: 'Écris cette égalité avec les trois longueurs connues, puis fais le produit en croix.'
+      first_line: '$\frac{AN}{<<ac>>} = \frac{<<am>>}{<<ab>>}$'
+    solution:
+      - 'Les points $A$, $N$, $C$ doivent être dans le même ordre que $A$, $M$, $B$.'
+      - 'Il faut $\frac{AN}{AC} = \frac{AM}{AB}$, donc $\frac{AN}{<<ac>>} = \frac{<<am>>}{<<ab>>}$.'
+      - '$AN = \frac{<<am>> \times <<ac>>}{<<ab>>} = <<an>>$ cm.'
+
+  - id: 3AC-C04.2-t5
+    level: 2
+    params: {p: {range: [1, 6]}, q: {range: [2, 7]}, u: {range: [2, 5]}, w: {range: [2, 6]}}
+    constraints: ['p < q', 'gcd(p, q) == 1', 'u != w']
+    derived: {am: 'p*u', ab: 'q*u', an: 'p*w', ac: 'q*w'}
+    statement: '$M \in [AB]$, $N \in [AC]$, $AM = <<am>>$, $AB = <<ab>>$, $AN = <<an>>$ et $AC = <<ac>>$. Range les phrases pour rédiger la preuve que $(MN) // (BC)$.'
+    fields:
+      - id: preuve
+        label: 'La preuve, dans l''ordre'
+        type: order
+        options:
+          - 'On calcule d''abord $\frac{AM}{AB} = \frac{<<am>>}{<<ab>>} = \frac{<<p>>}{<<q>>}$.'
+          - 'On calcule ensuite $\frac{AN}{AC} = \frac{<<an>>}{<<ac>>} = \frac{<<p>>}{<<q>>}$.'
+          - 'On a donc $\frac{AM}{AB} = \frac{AN}{AC}$, avec $A$, $M$, $B$ et $A$, $N$, $C$ dans le même ordre.'
+          - 'D''après la réciproque du théorème de Thalès, $(MN) // (BC)$.'
+    hints:
+      question: 'Que faut-il calculer avant de pouvoir dire que deux rapports sont égaux ?'
+      idea: 'Une preuve va des calculs vers la comparaison, puis vers la conclusion.'
+      method: 'Suis les mots « d''abord », « ensuite », « donc ». Le nom du théorème vient avec la conclusion.'
+      first_line: 'La première phrase est : « On calcule d''abord $\frac{AM}{AB}$ ».'
+    solution:
+      - 'On calcule chaque rapport séparément : $\frac{AM}{AB}$, puis $\frac{AN}{AC}$.'
+      - 'On constate qu''ils sont égaux et on vérifie l''ordre des points.'
+      - 'On conclut avec la réciproque : $(MN) // (BC)$.'
+
+  - id: 3AC-C04.2-t6
+    level: 3
+    params: {p: {range: [2, 4]}, q: {range: [3, 5]}, u: {choices: [10, 15, 20, 25]}, w: {choices: [10, 15, 20, 25]}, d: {choices: [0]}}
+    constraints: ['p < q', 'gcd(p, q) == 1', 'u != w', '3*w <= 5*u', '3*u <= 5*w', 'p*w + d < q*w']
+    derived: {am: 'p*u', ab: 'q*u', mb: 'p*u + q*u', an: 'p*w + d', ac: 'q*w', nc: 'p*w + d + q*w'}
+    statement: 'Sur une table pliante, les deux pieds $[MB]$ et $[NC]$ sont des segments qui se coupent en $A$. Le plateau est la droite $(MN)$, le sol est la droite $(BC)$. On mesure $MB = <<mb>>$ cm, $AM = <<am>>$ cm, $NC = <<nc>>$ cm et $AN = <<an>>$ cm. Le plateau est-il parallèle au sol ?'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['-ab/2', '-ab*sqrt(3)/2']
+        C: ['ac/2', '-ac*sqrt(3)/2']
+        M: ['am/2', 'am*sqrt(3)/2']
+        N: ['-an/2', 'an*sqrt(3)/2']
+      segments:
+        - {from: M, to: B}
+        - {from: N, to: C}
+        - {from: M, to: N}
+        - {from: B, to: C}
+      alt: 'Deux pieds de table croisés en A, le plateau de M à N en haut et le sol de B à C en bas.'
+    fields:
+      - id: ab
+        label: '$AB =$'
+        type: number
+        answer: 'ab'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'mb', tag: longueur-entiere, say: '$MB$ est le pied entier. $[AB]$ n''est que la partie sous le croisement.'}
+          - {when: 'mb + am', tag: addition, say: '$A$ est sur $[MB]$ : pour avoir $AB$, on enlève un morceau au pied entier.'}
+      - id: r
+        label: '$\frac{AN}{AC} =$'
+        type: number
+        answer: 'Rational(an, ac)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(an, nc)', tag: mauvais-segment, say: 'Tu as divisé par $NC$ en entier. Calcule d''abord $AC = NC - AN$.'}
+          - {when: 'Rational(ac, an)', tag: rapport-inverse, say: 'Le rapport est à l''envers.'}
+      - id: c
+        label: 'Conclusion'
+        type: choice
+        options:
+          - 'Oui, le plateau est parallèle au sol (réciproque de Thalès).'
+          - 'Non, le plateau n''est pas parallèle au sol (contraposée de Thalès).'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: conclusion, say: 'Simplifie les deux rapports avant de les comparer.'}
+    hints:
+      question: 'Quelles longueurs partant du croisement $A$ te manquent ?'
+      idea: 'Il faut comparer $\frac{AM}{AB}$ et $\frac{AN}{AC}$, avec les morceaux des pieds et non les pieds entiers.'
+      method: 'Calcule $AB = MB - AM$ et $AC = NC - AN$, puis les deux rapports, et compare.'
+      first_line: '$AB = <<mb>> - <<am>>$ et $AC = <<nc>> - <<an>>$'
+    solution:
+      - '$AB = MB - AM = <<mb>> - <<am>> = <<ab>>$ cm.'
+      - '$AC = NC - AN = <<nc>> - <<an>> = <<ac>>$ cm.'
+      - '$\frac{AM}{AB} = <<Rational(am, ab)>>$ et $\frac{AN}{AC} = <<Rational(an, ac)>>$.'
+      - 'Les rapports sont égaux et les points dans le même ordre : le plateau est parallèle au sol (réciproque de Thalès).'
+
+
+  - id: 3AC-C04.2-t7
+    level: 1
+    params: {p: {range: [1, 5]}, q: {range: [2, 7]}, u: {range: [2, 5]}, w: {range: [2, 6]}, d: {choices: [-1, 1]}}
+    constraints: ['p < q', 'gcd(p, q) == 1', 'u != w', '3*w <= 5*u', '3*u <= 5*w', 'p*w + d > 0', 'p*w + d < q*w']
+    derived: {am: 'p*u', ab: 'q*u', an: 'p*w + d', ac: 'q*w'}
+    statement: 'Dans le triangle $ABC$, $M \in [AB]$ et $N \in [AC]$. On donne $AM = <<am>>$, $AB = <<ab>>$, $AN = <<an>>$ et $AC = <<ac>>$. Calcule les deux rapports, puis conclus.'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['-ab/2', '-ab*sqrt(3)/2']
+        C: ['ac/2', '-ac*sqrt(3)/2']
+        M: ['-am/2', '-am*sqrt(3)/2']
+        N: ['an/2', '-an*sqrt(3)/2']
+      segments:
+        - {from: A, to: M}
+        - {from: M, to: B}
+        - {from: A, to: N}
+        - {from: N, to: C}
+        - {from: B, to: C}
+        - {from: M, to: N}
+      alt: 'Triangle ABC avec un point M sur [AB] et un point N sur [AC], reliés par un segment.'
+    fields:
+      - id: r1
+        label: '$\frac{AM}{AB} =$'
+        type: number
+        answer: 'Rational(am, ab)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(am, ab - am)', tag: mauvais-segment, say: 'Tu as divisé par $MB$. Le rapport demandé a $AB$ au dénominateur.'}
+          - {when: 'Rational(ab, am)', tag: rapport-inverse, say: 'Le rapport est à l''envers : $AM$ au numérateur.'}
+      - id: r2
+        label: '$\frac{AN}{AC} =$'
+        type: number
+        answer: 'Rational(an, ac)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(an, ac - an)', tag: mauvais-segment, say: 'Tu as divisé par $NC$. Le dénominateur est $AC$.'}
+          - {when: 'Rational(ac, an)', tag: rapport-inverse, say: 'Le rapport est à l''envers : $AN$ au numérateur.'}
+      - id: c
+        label: 'Conclusion'
+        type: choice
+        options:
+          - '$(MN) // (BC)$, d''après la réciproque du théorème de Thalès.'
+          - '$(MN)$ et $(BC)$ ne sont pas parallèles, d''après la contraposée du théorème de Thalès.'
+          - 'On ne peut rien dire, car $BC$ est inconnu.'
+        answer: '1'
+        mistakes:
+          - {when: 0, tag: conclusion, say: 'Compare les deux quotients simplifiés : sont-ils vraiment égaux ?'}
+          - {when: 2, tag: longueur-inutile, say: 'La longueur $BC$ ne sert pas ici : compare les deux rapports.'}
+    hints:
+      question: 'Quels deux quotients partant de $A$ faut-il comparer ?'
+      idea: 'Des rapports égaux (et des points dans le même ordre) donnent des droites parallèles. Des rapports différents, non.'
+      method: 'Calcule $\frac{AM}{AB}$ et $\frac{AN}{AC}$, simplifie chacun, puis compare.'
+      first_line: '$\frac{AM}{AB} = \frac{<<am>>}{<<ab>>}$, puis fais la même chose sur $(AC)$.'
+    solution:
+      - '$\frac{AM}{AB} = \frac{<<am>>}{<<ab>>} = <<Rational(am, ab)>>$'
+      - 'Avec $AN = <<an>>$ et $AC = <<ac>>$ : $\frac{AN}{AC} = <<Rational(an, ac)>>$.'
+      - 'Les points sont dans le même ordre : on compare les deux rapports.'
+      - 'Les rapports sont différents, donc d''après la contraposée de Thalès, $(MN)$ et $(BC)$ ne sont pas parallèles.'
+
+  - id: 3AC-C04.2-t8
+    level: 3
+    params: {p: {range: [2, 4]}, q: {range: [3, 5]}, u: {choices: [10, 15, 20, 25]}, w: {choices: [10, 15, 20, 25]}, d: {choices: [-5, 5]}}
+    constraints: ['p < q', 'gcd(p, q) == 1', 'u != w', '3*w <= 5*u', '3*u <= 5*w', 'p*w + d < q*w']
+    derived: {am: 'p*u', ab: 'q*u', mb: 'p*u + q*u', an: 'p*w + d', ac: 'q*w', nc: 'p*w + d + q*w'}
+    statement: 'Sur une table pliante, les deux pieds $[MB]$ et $[NC]$ sont des segments qui se coupent en $A$. Le plateau est la droite $(MN)$, le sol est la droite $(BC)$. On mesure $MB = <<mb>>$ cm, $AM = <<am>>$ cm, $NC = <<nc>>$ cm et $AN = <<an>>$ cm. Le plateau est-il parallèle au sol ?'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['-ab/2', '-ab*sqrt(3)/2']
+        C: ['ac/2', '-ac*sqrt(3)/2']
+        M: ['am/2', 'am*sqrt(3)/2']
+        N: ['-an/2', 'an*sqrt(3)/2']
+      segments:
+        - {from: M, to: B}
+        - {from: N, to: C}
+        - {from: M, to: N}
+        - {from: B, to: C}
+      alt: 'Deux pieds de table croisés en A, le plateau de M à N en haut et le sol de B à C en bas.'
+    fields:
+      - id: ab
+        label: '$AB =$'
+        type: number
+        answer: 'ab'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'mb', tag: longueur-entiere, say: '$MB$ est le pied entier. $[AB]$ n''est que la partie sous le croisement.'}
+          - {when: 'mb + am', tag: addition, say: '$A$ est sur $[MB]$ : pour avoir $AB$, on enlève un morceau au pied entier.'}
+      - id: r
+        label: '$\frac{AN}{AC} =$'
+        type: number
+        answer: 'Rational(an, ac)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(an, nc)', tag: mauvais-segment, say: 'Tu as divisé par $NC$ en entier. Calcule d''abord $AC = NC - AN$.'}
+          - {when: 'Rational(ac, an)', tag: rapport-inverse, say: 'Le rapport est à l''envers.'}
+      - id: c
+        label: 'Conclusion'
+        type: choice
+        options:
+          - 'Oui, le plateau est parallèle au sol (réciproque de Thalès).'
+          - 'Non, le plateau n''est pas parallèle au sol (contraposée de Thalès).'
+        answer: '1'
+        mistakes:
+          - {when: 0, tag: conclusion, say: 'Compare les deux rapports simplifiés : sont-ils vraiment égaux ?'}
+    hints:
+      question: 'Quelles longueurs partant du croisement $A$ te manquent ?'
+      idea: 'Il faut comparer $\frac{AM}{AB}$ et $\frac{AN}{AC}$, avec les morceaux des pieds et non les pieds entiers.'
+      method: 'Calcule $AB = MB - AM$ et $AC = NC - AN$, puis les deux rapports, et compare.'
+      first_line: '$AB = <<mb>> - <<am>>$ et $AC = <<nc>> - <<an>>$'
+    solution:
+      - '$AB = MB - AM = <<mb>> - <<am>> = <<ab>>$ cm.'
+      - '$AC = NC - AN = <<nc>> - <<an>> = <<ac>>$ cm.'
+      - '$\frac{AM}{AB} = <<Rational(am, ab)>>$ et $\frac{AN}{AC} = <<Rational(an, ac)>>$.'
+      - 'Les rapports sont différents : le plateau n''est pas parallèle au sol (contraposée de Thalès).'

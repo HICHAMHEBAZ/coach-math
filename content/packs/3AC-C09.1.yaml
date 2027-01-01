@@ -1,0 +1,251 @@
+skill: 3AC-C09.1
+
+lesson:
+  idea:
+    - 'Deux triangles sont **isométriques** quand on peut les superposer exactement (en les déplaçant ou en les retournant) : mêmes côtés et mêmes angles.'
+    - 'Pas besoin de vérifier les six mesures. Avec trois bonnes mesures, on ne peut construire qu''un seul triangle : si les deux triangles les partagent, ils sont forcément les mêmes.'
+    - 'Attention : trois angles égaux ne suffisent pas, car on peut agrandir un triangle sans changer ses angles.'
+  example:
+    statement: '$AB = DE = 5$, $AC = DF = 7$ et $\widehat{A} = \widehat{D} = 40°$. Que peut-on dire des triangles $ABC$ et $DEF$ ?'
+    steps:
+      - 'On connaît deux côtés et l''angle **compris** entre eux.'
+      - 'Les deux triangles sont isométriques.'
+      - 'Les sommets se correspondent : $A$ et $D$, $B$ et $E$, $C$ et $F$.'
+      - 'Donc $BC = EF$, $\widehat{B} = \widehat{E}$ et $\widehat{C} = \widehat{F}$.'
+  remember:
+    - 'Cas 1 : les trois côtés sont deux à deux égaux.'
+    - 'Cas 2 : deux côtés et l''angle **compris** entre eux sont égaux.'
+    - 'Cas 3 : un côté et les deux angles à ses extrémités sont égaux.'
+    - 'Des triangles isométriques ont leurs côtés et leurs angles correspondants égaux.'
+
+templates:
+  - id: 3AC-C09.1-t1
+    level: 1
+    params: {m: {range: [2, 6]}, n: {range: [1, 5]}, k: {range: [1, 3]}}
+    constraints: ['n < m', 'k*(m**2 + n**2) <= 80']
+    derived: {a: 'k*(m**2 - n**2)', b: 'k*2*m*n', c: 'k*(m**2 + n**2)', dx: 'a + max(a, b)/2'}
+    statement: 'Les triangles $ABC$ et $DEF$ sont rectangles en $A$ et en $D$. On a $AB = DE = <<a>>$, $AC = DF = <<b>>$ et $EF = <<c>>$. Choisis le cas d''isométrie, puis donne $BC$.'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['a', 0]
+        C: [0, 'b']
+        D: ['dx', 0]
+        E: ['dx + a', 0]
+        F: ['dx', 'b']
+      segments:
+        - {from: A, to: B, label: '$<<a>>$'}
+        - {from: A, to: C, label: '$<<b>>$'}
+        - {from: B, to: C, label: '$?$'}
+        - {from: D, to: E, label: '$<<a>>$'}
+        - {from: D, to: F, label: '$<<b>>$'}
+        - {from: E, to: F, label: '$<<c>>$'}
+      right_angles: [[B, A, C], [E, D, F]]
+      alt: 'Deux triangles rectangles ABC et DEF avec les mêmes côtés de l''angle droit.'
+    fields:
+      - id: cas
+        label: 'Cas d''isométrie'
+        type: choice
+        options:
+          - 'Deux côtés et l''angle compris entre eux.'
+          - 'Un côté et les deux angles à ses extrémités.'
+          - 'Trois angles égaux.'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: cas, say: 'Compte ce que l''énoncé donne sur $ABC$ : combien de côtés égaux ?'}
+          - {when: 2, tag: trois-angles, say: 'Trois angles égaux ne prouvent jamais que deux triangles sont isométriques.'}
+      - id: bc
+        label: '$BC =$'
+        type: number
+        answer: 'c'
+        form: irreducible
+        mistakes:
+          - {when: 'a', tag: correspondance, say: '$[BC]$ est face à l''angle droit. Quel côté de $DEF$ est face à l''angle droit ?'}
+          - {when: 'b', tag: correspondance, say: 'Respecte les correspondances : $B$ va avec $E$ et $C$ avec $F$.'}
+          - {when: 'a + b', tag: addition, say: 'Un côté est toujours plus court que la somme des deux autres.'}
+    hints:
+      question: 'Qu''est-ce qui est égal dans les deux triangles, et où se trouve l''angle connu ?'
+      idea: 'L''angle droit est entre les deux côtés donnés.'
+      method: 'Nomme le cas, puis cherche le côté de $DEF$ qui correspond à $[BC]$.'
+      first_line: '$AB = DE$, $AC = DF$ et $\widehat{BAC} = \widehat{EDF} = 90°$.'
+    solution:
+      - '$AB = DE$, $AC = DF$ et $\widehat{A} = \widehat{D} = 90°$.'
+      - 'Deux côtés et l''angle compris sont égaux : $ABC$ et $DEF$ sont isométriques.'
+      - 'Les côtés correspondants sont égaux : $BC = EF = <<c>>$.'
+
+  - id: 3AC-C09.1-t2
+    level: 1
+    params: {a: {range: [4, 12]}, beta: {range: [40, 75]}, gamma: {range: [30, 70]}}
+    constraints: ['beta + gamma != 90', 'beta != gamma', '180 - beta - gamma != beta', '180 - beta - gamma != gamma']
+    derived: {ang: '180 - beta - gamma', s: 'a*sin_deg(gamma)/sin_deg(beta + gamma)', x: 's*cos_deg(beta)', y: 's*sin_deg(beta)', dx: '3*a/2'}
+    statement: 'Dans les triangles $ABC$ et $DEF$ : $BC = EF = <<a>>$ cm, $\widehat{B} = \widehat{E} = <<beta>>°$ et $\widehat{C} = \widehat{F} = <<gamma>>°$. Choisis le cas d''isométrie, puis calcule $\widehat{D}$.'
+    figure:
+      points:
+        A: ['x', 'y']
+        B: [0, 0]
+        C: ['a', 0]
+        D: ['dx + x', 'y']
+        E: ['dx', 0]
+        F: ['dx + a', 0]
+      segments:
+        - {from: A, to: B}
+        - {from: B, to: C, label: '$<<a>>$'}
+        - {from: C, to: A}
+        - {from: D, to: E}
+        - {from: E, to: F, label: '$<<a>>$'}
+        - {from: F, to: D}
+      angles:
+        - {at: [A, B, C], label: '$<<beta>>°$'}
+        - {at: [B, C, A], label: '$<<gamma>>°$'}
+        - {at: [D, E, F], label: '$<<beta>>°$'}
+        - {at: [E, F, D], label: '$<<gamma>>°$'}
+      alt: 'Deux triangles ABC et DEF avec un côté égal et les deux angles à ses extrémités égaux.'
+    fields:
+      - id: cas
+        label: 'Cas d''isométrie'
+        type: choice
+        options:
+          - 'Un côté et les deux angles à ses extrémités.'
+          - 'Deux côtés et l''angle compris entre eux.'
+          - 'Trois côtés deux à deux égaux.'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: cas, say: 'Combien de côtés égaux sont donnés ? Relis l''énoncé.'}
+          - {when: 2, tag: cas, say: 'On ne connaît qu''un seul côté.'}
+      - id: d
+        label: '$\widehat{D} =$'
+        type: number
+        answer: 'ang'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'beta + gamma', tag: somme, say: 'C''est la somme des deux angles connus. Le troisième complète à 180°.'}
+          - {when: '360 - beta - gamma', tag: somme-triangle, say: 'La somme des angles d''un triangle n''est pas 360°.'}
+    hints:
+      question: 'Le côté donné est-il entre les deux angles donnés ?'
+      idea: '$[BC]$ va de $B$ à $C$ : ses extrémités portent les deux angles connus.'
+      method: 'Nomme le cas, puis utilise la somme des angles : l''angle $D$ correspond à l''angle $A$.'
+      first_line: '$\widehat{D} = \widehat{A} = 180° - \widehat{B} - \widehat{C}$'
+    solution:
+      - '$BC = EF$, $\widehat{B} = \widehat{E}$, $\widehat{C} = \widehat{F}$ : un côté et ses deux angles.'
+      - 'Les triangles $ABC$ et $DEF$ sont isométriques, donc $\widehat{D} = \widehat{A}$.'
+      - '$\widehat{D} = 180° - <<beta>>° - <<gamma>>° = <<ang>>°$'
+
+  - id: 3AC-C09.1-t3
+    level: 2
+    params: {a: {range: [4, 11]}, b: {range: [4, 11]}, c: {range: [5, 11]}, d: {choices: [0]}}
+    constraints: ['a != b', 'b != c', 'a != c', 'b > abs(a - c) + 1', 'b < a + c - 1', 'b + d != a', 'b + d != c']
+    derived: {p: 'a + b + c', bd: 'b + d'}
+    statement: 'Le triangle $ABC$ a pour périmètre $<<p>>$ cm, avec $AB = <<c>>$ cm et $BC = <<a>>$ cm. Le triangle $DEF$ vérifie $DE = <<c>>$ cm, $EF = <<a>>$ cm et $DF = <<bd>>$ cm. Calcule $AC$, puis conclus.'
+    fields:
+      - id: ac
+        label: '$AC =$'
+        type: number
+        answer: 'b'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'p - a', tag: oubli-cote, say: 'Tu n''as enlevé qu''un côté. Le périmètre est la somme des **trois** côtés.'}
+          - {when: 'a + c', tag: somme-deux, say: 'C''est la somme des deux côtés connus. Que manque-t-il pour atteindre le périmètre ?'}
+      - id: c
+        label: 'Les triangles $ABC$ et $DEF$'
+        type: choice
+        options:
+          - 'sont isométriques : leurs trois côtés sont deux à deux égaux.'
+          - 'ne sont pas isométriques : un côté n''a pas de côté égal dans l''autre.'
+        answer: '0'
+        mistakes:
+          - {when: 1, tag: conclusion, say: 'Compare les côtés un par un après avoir calculé $AC$.'}
+    hints:
+      question: 'Que faut-il connaître pour comparer les trois côtés ?'
+      idea: 'Le périmètre donne le troisième côté : $AC = $ périmètre $- AB - BC$.'
+      method: 'Calcule $AC$, puis compare chaque côté de $ABC$ avec un côté de $DEF$.'
+      first_line: '$AC = <<p>> - <<c>> - <<a>>$'
+    solution:
+      - '$AC = <<p>> - <<c>> - <<a>> = <<b>>$ cm.'
+      - '$AB = DE = <<c>>$ et $BC = EF = <<a>>$. On compare $AC = <<b>>$ et $DF = <<bd>>$.'
+      - '$AC = DF$ : les trois côtés sont deux à deux égaux, donc les triangles sont isométriques.'
+
+
+  - id: 3AC-C09.1-t4
+    level: 3
+    params: {a: {range: [3, 8]}, b: {range: [3, 8]}, c: {range: [4, 11]}}
+    constraints: ['c > abs(a - b) + 1', 'c < a + b - 1', 'c != a', 'c != b', 'a != b']
+    derived: {per: 'a + b + c', co: '(a**2 + b**2 - c**2)/(2*a*b)', si: 'sqrt(1 - co**2)'}
+    statement: 'Les segments $[AC]$ et $[BD]$ ont le même milieu $O$. On a $OA = <<a>>$ cm, $OB = <<b>>$ cm et $AB = <<c>>$ cm. Range la preuve que $AB = CD$, puis calcule le périmètre du triangle $COD$.'
+    figure:
+      points:
+        O: [0, 0]
+        A: ['-a', 0]
+        C: ['a', 0]
+        B: ['-b*co', 'b*si']
+        D: ['b*co', '-b*si']
+      segments:
+        - {from: A, to: C}
+        - {from: B, to: D}
+        - {from: A, to: B, label: '$<<c>>$'}
+        - {from: C, to: D}
+      alt: 'Deux segments [AC] et [BD] qui se coupent en leur milieu O, avec les segments [AB] et [CD].'
+    fields:
+      - id: preuve
+        label: 'La preuve, dans l''ordre'
+        type: order
+        options:
+          - 'Commençons par les côtés : $O$ est le milieu de $[AC]$ et de $[BD]$, donc $OA = OC$ et $OB = OD$.'
+          - 'Regardons l''angle compris entre ces côtés : $\widehat{AOB} = \widehat{COD}$, angles opposés par le sommet.'
+          - 'Les triangles $AOB$ et $COD$ sont donc isométriques (deux côtés et l''angle compris).'
+          - 'Leurs côtés correspondants sont égaux : $AB = CD$.'
+      - id: p
+        label: 'Périmètre de $COD$'
+        type: number
+        answer: 'per'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: '2*a + 2*b + c', tag: segments-entiers, say: '$[OC]$ est la moitié de $[AC]$, pas le segment entier.'}
+          - {when: 'a + b', tag: oubli-cote, say: 'Un périmètre compte les trois côtés : il manque $CD$.'}
+    hints:
+      question: 'Quels côtés et quel angle les triangles $AOB$ et $COD$ ont-ils en commun ?'
+      idea: 'Le milieu donne les côtés égaux, et les angles en $O$ sont opposés par le sommet.'
+      method: 'Côtés, puis angle compris, puis cas d''isométrie, puis conséquence. Ensuite additionne les trois côtés de $COD$.'
+      first_line: '$OC = OA = <<a>>$ cm et $OD = OB = <<b>>$ cm.'
+    solution:
+      - '$OC = OA = <<a>>$ et $OD = OB = <<b>>$ car $O$ est le milieu.'
+      - '$\widehat{AOB} = \widehat{COD}$ (opposés par le sommet).'
+      - 'Les triangles $AOB$ et $COD$ sont isométriques, donc $CD = AB = <<c>>$ cm.'
+      - 'Périmètre de $COD$ : $<<a>> + <<b>> + <<c>> = <<per>>$ cm.'
+
+  - id: 3AC-C09.1-t5
+    level: 2
+    params: {a: {range: [4, 11]}, b: {range: [4, 11]}, c: {range: [5, 11]}, d: {choices: [-1, 1]}}
+    constraints: ['a != b', 'b != c', 'a != c', 'b > abs(a - c) + 1', 'b < a + c - 1', 'b + d != a', 'b + d != c']
+    derived: {p: 'a + b + c', bd: 'b + d'}
+    statement: 'Le triangle $ABC$ a pour périmètre $<<p>>$ cm, avec $AB = <<c>>$ cm et $BC = <<a>>$ cm. Le triangle $DEF$ vérifie $DE = <<c>>$ cm, $EF = <<a>>$ cm et $DF = <<bd>>$ cm. Calcule $AC$, puis conclus.'
+    fields:
+      - id: ac
+        label: '$AC =$'
+        type: number
+        answer: 'b'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'p - a', tag: oubli-cote, say: 'Tu n''as enlevé qu''un côté. Le périmètre est la somme des **trois** côtés.'}
+          - {when: 'a + c', tag: somme-deux, say: 'C''est la somme des deux côtés connus. Que manque-t-il pour atteindre le périmètre ?'}
+      - id: c
+        label: 'Les triangles $ABC$ et $DEF$'
+        type: choice
+        options:
+          - 'sont isométriques : leurs trois côtés sont deux à deux égaux.'
+          - 'ne sont pas isométriques : un côté n''a pas de côté égal dans l''autre.'
+        answer: '1'
+        mistakes:
+          - {when: 0, tag: conclusion, say: 'Compare bien $AC$ avec $DF$ : ont-ils la même longueur ?'}
+    hints:
+      question: 'Que faut-il connaître pour comparer les trois côtés ?'
+      idea: 'Le périmètre donne le troisième côté : $AC = $ périmètre $- AB - BC$.'
+      method: 'Calcule $AC$, puis compare chaque côté de $ABC$ avec un côté de $DEF$.'
+      first_line: '$AC = <<p>> - <<c>> - <<a>>$'
+    solution:
+      - '$AC = <<p>> - <<c>> - <<a>> = <<b>>$ cm.'
+      - '$AB = DE = <<c>>$ et $BC = EF = <<a>>$. On compare $AC = <<b>>$ et $DF = <<bd>>$.'
+      - '$AC \neq DF$ : les triangles ne sont pas isométriques.'

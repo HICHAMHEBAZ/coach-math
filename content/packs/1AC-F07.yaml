@@ -1,0 +1,88 @@
+skill: 1AC-F07
+
+lesson:
+  idea:
+    - 'Si tu découpes les trois coins d''un triangle et que tu les poses côte à côte, ils forment un angle plat.'
+    - 'Dans un triangle isocèle, on peut plier la figure en deux : les deux angles à la base se superposent.'
+  example:
+    statement: 'Dans le triangle $ABC$, $\widehat{A} = 50°$ et $\widehat{B} = 60°$. Calcule $\widehat{C}$.'
+    steps:
+      - 'La somme des trois angles vaut $180°$.'
+      - '$\widehat{C} = 180° - (50° + 60°) = 70°$'
+  remember:
+    - 'La somme des angles d''un triangle est égale à $180°$.'
+    - 'Si $ABC$ est isocèle en $A$, alors $\widehat{ABC} = \widehat{ACB}$.'
+
+templates:
+  - id: 1AC-F07-t1
+    level: 1
+    params: {a: {range: [35, 80]}, b: {range: [35, 80]}}
+    constraints: ['a + b != 90', 'a + b <= 145']
+    derived: {cx: '10*tan_deg(b)/(tan_deg(a) + tan_deg(b))', cy: '10*tan_deg(b)/(tan_deg(a) + tan_deg(b))*tan_deg(a)'}
+    statement: 'Dans le triangle $ABC$, $\widehat{BAC} = <<a>>°$ et $\widehat{ABC} = <<b>>°$. Calcule $\widehat{ACB}$.'
+    figure:
+      points: {A: [0, 0], B: [10, 0], C: ['cx', 'cy']}
+      segments:
+        - {from: A, to: B}
+        - {from: B, to: C}
+        - {from: C, to: A}
+      angles:
+        - {at: [B, A, C], label: '$<<a>>°$'}
+        - {at: [A, B, C], label: '$<<b>>°$'}
+        - {at: [A, C, B], label: '?'}
+      alt: 'Triangle ABC avec un angle de <<a>> degrés en A et un angle de <<b>> degrés en B.'
+    fields:
+      - id: r
+        label: '$\widehat{ACB}$'
+        type: number
+        answer: '180 - a - b'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: 'a + b', tag: somme-seule, say: 'Tu as la somme des deux angles connus. Il reste à la comparer au total du triangle.'}
+          - {when: '360 - a - b', tag: total-360, say: '$360°$ est un tour complet. La somme des angles d''un triangle est un angle plat.'}
+    hints:
+      question: 'Combien vaut la somme des trois angles d''un triangle ?'
+      idea: 'Les trois angles réunis font $180°$.'
+      method: 'Additionne les deux angles connus, puis enlève cette somme de $180°$.'
+      first_line: '$\widehat{ACB} = 180° - (<<a>>° + <<b>>°)$'
+    solution:
+      - 'Dans un triangle, la somme des angles vaut $180°$.'
+      - '$\widehat{BAC} + \widehat{ABC} = <<a + b>>°$'
+      - '$\widehat{ACB} = 180° - <<a + b>>° = <<180 - a - b>>°$'
+
+  - id: 1AC-F07-t2
+    level: 2
+    params: {h: {range: [12, 68]}}
+    constraints: ['h != 30']
+    derived: {v: '2*h', w: '10*sin_deg(h)', t: '10*cos_deg(h)'}
+    statement: '$ABC$ est un triangle isocèle en $A$ tel que $\widehat{BAC} = <<v>>°$. Calcule $\widehat{ABC}$.'
+    figure:
+      points: {A: [0, 't'], B: ['-w', 0], C: ['w', 0]}
+      segments:
+        - {from: A, to: B}
+        - {from: B, to: C}
+        - {from: C, to: A}
+      angles:
+        - {at: [B, A, C], label: '$<<v>>°$'}
+        - {at: [A, B, C], label: '?'}
+      alt: 'Triangle ABC isocèle en A, avec un angle de <<v>> degrés au sommet A.'
+    fields:
+      - id: r
+        label: '$\widehat{ABC}$'
+        type: number
+        answer: '(180 - v)/2'
+        form: irreducible
+        unit: '°'
+        mistakes:
+          - {when: '180 - v', tag: pas-partage, say: 'Ce qui reste est partagé entre **deux** angles égaux.'}
+          - {when: '180 - 2*v', tag: mauvais-angle, say: 'Le triangle est isocèle en $A$ : l''angle donné est celui du sommet, pas un angle à la base.'}
+    hints:
+      question: 'Quels sont les deux angles égaux dans ce triangle ?'
+      idea: 'Isocèle en $A$ : les angles en $B$ et en $C$ sont égaux.'
+      method: 'Retire l''angle $A$ de $180°$, puis partage le reste en deux parts égales.'
+      first_line: '$\widehat{ABC} + \widehat{ACB} = 180° - <<v>>°$'
+    solution:
+      - '$\widehat{ABC} + \widehat{ACB} = 180° - <<v>>° = <<180 - v>>°$'
+      - 'Les angles à la base sont égaux : $\widehat{ABC} = <<180 - v>>° : 2$.'
+      - '$\widehat{ABC} = <<(180 - v)/2>>°$'

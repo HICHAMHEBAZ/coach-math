@@ -1,0 +1,127 @@
+skill: 3AC-C06.1
+
+lesson:
+  idea:
+    - 'Pour comparer deux nombres positifs, on peut comparer leurs **carrés** : le plus grand des deux a le plus grand carré.'
+    - 'Avec $a\sqrt{b}$, le carré fait disparaître la racine : $(a\sqrt{b})^2 = a^2 \times b$. On compare alors deux nombres entiers.'
+    - 'Pour des nombres négatifs, l''ordre se renverse : plus un nombre est loin de zéro, plus il est petit.'
+  example:
+    statement: 'Compare $3\sqrt{5}$ et $4\sqrt{3}$.'
+    steps:
+      - '$(3\sqrt{5})^2 = 9 \times 5 = 45$'
+      - '$(4\sqrt{3})^2 = 16 \times 3 = 48$'
+      - '$45 < 48$ et les deux nombres sont positifs, donc $3\sqrt{5} < 4\sqrt{3}$.'
+  remember:
+    - 'Pour $a \geq 0$ et $b \geq 0$ : $a < b$ si et seulement si $a^2 < b^2$.'
+    - 'Pour $a \geq 0$ et $b \geq 0$ : $a < b$ si et seulement si $\sqrt{a} < \sqrt{b}$.'
+    - 'Si $a < b$ alors $-a > -b$.'
+    - '$a - b > 0$ signifie $a > b$.'
+
+templates:
+  - id: 3AC-C06.1-t1
+    level: 1
+    params: {a: {range: [2, 7]}, b: {choices: [2, 3, 5, 6, 7]}, c: {range: [2, 7]}, d: {choices: [2, 3, 5, 6, 7]}}
+    constraints: ['(a-c)*(b-d) < 0', 'a*a*b != c*c*d']
+    derived: {D: 'a*a*b - c*c*d'}
+    statement: 'Compare $<<a>>\sqrt{<<b>>}$ et $<<c>>\sqrt{<<d>>}$.'
+    fields:
+      - id: r
+        label: 'Quelle écriture est vraie ?'
+        type: choice
+        options: ['$<<a>>\sqrt{<<b>>} < <<c>>\sqrt{<<d>>}$', '$<<a>>\sqrt{<<b>>} > <<c>>\sqrt{<<d>>}$']
+        answer: '(1 + D/abs(D))/2'
+        mistakes:
+          - {when: '(1 - D/abs(D))/2', tag: comparaison-partielle, say: 'Comparer seulement les coefficients ou les radicandes ne suffit pas : compare les carrés.'}
+    hints:
+      question: 'Les deux nombres sont-ils positifs ? Comment faire disparaître les racines ?'
+      idea: 'Deux nombres positifs sont rangés dans le même ordre que leurs carrés.'
+      method: 'Calcule le carré de chaque nombre, sans oublier de mettre aussi le coefficient au carré, puis compare.'
+      first_line: '$(<<a>>\sqrt{<<b>>})^2 = <<a>>^2 \times <<b>>$'
+    solution:
+      - '$(<<a>>\sqrt{<<b>>})^2 = <<a*a*b>>$'
+      - '$(<<c>>\sqrt{<<d>>})^2 = <<c*c*d>>$'
+      - 'Les nombres sont positifs : ils sont rangés comme leurs carrés.'
+      - 'Comme $<<min(a*a*b, c*c*d)>> < <<max(a*a*b, c*c*d)>>$, on a $\sqrt{<<min(a*a*b, c*c*d)>>} < \sqrt{<<max(a*a*b, c*c*d)>>}$.'
+
+  - id: 3AC-C06.1-t2
+    level: 1
+    params: {n: {range: [10, 150]}}
+    constraints: ['not is_square(n)']
+    derived: {k: 'int_sqrt(n)'}
+    statement: 'Encadre $\sqrt{<<n>>}$ entre deux entiers consécutifs.'
+    fields:
+      - id: bas
+        label: 'Le plus petit entier'
+        type: number
+        answer: 'k'
+        mistakes:
+          - {when: 'k+1', tag: bornes-inversees, say: 'Ici on demande le plus petit des deux entiers.'}
+          - {when: 'k*k', tag: carre-au-lieu-de-racine, say: 'On encadre la racine : donne le nombre dont le carré est proche de $<<n>>$.'}
+      - id: haut
+        label: 'Le plus grand entier'
+        type: number
+        answer: 'k+1'
+        mistakes:
+          - {when: 'k', tag: bornes-inversees, say: 'Ici on demande le plus grand des deux entiers.'}
+          - {when: '(k+1)*(k+1)', tag: carre-au-lieu-de-racine, say: 'Donne l''entier lui-même, pas son carré.'}
+    hints:
+      question: 'Entre quels carrés parfaits se trouve $<<n>>$ ?'
+      idea: 'La racine carrée garde l''ordre des nombres positifs.'
+      method: 'Écris la liste des carrés $1, 4, 9, 16, \ldots$ et trouve les deux qui entourent $<<n>>$, puis prends leurs racines.'
+      first_line: 'Cherche l''entier $p$ tel que $p^2 < <<n>> < (p+1)^2$.'
+    solution:
+      - '$<<k*k>> < <<n>> < <<(k+1)*(k+1)>>$'
+      - '$\sqrt{<<k*k>>} < \sqrt{<<n>>} < \sqrt{<<(k+1)*(k+1)>>}$'
+      - '$<<k>> < \sqrt{<<n>>} < <<k+1>>$'
+
+  - id: 3AC-C06.1-t3
+    level: 2
+    params: {a: {range: [2, 6]}, b: {choices: [2, 3, 5, 6, 7]}, c: {range: [2, 6]}, d: {choices: [2, 3, 5, 6, 7]}, n: {range: [4, 12]}}
+    constraints: ['a*a*b < n*n', 'n*n < c*c*d', 'c*c*d - a*a*b <= 60']
+    statement: 'Range ces trois nombres du plus petit au plus grand.'
+    fields:
+      - id: r
+        label: 'Du plus petit au plus grand'
+        type: order
+        options: ['$<<a>>\sqrt{<<b>>}$', '$<<n>>$', '$<<c>>\sqrt{<<d>>}$']
+    hints:
+      question: 'Comment comparer un nombre avec racine et un nombre entier ?'
+      idea: 'Les trois nombres sont positifs : leurs carrés sont rangés dans le même ordre.'
+      method: 'Calcule le carré de chacun des trois nombres, puis range les carrés.'
+      first_line: 'Commence par $<<n>>^2 = <<n*n>>$, puis calcule les deux autres carrés.'
+    solution:
+      - '$(<<a>>\sqrt{<<b>>})^2 = <<a*a*b>>$ et $(<<c>>\sqrt{<<d>>})^2 = <<c*c*d>>$'
+      - '$<<n>>^2 = <<n*n>>$'
+      - '$<<a*a*b>> < <<n*n>> < <<c*c*d>>$'
+      - '$<<a>>\sqrt{<<b>>} < <<n>> < <<c>>\sqrt{<<d>>}$'
+
+  - id: 3AC-C06.1-t4
+    level: 3
+    params: {a: {range: [2, 6]}, b: {choices: [2, 3, 5, 6, 7]}, n: {range: [3, 15]}}
+    constraints: ['abs(a*a*b - n*n) <= 30']
+    derived: {D: 'a*a*b - n*n'}
+    statement: 'Soit $E = \sqrt{(<<a>>\sqrt{<<b>>} - <<n>>)^2}$. Étudie le signe de $<<a>>\sqrt{<<b>>} - <<n>>$, puis écris $E$ sans le grand radical.'
+    fields:
+      - id: signe
+        label: 'Signe'
+        type: choice
+        options: ['$<<a>>\sqrt{<<b>>} - <<n>>$ est positif', '$<<a>>\sqrt{<<b>>} - <<n>>$ est négatif']
+        answer: '(1 - D/abs(D))/2'
+        mistakes:
+          - {when: '(1 + D/abs(D))/2', tag: signe-faux, say: 'Compare les carrés des deux nombres avant de conclure.'}
+      - id: e
+        label: '$E =$'
+        type: expression
+        answer: 'abs(a*sqrt(b) - n)'
+        form: expanded
+        mistakes:
+          - {when: '-abs(a*sqrt(b) - n)', tag: racine-negative, say: 'Une racine carrée est toujours positive : $\sqrt{x^2}$ vaut $x$ seulement si $x \geq 0$.'}
+    hints:
+      question: 'Une racine carrée peut-elle être négative ?'
+      idea: '$\sqrt{x^2} = x$ si $x \geq 0$, et $\sqrt{x^2} = -x$ si $x \leq 0$.'
+      method: 'Compare $<<a>>\sqrt{<<b>>}$ et $<<n>>$ avec leurs carrés, puis choisis la bonne écriture de $E$.'
+      first_line: '$(<<a>>\sqrt{<<b>>})^2 = <<a*a*b>>$ et $<<n>>^2 = <<n*n>>$'
+    solution:
+      - '$(<<a>>\sqrt{<<b>>})^2 = <<a*a*b>>$ et $<<n>>^2 = <<n*n>>$'
+      - 'On compare $<<a*a*b>>$ et $<<n*n>>$, ce qui donne le signe de $<<a>>\sqrt{<<b>>} - <<n>>$.'
+      - '$E$ est le nombre positif : $E = <<abs(a*sqrt(b) - n)>>$'

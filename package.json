@@ -1,0 +1,42 @@
+{
+  "name": "maths-coach",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node boot.mjs",
+    "dev": "node boot.mjs",
+    "dev:web": "vite",
+    "dev:api": "node --watch api/index.ts",
+    "build": "node pull.mjs && npm run bundle",
+    "bundle": "vite build && vite build --config vite.api.config.ts",
+    "db-secret": "node db-secret.mjs",
+    "check": "tsc -b && oxlint api web/src && vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "^6.0.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "katex": "^0.19.8",
+    "lucide-react": "^1.98.0",
+    "mathlive": "^0.112.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "vite": "^8.4.5",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

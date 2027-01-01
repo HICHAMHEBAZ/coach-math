@@ -1,0 +1,63 @@
+skill: 2AC-F03
+
+lesson:
+  idea:
+    - 'Une lettre remplace un nombre : les règles de calcul des nombres restent vraies.'
+    - '$3(x+2)$, c''est trois paquets de $x+2$ : on a donc $3x$ et $6$. Le facteur multiplie **chaque** terme.'
+  example:
+    statement: 'Développe et réduis $4(x+2) - 3(x-5)$.'
+    steps:
+      - '$4(x+2) - 3(x-5) = 4x + 8 - 3x + 15$'
+      - 'On regroupe les $x$ entre eux et les nombres entre eux : $x + 23$.'
+  remember:
+    - '$k(a+b) = ka + kb$ et $k(a-b) = ka - kb$'
+    - 'Un signe $-$ devant une parenthèse change tous les signes à l''intérieur.'
+    - 'On n''ajoute que des termes semblables : les $x$ avec les $x$, les nombres avec les nombres.'
+
+templates:
+  - id: 2AC-F03-t1
+    level: 1
+    params: {a: {range: [2, 7]}, b: {range: [2, 9]}, c: {range: [1, 9]}}
+    statement: 'Développe et réduis : $<<a>>(x - <<b>>) + <<term(c, "x")>>$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'expand(a*(x - b) + c*x)'
+        form: expanded
+        mistakes:
+          - {when: '(a+c)*x - b', tag: distribution-partielle, say: 'Le facteur $<<a>>$ multiplie les **deux** termes de la parenthèse.'}
+          - {when: '(a+c)*x + a*b', tag: signe, say: 'Dans la parenthèse, on soustrait $<<b>>$ : le produit garde ce signe.'}
+    hints:
+      question: 'Par quels termes le nombre $<<a>>$ doit-il être multiplié ?'
+      idea: 'Utilise $k(a-b) = ka - kb$.'
+      method: 'Distribue $<<a>>$, puis additionne les termes en $x$.'
+      first_line: '$<<a>>(x - <<b>>) + <<term(c, "x")>> = <<a>>x - <<a*b>> + <<term(c, "x")>>$'
+    solution:
+      - '$<<a>>(x - <<b>>) = <<a>>x - <<a*b>>$'
+      - 'On regroupe les termes en $x$ : $<<a>>x + <<term(c, "x")>> = <<(a+c)*x>>$.'
+      - '$<<a>>(x - <<b>>) + <<term(c, "x")>> = <<expand(a*(x - b) + c*x)>>$'
+
+  - id: 2AC-F03-t2
+    level: 2
+    params: {a: {range: [2, 5]}, b: {range: [2, 5]}, c: {range: [1, 7]}, d: {range: [2, 7]}, e: {range: [1, 7]}}
+    constraints: ['a*b > d']
+    statement: 'Développe et réduis : $<<a>>(<<b>>x + <<c>>) - <<d>>(x - <<e>>)$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'expand(a*(b*x + c) - d*(x - e))'
+        form: expanded
+        mistakes:
+          - {when: '(a*b - d)*x + a*c - d*e', tag: signe-moins, say: 'Devant la deuxième parenthèse il y a $-<<d>>$ : il change les deux signes.'}
+          - {when: '(a*b - d)*x + a*c + e', tag: distribution-partielle, say: 'Le nombre $<<d>>$ multiplie aussi le deuxième terme de la parenthèse.'}
+    hints:
+      question: 'Quel est l''effet du signe $-$ sur la deuxième parenthèse ?'
+      idea: 'On distribue $<<a>>$ d''un côté et $-<<d>>$ de l''autre.'
+      method: 'Développe les deux produits, puis regroupe les termes en $x$ et les nombres.'
+      first_line: '$<<a>>(<<b>>x + <<c>>) = <<a*b>>x + <<a*c>>$'
+    solution:
+      - '$<<a>>(<<b>>x + <<c>>) = <<a*b>>x + <<a*c>>$'
+      - '$-<<d>>(x - <<e>>) = -<<d>>x + <<d*e>>$'
+      - '$<<a>>(<<b>>x + <<c>>) - <<d>>(x - <<e>>) = <<expand(a*(b*x + c) - d*(x - e))>>$'

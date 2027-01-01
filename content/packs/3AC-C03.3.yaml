@@ -1,0 +1,122 @@
+skill: 3AC-C03.3
+
+lesson:
+  idea:
+    - 'Rendre un dénominateur rationnel, c''est écrire la même fraction sans racine en bas.'
+    - 'On multiplie le haut **et** le bas par le même nombre non nul : la valeur de la fraction ne change pas.'
+    - 'Avec $\sqrt{a}$ en bas, on multiplie par $\sqrt{a}$, car $\sqrt{a} \times \sqrt{a} = a$.'
+    - 'Avec une somme comme $\sqrt{a}+b$, on multiplie par le **conjugué** $\sqrt{a}-b$ : l''identité $(x+y)(x-y) = x^2-y^2$ fait disparaître la racine.'
+  example:
+    statement: 'Écris $\frac{4}{\sqrt{5}-1}$ sans racine au dénominateur.'
+    steps:
+      - 'Le conjugué de $\sqrt{5}-1$ est $\sqrt{5}+1$.'
+      - '$\frac{4}{\sqrt{5}-1} = \frac{4(\sqrt{5}+1)}{(\sqrt{5}-1)(\sqrt{5}+1)}$'
+      - '$\frac{4}{\sqrt{5}-1} = \frac{4(\sqrt{5}+1)}{5-1} = \sqrt{5}+1$'
+  remember:
+    - 'Pour $a > 0$ : $\frac{c}{\sqrt{a}} = \frac{c\sqrt{a}}{a}$.'
+    - 'Le conjugué de $\sqrt{a}+\sqrt{b}$ est $\sqrt{a}-\sqrt{b}$.'
+    - 'Pour $a \geq 0$ et $b \geq 0$ : $(\sqrt{a}+\sqrt{b})(\sqrt{a}-\sqrt{b}) = a-b$.'
+
+templates:
+  - id: 3AC-C03.3-t1
+    level: 1
+    params: {a: {range: [2, 12]}, n: {choices: [2, 3, 5, 6, 7, 10, 11]}}
+    constraints: ['gcd(a, n) != n']
+    statement: 'Écris sans racine au dénominateur : $\frac{<<a>>}{\sqrt{<<n>>}}$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'a*sqrt(n)/n'
+        form: rational_denominator
+        mistakes:
+          - {when: 'a*sqrt(n)', tag: denominateur-perdu, say: 'Le bas ne disparaît pas : que vaut $\sqrt{<<n>>} \times \sqrt{<<n>>}$ ?'}
+          - {when: 'Rational(a, n)', tag: numerateur-oublie, say: 'Il faut multiplier le haut **et** le bas par la même racine.'}
+          - {when: 'a*sqrt(n)/n**2', tag: carre-de-racine, say: '$\sqrt{<<n>>} \times \sqrt{<<n>>}$ vaut $<<n>>$, pas $<<n>>^2$.'}
+    hints:
+      question: 'Par quoi multiplier $\sqrt{<<n>>}$ pour obtenir un nombre sans racine ?'
+      idea: '$\sqrt{<<n>>} \times \sqrt{<<n>>} = <<n>>$. Une fraction ne change pas si on multiplie haut et bas par le même nombre.'
+      method: 'Multiplie le numérateur et le dénominateur par $\sqrt{<<n>>}$, puis simplifie si possible.'
+      first_line: '$\frac{<<a>>}{\sqrt{<<n>>}} = \frac{<<a>> \times \sqrt{<<n>>}}{\sqrt{<<n>>} \times \sqrt{<<n>>}}$'
+    solution:
+      - '$\frac{<<a>>}{\sqrt{<<n>>}} = \frac{<<a>> \times \sqrt{<<n>>}}{\sqrt{<<n>>} \times \sqrt{<<n>>}}$'
+      - '$\frac{<<a>>}{\sqrt{<<n>>}} = \frac{<<a>>\sqrt{<<n>>}}{<<n>>}$'
+      - 'Résultat simplifié : $<<a*sqrt(n)/n>>$'
+
+  - id: 3AC-C03.3-t2
+    level: 1
+    params: {a: {range: [2, 9]}, b: {range: [2, 5]}, n: {choices: [2, 3, 5, 6, 7]}}
+    constraints: ['gcd(a, b*n) != b*n']
+    statement: 'Rends le dénominateur rationnel : $\frac{<<a>>}{<<b>>\sqrt{<<n>>}}$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'a*sqrt(n)/(b*n)'
+        form: rational_denominator
+        mistakes:
+          - {when: 'a*sqrt(n)/b', tag: carre-de-racine, say: 'En bas, $\sqrt{<<n>>} \times \sqrt{<<n>>}$ donne un facteur $<<n>>$ qui doit rester.'}
+          - {when: 'a*sqrt(n)/n', tag: coefficient-perdu, say: 'Le $<<b>>$ du dénominateur a disparu.'}
+          - {when: 'Rational(a, b*n)', tag: numerateur-oublie, say: 'Le numérateur doit aussi être multiplié par la racine.'}
+    hints:
+      question: 'Quelle partie du dénominateur pose problème : le $<<b>>$ ou la racine ?'
+      idea: 'Il suffit de multiplier par $\sqrt{<<n>>}$, pas par $<<b>>\sqrt{<<n>>}$.'
+      method: 'Multiplie haut et bas par $\sqrt{<<n>>}$, calcule le bas, puis simplifie la fraction.'
+      first_line: '$\frac{<<a>>}{<<b>>\sqrt{<<n>>}} = \frac{<<a>> \times \sqrt{<<n>>}}{<<b>>\sqrt{<<n>>} \times \sqrt{<<n>>}}$'
+    solution:
+      - '$\frac{<<a>>}{<<b>>\sqrt{<<n>>}} = \frac{<<a>>\sqrt{<<n>>}}{<<b>> \times <<n>>}$'
+      - '$\frac{<<a>>}{<<b>>\sqrt{<<n>>}} = \frac{<<a>>\sqrt{<<n>>}}{<<b*n>>}$'
+      - 'Résultat simplifié : $<<a*sqrt(n)/(b*n)>>$'
+
+  - id: 3AC-C03.3-t3
+    level: 2
+    params: {n: {choices: [2, 3, 5, 6, 7, 10, 11]}, d: {range: [1, 3]}, k: {range: [1, 4]}}
+    constraints: ['n - d*d > 1']
+    derived: {m: 'n - d*d', c: 'k*(n - d*d)'}
+    statement: 'Rends le dénominateur rationnel puis simplifie : $\frac{<<c>>}{\sqrt{<<n>>}+<<d>>}$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'k*sqrt(n) - k*d'
+        form: rational_denominator
+        mistakes:
+          - {when: 'k*sqrt(n) + k*d', tag: conjugue, say: 'Le conjugué change le signe entre les deux termes.'}
+          - {when: 'c*sqrt(n) - c*d', tag: denominateur-perdu, say: 'Le dénominateur ne vaut pas $1$ : calcule-le, puis divise.'}
+          - {when: '(c*sqrt(n) - c*d)/(n + d*d)', tag: identite, say: '$(x+y)(x-y) = x^2 - y^2$ : c''est une différence.'}
+    hints:
+      question: 'Quel est le conjugué de $\sqrt{<<n>>}+<<d>>$ ?'
+      idea: 'Un nombre multiplié par son conjugué donne une différence de deux carrés, sans racine.'
+      method: 'Multiplie haut et bas par le conjugué, calcule le dénominateur, puis simplifie.'
+      first_line: '$\frac{<<c>>}{\sqrt{<<n>>}+<<d>>} = \frac{<<c>>(\sqrt{<<n>>}-<<d>>)}{(\sqrt{<<n>>}+<<d>>)(\sqrt{<<n>>}-<<d>>)}$'
+    solution:
+      - '$\frac{<<c>>}{\sqrt{<<n>>}+<<d>>} = \frac{<<c>>(\sqrt{<<n>>}-<<d>>)}{(\sqrt{<<n>>}+<<d>>)(\sqrt{<<n>>}-<<d>>)}$'
+      - 'Dénominateur : $<<n>> - <<d*d>> = <<m>>$'
+      - 'Résultat : $\frac{<<c>>(\sqrt{<<n>>}-<<d>>)}{<<m>>} = <<k*sqrt(n) - k*d>>$'
+
+  - id: 3AC-C03.3-t4
+    level: 3
+    params: {a: {choices: [3, 5, 6, 7, 10, 11]}, b: {choices: [2, 3, 5, 6, 7]}, s: {choices: [-1, 1]}}
+    constraints: ['a > b']
+    derived: {res: '(a + b + 2*s*sqrt(a*b))/(a - b)'}
+    statement: 'Écris sans racine au dénominateur : $G = \frac{\sqrt{<<a>>}<<signed(s*sqrt(b))>>}{\sqrt{<<a>>}<<signed(-s*sqrt(b))>>}$'
+    fields:
+      - id: r
+        label: '$G =$'
+        type: expression
+        answer: 'res'
+        form: rational_denominator
+        mistakes:
+          - {when: '(a + b)/(a - b)', tag: double-produit, say: 'En haut, c''est un carré : il manque le double produit.'}
+          - {when: '(a + b - 2*s*sqrt(a*b))/(a - b)', tag: signe-double-produit, say: 'Regarde le signe du conjugué par lequel tu multiplies.'}
+          - {when: '(a + b + 2*s*sqrt(a*b))/(a + b)', tag: identite, say: 'En bas, $(x+y)(x-y) = x^2 - y^2$.'}
+    hints:
+      question: 'Quel nombre fait disparaître les racines du dénominateur ?'
+      idea: 'Avec le conjugué, le bas devient une différence de carrés et le haut devient un carré.'
+      method: 'Multiplie haut et bas par le conjugué du bas. Développe le carré du haut, calcule le bas.'
+      first_line: '$G = \frac{(\sqrt{<<a>>}<<signed(s*sqrt(b))>>)^2}{(\sqrt{<<a>>}<<signed(-s*sqrt(b))>>)(\sqrt{<<a>>}<<signed(s*sqrt(b))>>)}$'
+    solution:
+      - '$G = \frac{(\sqrt{<<a>>}<<signed(s*sqrt(b))>>)^2}{(\sqrt{<<a>>}<<signed(-s*sqrt(b))>>)(\sqrt{<<a>>}<<signed(s*sqrt(b))>>)}$'
+      - 'Numérateur : $<<a>> <<signed(2*s*sqrt(a*b))>> + <<b>>$'
+      - 'Dénominateur : $<<a>> - <<b>> = <<a-b>>$'
+      - '$G = <<res>>$'

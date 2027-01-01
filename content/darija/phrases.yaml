@@ -1,0 +1,25 @@
+# Sentences a 3AC pupil could say to the coach. Read aloud on the page /test-darija.
+# say: Darija in Arabic letters. latin: same in Latin letters. fr: meaning.
+# must: words that change the meaning; each line is a list of accepted spellings (one is enough).
+# Draft written by an AI: a Darija speaker must read and correct it before the scores mean anything.
+phrases:
+  - {id: d01, say: "ما فهمتش هاد السؤال", latin: "ma fhemtch had sou2al", fr: "Je ne comprends pas cette question", must: [["فهمت", "فهمتش"], ["السؤال", "سؤال", "question"]]}
+  - {id: d02, say: "عاود شرح ليا بشوية", latin: "3awed chre7 liya bchwiya", fr: "Réexplique-moi doucement", must: [["عاود"], ["شرح", "اشرح"]]}
+  - {id: d03, say: "منين نبدا؟", latin: "mnin nebda", fr: "Par où je commence ?", must: [["منين", "من اين"], ["نبدا", "نبدأ"]]}
+  - {id: d04, say: "كيفاش نديرو développer لهاد الـ expression؟", latin: "kifach ndirou développer l had l'expression", fr: "Comment développer cette expression ?", must: [["كيفاش"], ["développer", "ديفلوبي", "ديفلوبيه", "ديڤلوبي", "دفلوبي"]]}
+  - {id: d05, say: "واش خاصني ندير factoriser ولا développer؟", latin: "wach khassni ndir factoriser wla développer", fr: "Je dois factoriser ou développer ?", must: [["factoriser", "فاكتوريزي", "فكتوريزي", "فاكتوريزيه"], ["développer", "ديفلوبي", "ديفلوبيه", "ديڤلوبي", "دفلوبي"]]}
+  - {id: d06, say: "علاش كاين ناقص هنا؟", latin: "3lach kayn naqes hna", fr: "Pourquoi il y a un moins ici ?", must: [["علاش"], ["ناقص", "moins"]]}
+  - {id: d07, say: "لقيت خمسة وعشرين، واش صحيح؟", latin: "lqit khamsa w 3chrin, wach s7i7", fr: "J'ai trouvé 25, c'est juste ?", must: [["خمسة وعشرين", "25"], ["صحيح", "صحيحة"]]}
+  - {id: d08, say: "إكس كتساوي ناقص ثلاثة", latin: "x katsawi naqes tlata", fr: "x est égal à moins trois", must: [["اكس", "x"], ["ناقص", "moins", "-3"], ["ثلاثة", "تلاتة", "3", "-3"]]}
+  - {id: d09, say: "شنو هي racine carrée ديال تسعة؟", latin: "chno hiya racine carrée dyal tes3oud", fr: "Quelle est la racine carrée de 9 ?", must: [["racine", "راسين", "غاسين"], ["تسعة", "تسعود", "9"]]}
+  - {id: d10, say: "ضربت جوج فخمسة وزدت ثلاثة", latin: "drebt jouj f khamsa w zedt tlata", fr: "J'ai multiplié 2 par 5 et ajouté 3", must: [["ضربت"], ["جوج", "2"], ["خمسة", "فخمسة", "5"], ["زدت", "وزدت"], ["ثلاثة", "تلاتة", "3"]]}
+  - {id: d11, say: "واش نقدر نختازل هاد الـ fraction؟", latin: "wach nqder nkhtazel had la fraction", fr: "Est-ce que je peux simplifier cette fraction ?", must: [["نختازل", "نختزل", "نختصر"], ["fraction", "فراكسيون", "فغاكسيون", "فركسيون"]]}
+  - {id: d12, say: "فين غلطت فالحساب؟", latin: "fin ghlet f le7sab", fr: "Où est mon erreur de calcul ?", must: [["فين"], ["غلطت", "غلط"]]}
+  - {id: d13, say: "عطيني غير indice، ما تعطينيش الجواب", latin: "3tini ghir indice, ma t3tinich ljawab", fr: "Donne-moi juste un indice, pas la réponse", must: [["indice", "انديس", "أنديس"], ["ما تعطينيش", "ماتعطينيش"], ["الجواب", "جواب"]]}
+  - {id: d14, say: "كيفاش نعرف بلي المثلث rectangle؟", latin: "kifach n3ref belli lmoutallat rectangle", fr: "Comment savoir que le triangle est rectangle ?", must: [["المثلث", "مثلث", "triangle"], ["rectangle", "ركتانكل", "غيكتونكل", "ريكتانكل"]]}
+  - {id: d15, say: "واش نستعمل Pythagore ولا Thalès؟", latin: "wach nsta3mel Pythagore wla Thalès", fr: "J'utilise Pythagore ou Thalès ?", must: [["pythagore", "بيتاكور", "بيتاغور", "فيثاغورس", "بيطاكور"], ["thalès", "طاليس", "تاليس"]]}
+  - {id: d16, say: "شنو الفرق بين cosinus و sinus؟", latin: "chno lfer9 bin cosinus w sinus", fr: "Quelle différence entre cosinus et sinus ?", must: [["الفرق", "فرق"], ["cosinus", "كوسينوس"], ["sinus", "سينوس"]]}
+  - {id: d17, say: "نسيت القاعدة ديال les puissances", latin: "nsit lqa3ida dyal les puissances", fr: "J'ai oublié la règle des puissances", must: [["نسيت"], ["puissances", "puissance", "بويسونس", "بيسونس", "بويسانس"]]}
+  - {id: d18, say: "هاد السطر الثاني ما فهمتوش", latin: "had ster tani ma fhemtouch", fr: "Je n'ai pas compris cette deuxième ligne", must: [["السطر", "سطر"], ["الثاني", "التاني", "تاني", "2"]]}
+  - {id: d19, say: "هو كبر من العدد الآخر؟", latin: "houwa kber men l3adad lakhor", fr: "Il est plus grand que l'autre nombre ?", must: [["كبر", "اكبر", "أكبر"], ["العدد", "عدد"]]}
+  - {id: d20, say: "صافي فهمت، عطيني واحد آخر", latin: "safi fhemt, 3tini wa7ed akhor", fr: "C'est bon, j'ai compris, donne-m'en un autre", must: [["فهمت"], ["عطيني", "اعطيني"], ["آخر", "اخر"]]}

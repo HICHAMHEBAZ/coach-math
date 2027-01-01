@@ -1,0 +1,105 @@
+skill: 2AC-F05
+
+lesson:
+  idea:
+    - 'Ajouter le même nombre à deux nombres les déplace ensemble sur la droite graduée : l''ordre ne change pas.'
+    - 'Multiplier par un nombre négatif retourne la droite graduée : $2 < 5$, mais $-2 > -5$. L''ordre est inversé.'
+  example:
+    statement: 'On sait que $1 < x < 4$. Encadre $-2x + 3$.'
+    steps:
+      - 'On multiplie par $-2$, l''ordre s''inverse : $-8 < -2x < -2$.'
+      - 'On ajoute $3$ : $-5 < -2x + 3 < 1$.'
+  remember:
+    - 'Si $a < b$, alors $a + c < b + c$.'
+    - 'Si $a < b$ et $k > 0$, alors $ka < kb$.'
+    - 'Si $a < b$ et $k < 0$, alors $ka > kb$.'
+
+templates:
+  - id: 2AC-F05-t1
+    level: 1
+    params: {k: {range: [2, 9]}, c: {choices: [-12, -9, -8, -7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 7, 8, 9, 12]}}
+    statement: 'On sait que $a < b$. Que peut-on dire de $-<<k>>a <<signed(c)>>$ et $-<<k>>b <<signed(c)>>$ ?'
+    fields:
+      - id: r
+        label: 'Comparaison'
+        type: choice
+        options:
+          - '$-<<k>>a <<signed(c)>> > -<<k>>b <<signed(c)>>$'
+          - '$-<<k>>a <<signed(c)>> < -<<k>>b <<signed(c)>>$'
+          - '$-<<k>>a <<signed(c)>> = -<<k>>b <<signed(c)>>$'
+          - 'On ne peut pas comparer sans connaître $a$ et $b$.'
+        answer: 0
+        mistakes:
+          - {when: 1, tag: ordre-non-inverse, say: 'Regarde le signe du nombre qui multiplie $a$ et $b$ : que fait-il à l''ordre ?'}
+          - {when: 2, tag: egalite, say: '$a$ et $b$ sont différents, et on les multiplie par un nombre non nul.'}
+          - {when: 3, tag: valeurs-inutiles, say: 'Les règles sur l''ordre permettent de comparer sans connaître les valeurs.'}
+    hints:
+      question: 'Par quel nombre multiplie-t-on $a$ et $b$, et quel est son signe ?'
+      idea: 'Multiplier par un nombre négatif change le sens de l''inégalité. Ajouter un nombre ne le change pas.'
+      method: 'Pars de $a < b$, multiplie par $-<<k>>$, puis ajoute $<<c>>$.'
+      first_line: 'On part de $a < b$ et on multiplie les deux membres par $-<<k>>$.'
+    solution:
+      - '$a < b$'
+      - 'On multiplie par $-<<k>>$, qui est négatif : $-<<k>>a > -<<k>>b$.'
+      - 'On ajoute $<<c>>$ : $-<<k>>a <<signed(c)>> > -<<k>>b <<signed(c)>>$.'
+
+  - id: 2AC-F05-t2
+    level: 2
+    params: {m: {range: [1, 6]}, g: {range: [1, 4]}, k: {range: [2, 5]}, c: {choices: [-9, -7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 7, 9]}}
+    constraints: ['c - k*m != -k', 'c - k*(m + g) != -k']
+    derived: {n: 'm + g', low: 'c - k*(m + g)', high: 'c - k*m'}
+    statement: 'On sait que $<<m>> < x < <<n>>$. Encadre $-<<k>>x <<signed(c)>>$.'
+    fields:
+      - id: bas
+        label: 'Borne de gauche'
+        type: number
+        answer: 'low'
+        form: irreducible
+        mistakes:
+          - {when: 'c - k*m', tag: ordre-non-inverse, say: 'En multipliant par un négatif, les bornes changent de place.'}
+          - {when: '-k*n', tag: terme-oublie, say: 'Après la multiplication, il reste à ajouter $<<c>>$.'}
+      - id: haut
+        label: 'Borne de droite'
+        type: number
+        answer: 'high'
+        form: irreducible
+        mistakes:
+          - {when: 'c - k*n', tag: ordre-non-inverse, say: 'En multipliant par un négatif, les bornes changent de place.'}
+          - {when: '-k*m', tag: terme-oublie, say: 'Après la multiplication, il reste à ajouter $<<c>>$.'}
+    hints:
+      question: 'Quelles deux opérations transforment $x$ en $-<<k>>x <<signed(c)>>$ ?'
+      idea: 'D''abord on multiplie par $-<<k>>$ (l''ordre s''inverse), ensuite on ajoute $<<c>>$.'
+      method: 'Multiplie les trois membres par $-<<k>>$, remets le plus petit à gauche, puis ajoute $<<c>>$ partout.'
+      first_line: '$-<<k>> \times <<m>> > -<<k>>x > -<<k>> \times <<n>>$'
+    solution:
+      - '$<<m>> < x < <<n>>$'
+      - 'On multiplie par $-<<k>>$, l''ordre s''inverse : $<<-k*n>> < -<<k>>x < <<-k*m>>$.'
+      - 'On ajoute $<<c>>$ : $<<low>> < -<<k>>x <<signed(c)>> < <<high>>$.'
+
+  - id: 2AC-F05-t3
+    level: 1
+    params: {k: {range: [2, 9]}, c: {choices: [-12, -9, -8, -7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 7, 8, 9, 12]}}
+    statement: 'On sait que $a < b$. Que peut-on dire de $<<k>>a <<signed(c)>>$ et $<<k>>b <<signed(c)>>$ ?'
+    fields:
+      - id: r
+        label: 'Comparaison'
+        type: choice
+        options:
+          - '$<<k>>a <<signed(c)>> > <<k>>b <<signed(c)>>$'
+          - '$<<k>>a <<signed(c)>> < <<k>>b <<signed(c)>>$'
+          - '$<<k>>a <<signed(c)>> = <<k>>b <<signed(c)>>$'
+          - 'On ne peut pas comparer sans connaître $a$ et $b$.'
+        answer: 1
+        mistakes:
+          - {when: 0, tag: ordre-inverse-a-tort, say: 'Regarde le signe du nombre qui multiplie $a$ et $b$ : que fait-il à l''ordre ?'}
+          - {when: 2, tag: egalite, say: '$a$ et $b$ sont différents, et on les multiplie par un nombre non nul.'}
+          - {when: 3, tag: valeurs-inutiles, say: 'Les règles sur l''ordre permettent de comparer sans connaître les valeurs.'}
+    hints:
+      question: 'Par quel nombre multiplie-t-on $a$ et $b$, et quel est son signe ?'
+      idea: 'Multiplier par un nombre négatif change le sens de l''inégalité ; multiplier par un nombre positif ne le change pas.'
+      method: 'Pars de $a < b$, multiplie par $<<k>>$, puis ajoute $<<c>>$.'
+      first_line: 'On part de $a < b$ et on multiplie les deux membres par $<<k>>$.'
+    solution:
+      - '$a < b$'
+      - 'On multiplie par $<<k>>$, qui est positif : $<<k>>a < <<k>>b$.'
+      - 'On ajoute $<<c>>$ : $<<k>>a <<signed(c)>> < <<k>>b <<signed(c)>>$.'

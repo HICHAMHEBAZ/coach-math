@@ -1,0 +1,184 @@
+skill: 3AC-C05.1
+
+lesson:
+  idea:
+    - 'Dans un triangle **rectangle**, le côté face à l''angle droit s''appelle l''hypoténuse. C''est le plus long.'
+    - 'Le carré construit sur l''hypoténuse a la même aire que les deux carrés construits sur les autres côtés réunis.'
+    - 'On connaît donc deux côtés : on trouve le troisième en ajoutant ou en soustrayant des **carrés**, puis en prenant la racine.'
+  example:
+    statement: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = 6$ cm et $BC = 10$ cm. Calcule $AC$.'
+    steps:
+      - 'Le triangle est rectangle en $A$, donc $BC^2 = AB^2 + AC^2$.'
+      - '$AC^2 = 10^2 - 6^2 = 64$'
+      - '$AC = \sqrt{64} = 8$ cm'
+  remember:
+    - 'Si $ABC$ est rectangle en $A$, alors $BC^2 = AB^2 + AC^2$.'
+    - 'Pour un côté de l''angle droit : $AC^2 = BC^2 - AB^2$.'
+    - 'Une longueur est positive : $AC = \sqrt{AC^2}$.'
+
+templates:
+  - id: 3AC-C05.1-t1
+    level: 1
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, k: {range: [1, 3]}, s: {range: [0, 1]}}
+    constraints: ['n < m']
+    derived:
+      p: '((1-s)*(m*m-n*n) + s*2*m*n)*k'
+      q: '(s*(m*m-n*n) + (1-s)*2*m*n)*k'
+      h: '(m*m+n*n)*k'
+    statement: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = <<p>>$ cm et $AC = <<q>>$ cm. Calcule $BC$.'
+    figure:
+      points: {A: [0, 0], B: ['p', 0], C: [0, 'q']}
+      segments:
+        - {from: A, to: B, label: '$<<p>>$'}
+        - {from: B, to: C, label: '$?$'}
+        - {from: C, to: A, label: '$<<q>>$'}
+      right_angles: [[B, A, C]]
+      alt: 'Triangle ABC rectangle en A, AB = <<p>> cm et AC = <<q>> cm.'
+    fields:
+      - id: bc
+        label: '$BC =$'
+        type: number
+        answer: 'h'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'p + q', tag: longueurs-ajoutees, say: 'Ce sont les **carrés** des longueurs qui s''ajoutent.'}
+          - {when: 'p*p + q*q', tag: racine-oubliee, say: 'Tu as trouvé $BC^2$. Il reste une étape.'}
+          - {when: 'sqrt(abs(p*p - q*q))', tag: soustraction, say: '$[BC]$ est l''hypoténuse : ici on ajoute les carrés.'}
+    hints:
+      question: 'Quel côté est face à l''angle droit ?'
+      idea: 'Le théorème de Pythagore relie les carrés des trois côtés.'
+      method: 'Écris l''égalité de Pythagore en $A$, calcule $BC^2$, puis prends la racine.'
+      first_line: '$BC^2 = AB^2 + AC^2 = <<p>>^2 + <<q>>^2$'
+    solution:
+      - 'Le triangle $ABC$ est rectangle en $A$, donc $BC^2 = AB^2 + AC^2$.'
+      - '$BC^2 = <<p*p>> + <<q*q>> = <<h*h>>$'
+      - '$BC = \sqrt{<<h*h>>} = <<h>>$ cm'
+
+  - id: 3AC-C05.1-t2
+    level: 1
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, k: {range: [1, 3]}, s: {range: [0, 1]}}
+    constraints: ['n < m']
+    derived:
+      p: '((1-s)*(m*m-n*n) + s*2*m*n)*k'
+      q: '(s*(m*m-n*n) + (1-s)*2*m*n)*k'
+      h: '(m*m+n*n)*k'
+    statement: 'Le triangle $DEF$ est rectangle en $D$, avec $DE = <<p>>$ m et $EF = <<h>>$ m. Calcule $DF$.'
+    figure:
+      points: {D: [0, 0], E: ['p', 0], F: [0, 'q']}
+      segments:
+        - {from: D, to: E, label: '$<<p>>$'}
+        - {from: E, to: F, label: '$<<h>>$'}
+        - {from: F, to: D, label: '$?$'}
+      right_angles: [[E, D, F]]
+      alt: 'Triangle DEF rectangle en D, DE = <<p>> m et EF = <<h>> m.'
+    fields:
+      - id: df
+        label: '$DF =$'
+        type: number
+        answer: 'q'
+        form: irreducible
+        unit: 'm'
+        mistakes:
+          - {when: 'sqrt(h*h + p*p)', tag: addition, say: '$[EF]$ est déjà l''hypoténuse : pour un côté de l''angle droit, on soustrait.'}
+          - {when: 'h - p', tag: longueurs-soustraites, say: 'On soustrait les **carrés**, pas les longueurs.'}
+          - {when: 'h*h - p*p', tag: racine-oubliee, say: 'Tu as trouvé $DF^2$. Il reste une étape.'}
+    hints:
+      question: 'Quel est le côté le plus long du triangle, et le connais-tu ?'
+      idea: 'On cherche un côté de l''angle droit : son carré est une différence.'
+      method: 'Écris Pythagore en $D$, isole $DF^2$, puis prends la racine.'
+      first_line: '$DF^2 = EF^2 - DE^2 = <<h>>^2 - <<p>>^2$'
+    solution:
+      - 'Le triangle $DEF$ est rectangle en $D$, donc $EF^2 = DE^2 + DF^2$.'
+      - '$DF^2 = <<h*h>> - <<p*p>> = <<q*q>>$'
+      - '$DF = \sqrt{<<q*q>>} = <<q>>$ m'
+
+  - id: 3AC-C05.1-t3
+    level: 2
+    params: {p: {range: [2, 9]}, q: {range: [3, 12]}}
+    constraints: ['p < q', 'not is_square(p*p + q*q)']
+    derived: {s: 'p*p + q*q'}
+    statement: 'Un panneau rectangulaire $ABCD$ a pour côtés $AB = <<q>>$ dm et $BC = <<p>>$ dm. Donne la longueur exacte de la diagonale $[AC]$.'
+    figure:
+      points: {A: [0, 0], B: ['q', 0], C: ['q', 'p'], D: [0, 'p']}
+      segments:
+        - {from: A, to: B, label: '$<<q>>$'}
+        - {from: B, to: C, label: '$<<p>>$'}
+        - {from: C, to: D}
+        - {from: D, to: A}
+        - {from: A, to: C, style: dashed}
+      right_angles: [[A, B, C]]
+      alt: 'Rectangle ABCD avec AB = <<q>> dm, BC = <<p>> dm et la diagonale AC.'
+    fields:
+      - id: ac
+        label: '$AC =$'
+        type: expression
+        answer: 'sqrt(s)'
+        form: simplified_root
+        unit: 'dm'
+        mistakes:
+          - {when: 'p + q', tag: longueurs-ajoutees, say: 'La diagonale est plus courte que le chemin par $B$. Travaille avec les carrés.'}
+          - {when: 's', tag: racine-oubliee, say: 'Tu as trouvé $AC^2$. Il reste une étape.'}
+          - {when: 'sqrt(q*q - p*p)', tag: soustraction, say: '$[AC]$ est l''hypoténuse du triangle $ABC$.'}
+    hints:
+      question: 'Dans quel triangle rectangle se trouve la diagonale $[AC]$ ?'
+      idea: 'L''angle $\widehat{ABC}$ du rectangle est droit : $[AC]$ est l''hypoténuse de $ABC$.'
+      method: 'Applique Pythagore en $B$, puis écris la racine le plus simplement possible.'
+      first_line: '$AC^2 = AB^2 + BC^2 = <<q>>^2 + <<p>>^2$'
+    solution:
+      - '$ABC$ est rectangle en $B$, donc $AC^2 = AB^2 + BC^2$.'
+      - '$AC^2 = <<q*q>> + <<p*p>> = <<s>>$'
+      - '$AC = \sqrt{<<s>>}$'
+      - 'Écriture la plus simple : $AC = <<sqrt(s)>>$ dm.'
+
+  - id: 3AC-C05.1-t4
+    level: 3
+    params: {m: {range: [2, 4]}, n: {range: [1, 3]}, k: {range: [1, 3]}, s: {range: [0, 1]}}
+    constraints: ['n < m']
+    derived:
+      x: '((1-s)*(m*m-n*n) + s*2*m*n)*k'
+      y: '(s*(m*m-n*n) + (1-s)*2*m*n)*k'
+      h: '(m*m+n*n)*k'
+      base: '2*x'
+    statement: 'Un triangle $ABC$ est isocèle en $A$ : $AB = AC = <<h>>$ cm et $BC = <<base>>$ cm. $H$ est le milieu de $[BC]$. Calcule la hauteur $AH$, puis l''aire du triangle.'
+    figure:
+      points: {B: ['-x', 0], C: ['x', 0], A: [0, 'y'], H: [0, 0]}
+      segments:
+        - {from: A, to: B, label: '$<<h>>$'}
+        - {from: A, to: C, label: '$<<h>>$'}
+        - {from: B, to: H}
+        - {from: H, to: C}
+        - {from: A, to: H, style: dashed}
+      right_angles: [[A, H, C]]
+      alt: 'Triangle ABC isocèle en A, avec AB = AC = <<h>> cm, BC = <<base>> cm, et la hauteur AH issue de A.'
+    fields:
+      - id: ah
+        label: '$AH =$'
+        type: number
+        answer: 'y'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'sqrt(h*h + x*x)', tag: addition, say: 'Dans $ABH$, $[AB]$ est l''hypoténuse : il faut soustraire.'}
+          - {when: 'h*h - x*x', tag: racine-oubliee, say: 'Tu as trouvé $AH^2$. Il reste une étape.'}
+          - {when: 'h - x', tag: longueurs-soustraites, say: 'On soustrait les **carrés**, pas les longueurs.'}
+      - id: aire
+        label: 'Aire de $ABC$'
+        type: number
+        answer: 'x*y'
+        form: irreducible
+        unit: 'cm²'
+        mistakes:
+          - {when: '2*x*y', tag: moitie-oubliee, say: 'L''aire d''un triangle est la **moitié** de base $\times$ hauteur.'}
+          - {when: 'Rational(x*y, 2)', tag: demi-base, say: 'La base du triangle $ABC$ est $[BC]$ en entier.'}
+          - {when: 'x*h', tag: mauvaise-hauteur, say: 'La hauteur est $[AH]$, pas le côté $[AB]$.'}
+    hints:
+      question: 'Que sait-on de $(AH)$ et de $(BC)$ dans un triangle isocèle quand $H$ est le milieu de $[BC]$ ?'
+      idea: '$(AH)$ est aussi la hauteur : le triangle $ABH$ est rectangle en $H$.'
+      method: 'Calcule $BH$, applique Pythagore dans $ABH$, puis utilise base $\times$ hauteur $\div 2$.'
+      first_line: '$BH = \frac{<<base>>}{2}$ et $AH^2 = AB^2 - BH^2$'
+    solution:
+      - '$H$ est le milieu de $[BC]$, donc $BH = <<x>>$ cm.'
+      - '$ABH$ est rectangle en $H$ : $AH^2 = <<h>>^2 - <<x>>^2 = <<y*y>>$.'
+      - '$AH = <<y>>$ cm'
+      - 'Aire $= \frac{<<base>> \times <<y>>}{2} = <<x*y>>$ cm².'

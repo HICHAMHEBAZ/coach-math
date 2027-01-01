@@ -1,0 +1,250 @@
+skill: 3AC-C04.1
+
+lesson:
+  idea:
+    - 'Quand une droite parallèle à un côté coupe un triangle, elle fabrique un petit triangle qui a la **même forme** que le grand : c''est un agrandissement ou une réduction.'
+    - 'Dans une réduction, toutes les longueurs sont multipliées par le même nombre. C''est pour cela que les trois quotients $\frac{AM}{AB}$, $\frac{AN}{AC}$ et $\frac{MN}{BC}$ sont égaux.'
+    - 'Cela marche aussi en « papillon » : $M$ et $N$ sont de l''autre côté de $A$. Chaque rapport part du point $A$, où les deux droites se coupent.'
+  example:
+    statement: 'Dans le triangle $ABC$, $M \in [AB]$, $N \in [AC]$ et $(MN) // (BC)$. On a $AM = 3$, $AB = 5$ et $BC = 10$. Calcule $MN$.'
+    steps:
+      - 'Les droites $(BM)$ et $(CN)$ se coupent en $A$, et $(MN) // (BC)$.'
+      - 'D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.'
+      - 'Donc $\frac{3}{5} = \frac{MN}{10}$.'
+      - 'Produit en croix : $MN = \frac{3 \times 10}{5} = 6$.'
+  remember:
+    - 'Conditions : les droites $(BM)$ et $(CN)$ sont sécantes en $A$, et $(MN) // (BC)$.'
+    - 'Alors $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.'
+    - 'Au numérateur : les côtés du triangle $AMN$. Au dénominateur : les côtés du triangle $ABC$. Toujours depuis $A$ pour les deux premiers : $AB$, pas $MB$.'
+
+templates:
+  - id: 3AC-C04.1-t1
+    level: 1
+    params: {p: {range: [2, 5]}, q: {range: [3, 8]}, u: {range: [1, 4]}, v: {range: [2, 6]}}
+    constraints: ['p < q', 'gcd(p, q) == 1', 'q != 2*p', 'u != v', 'v <= 2*u', '2*v >= u', 'q*v > (q-p)*u']
+    derived: {ab: 'q*u', am: 'p*u', bc: 'q*v', mn: 'p*v', ax: 'Rational(q*u, 2)', ay: 'q*u*sqrt(3)/2', k: 'Rational(p, q)'}
+    statement: 'Dans le triangle $ABC$, $M$ est un point de $[AB]$ et $N$ un point de $[AC]$ tels que $(MN) // (BC)$. On donne $AM = <<am>>$ cm, $AB = <<ab>>$ cm et $BC = <<bc>>$ cm. Calcule $MN$.'
+    figure:
+      points:
+        A: ['ax', 'ay']
+        B: [0, 0]
+        C: ['bc', 0]
+        M: ['ax*(1-k)', 'ay*(1-k)']
+        N: ['ax + (bc-ax)*k', 'ay*(1-k)']
+      segments:
+        - {from: A, to: M, label: '$<<am>>$'}
+        - {from: M, to: B}
+        - {from: A, to: N}
+        - {from: N, to: C}
+        - {from: B, to: C, label: '$<<bc>>$'}
+        - {from: M, to: N, label: '$?$'}
+      alt: 'Triangle ABC, avec M sur [AB] et N sur [AC], la droite (MN) parallèle à (BC).'
+    fields:
+      - id: mn
+        label: '$MN =$'
+        type: number
+        answer: 'mn'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: '(q-p)*v', tag: mauvais-segment, say: 'Tu as utilisé $MB$ au lieu de $AM$. Les côtés du petit triangle partent de $A$.'}
+          - {when: 'bc - (ab - am)', tag: soustraction, say: 'Thalès compare des **quotients**, pas des différences : on ne soustrait pas la même longueur.'}
+          - {when: 'Rational(bc*ab, am)', tag: rapport-inverse, say: 'Ton rapport est à l''envers : $MN$ est dans le petit triangle, il doit être plus court que $BC$.'}
+    hints:
+      question: 'Quel est le petit triangle, quel est le grand, et quel côté de chacun cherches-tu ou connais-tu ?'
+      idea: '$(MN) // (BC)$ : les côtés de $AMN$ sont proportionnels à ceux de $ABC$.'
+      method: 'Écris $\frac{AM}{AB} = \frac{MN}{BC}$, remplace les longueurs connues, puis fais le produit en croix.'
+      first_line: '$\frac{<<am>>}{<<ab>>} = \frac{MN}{<<bc>>}$'
+    solution:
+      - '$(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN) // (BC)$.'
+      - 'D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{MN}{BC}$.'
+      - '$\frac{<<am>>}{<<ab>>} = \frac{MN}{<<bc>>}$'
+      - '$MN = \frac{<<am>> \times <<bc>>}{<<ab>>} = <<mn>>$ cm.'
+
+  - id: 3AC-C04.1-t2
+    level: 1
+    params: {p: {range: [1, 6]}, q: {range: [2, 6]}, u: {range: [2, 5]}, w: {range: [2, 6]}}
+    constraints: ['p != q', 'gcd(p, q) == 1', 'u != w', '5*p >= 2*q', '5*p <= 8*q', '3*w <= 5*u', '3*u <= 5*w', 'q*w > (q-p)*u']
+    derived: {ab: 'q*u', am: 'p*u', ac: 'q*w', an: 'p*w', k: 'Rational(p, q)'}
+    statement: 'Les droites $(BM)$ et $(CN)$ se coupent en $A$, le point $A$ étant entre $B$ et $M$ et entre $C$ et $N$. On a $(MN) // (BC)$, $AB = <<ab>>$ cm, $AC = <<ac>>$ cm et $AM = <<am>>$ cm. Calcule $AN$.'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['-ab/2', '-ab*sqrt(3)/2']
+        C: ['ac/2', '-ac*sqrt(3)/2']
+        M: ['am/2', 'am*sqrt(3)/2']
+        N: ['-an/2', 'an*sqrt(3)/2']
+      segments:
+        - {from: B, to: A, label: '$<<ab>>$'}
+        - {from: A, to: M, label: '$<<am>>$'}
+        - {from: C, to: A, label: '$<<ac>>$'}
+        - {from: A, to: N, label: '$?$'}
+        - {from: B, to: C}
+        - {from: M, to: N}
+      alt: 'Deux droites qui se coupent en A, avec B et C d''un côté, M et N de l''autre, et (MN) parallèle à (BC).'
+    fields:
+      - id: an
+        label: '$AN =$'
+        type: number
+        answer: 'an'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'Rational(ac*ab, am)', tag: rapport-inverse, say: 'Les deux rapports doivent être dans le même sens : triangle $AMN$ en haut, triangle $ABC$ en bas.'}
+          - {when: 'ac - (ab - am)', tag: soustraction, say: 'On ne retire pas la même longueur : Thalès parle de quotients égaux.'}
+    hints:
+      question: 'Quel point de $(BM)$ correspond à $M$, et quel point de $(CN)$ correspond à $N$ ?'
+      idea: 'En « papillon », Thalès s''écrit aussi depuis $A$ : $\frac{AM}{AB} = \frac{AN}{AC}$.'
+      method: 'Remplace les trois longueurs connues, puis fais le produit en croix pour isoler $AN$.'
+      first_line: '$\frac{<<am>>}{<<ab>>} = \frac{AN}{<<ac>>}$'
+    solution:
+      - '$(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN) // (BC)$.'
+      - 'D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{AN}{AC}$.'
+      - '$\frac{<<am>>}{<<ab>>} = \frac{AN}{<<ac>>}$'
+      - '$AN = \frac{<<am>> \times <<ac>>}{<<ab>>} = <<an>>$ cm.'
+
+  - id: 3AC-C04.1-t3
+    level: 2
+    params: {p: {range: [2, 5]}, r: {range: [1, 5]}, u: {range: [1, 4]}, w: {range: [1, 5]}}
+    constraints: ['p != r', 'gcd(p, r) == 1', 'u != w', '3*w <= 5*u', '3*u <= 5*w', 'p*w + r*u != r*w']
+    derived: {am: 'p*u', mb: 'r*u', an: 'p*w', nc: 'r*w', ab: '(p+r)*u', ac: '(p+r)*w', k: 'Rational(p, p+r)'}
+    statement: 'Dans le triangle $ABC$, $M \in [AB]$, $N \in [AC]$ et $(MN) // (BC)$. On donne $AM = <<am>>$ cm, $MB = <<mb>>$ cm et $AN = <<an>>$ cm. Calcule $AC$, puis $NC$.'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['-ab/2', '-ab*sqrt(3)/2']
+        C: ['ac/2', '-ac*sqrt(3)/2']
+        M: ['-am/2', '-am*sqrt(3)/2']
+        N: ['an/2', '-an*sqrt(3)/2']
+      segments:
+        - {from: A, to: M, label: '$<<am>>$'}
+        - {from: M, to: B, label: '$<<mb>>$'}
+        - {from: A, to: N, label: '$<<an>>$'}
+        - {from: N, to: C, label: '$?$'}
+        - {from: B, to: C}
+        - {from: M, to: N}
+      alt: 'Triangle ABC avec M sur [AB], N sur [AC] et (MN) parallèle à (BC).'
+    fields:
+      - id: ac
+        label: '$AC =$'
+        type: number
+        answer: 'ac'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'nc', tag: mauvais-segment, say: 'Tu as mis $MB$ à la place de $AB$. Calcule d''abord $AB$ en entier.'}
+          - {when: 'an + mb', tag: addition, say: '$[NC]$ n''a pas la même longueur que $[MB]$ : les longueurs sont proportionnelles, pas égales.'}
+      - id: nc
+        label: '$NC =$'
+        type: number
+        answer: 'nc'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'ac', tag: longueur-entiere, say: 'C''est la longueur entière $AC$ : $NC$ n''en est qu''un morceau.'}
+          - {when: 'Rational(an*am, mb)', tag: rapport-inverse, say: 'Ton rapport est à l''envers. Écris bien $\frac{AM}{AB} = \frac{AN}{AC}$.'}
+    hints:
+      question: 'De quelle longueur du grand triangle as-tu besoin, et peux-tu la trouver avec $AM$ et $MB$ ?'
+      idea: '$M$ est sur $[AB]$, donc $AB = AM + MB$. Thalès compare $AM$ à $AB$.'
+      method: 'Calcule $AB$, écris $\frac{AM}{AB} = \frac{AN}{AC}$ pour trouver $AC$, puis $NC = AC - AN$.'
+      first_line: '$AB = <<am>> + <<mb>>$'
+    solution:
+      - '$AB = AM + MB = <<am>> + <<mb>> = <<ab>>$ cm.'
+      - 'D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{AN}{AC}$.'
+      - '$AC = \frac{<<an>> \times <<ab>>}{<<am>>} = <<ac>>$ cm.'
+      - '$NC = AC - AN = <<ac>> - <<an>> = <<nc>>$ cm.'
+
+  - id: 3AC-C04.1-t4
+    level: 3
+    params: {h: {choices: [2, 3]}, a: {range: [2, 6]}, b: {range: [3, 30]}}
+    constraints: ['h != a', 'h*b != a*(h+b)', 'h*(a+b)/a == round_to(h*(a+b)/a, 0)', 'h*(a+b) >= 5*a', 'h*(a+b) <= 18*a']
+    derived: {tot: 'a + b', haut: 'h*(a+b)/a'}
+    statement: 'Pour mesurer un palmier vertical $[BC]$, Yassine plante verticalement un bâton $[MN]$ de $<<h>>$ m sur un sol horizontal. Depuis un point $A$ du sol, le sommet $N$ du bâton cache exactement le sommet $C$ du palmier : $A$, $N$, $C$ sont alignés, ainsi que $A$, $M$, $B$. On mesure $AM = <<a>>$ m et $MB = <<b>>$ m. Quelle est la hauteur du palmier ?'
+    figure:
+      points:
+        A: [0, 0]
+        M: ['a', 0]
+        B: ['tot', 0]
+        N: ['a', 'h']
+        C: ['tot', 'haut']
+      segments:
+        - {from: A, to: M, label: '$<<a>>$'}
+        - {from: M, to: B, label: '$<<b>>$'}
+        - {from: M, to: N, label: '$<<h>>$'}
+        - {from: B, to: C, label: '$?$'}
+        - {from: A, to: N}
+        - {from: N, to: C}
+      right_angles: [[A, M, N], [A, B, C]]
+      alt: 'Le bâton [MN] et le palmier [BC], tous deux perpendiculaires au sol, et les points A, N, C alignés.'
+    fields:
+      - id: h
+        label: 'Hauteur $BC =$'
+        type: number
+        answer: 'haut'
+        form: irreducible
+        unit: 'm'
+        mistakes:
+          - {when: 'Rational(h*b, a)', tag: mauvais-segment, say: 'La distance à utiliser va de $A$ jusqu''au pied du palmier, pas depuis le bâton.'}
+          - {when: 'h + b', tag: addition, say: 'Les hauteurs ne grandissent pas en ajoutant la distance : utilise un quotient.'}
+          - {when: 'Rational(h*a, tot)', tag: rapport-inverse, say: 'Le palmier est plus grand que le bâton : ton rapport est à l''envers.'}
+    hints:
+      question: 'Quelles droites de la figure sont parallèles, et pourquoi ?'
+      idea: 'Le bâton et le palmier sont tous les deux perpendiculaires au sol : donc $(MN) // (BC)$.'
+      method: 'Calcule $AB$, puis applique Thalès : $\frac{AM}{AB} = \frac{MN}{BC}$.'
+      first_line: '$AB = AM + MB = <<a>> + <<b>>$'
+    solution:
+      - '$(MN) \perp (AB)$ et $(BC) \perp (AB)$, donc $(MN) // (BC)$.'
+      - '$AB = <<a>> + <<b>> = <<tot>>$ m.'
+      - 'D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{MN}{BC}$, donc $\frac{<<a>>}{<<tot>>} = \frac{<<h>>}{BC}$.'
+      - '$BC = \frac{<<h>> \times <<tot>>}{<<a>>} = <<haut>>$ m.'
+
+  - id: 3AC-C04.1-t5
+    level: 2
+    params: {p: {range: [1, 5]}, q: {range: [2, 5]}, u: {range: [2, 5]}, w: {range: [2, 6]}, v: {range: [2, 6]}}
+    constraints: ['p != q', 'gcd(p, q) == 1', '5*p >= 2*q', '5*p <= 7*q', 'u != w', 'v != u', 'v != w', 'v < u + w - 1', 'v > abs(u - w) + 1', 'q*w > (q-p)*u', 'q*v > (q-p)*u']
+    derived: {ab: 'q*u', am: 'p*u', ac: 'q*w', bc: 'q*v', an: 'p*w', mn: 'p*v', k: 'Rational(p, q)', ax: '(ab**2 + bc**2 - ac**2)/(2*bc)', ay: 'sqrt(ab**2 - ax**2)'}
+    statement: 'Les droites $(BM)$ et $(CN)$ se coupent en $A$, avec $A \in [BM]$ et $A \in [CN]$, et $(MN) // (BC)$. On donne $AB = <<ab>>$, $AC = <<ac>>$, $BC = <<bc>>$ et $AM = <<am>>$ (en cm). Calcule $AN$ et $MN$.'
+    figure:
+      points:
+        A: ['ax', 'ay']
+        B: [0, 0]
+        C: ['bc', 0]
+        M: ['ax*(1+k)', 'ay*(1+k)']
+        N: ['ax - (bc-ax)*k', 'ay*(1+k)']
+      segments:
+        - {from: B, to: A, label: '$<<ab>>$'}
+        - {from: A, to: M, label: '$<<am>>$'}
+        - {from: C, to: A, label: '$<<ac>>$'}
+        - {from: A, to: N, label: '$?$'}
+        - {from: B, to: C, label: '$<<bc>>$'}
+        - {from: M, to: N, label: '$?$'}
+      alt: 'Figure en papillon : deux droites sécantes en A et deux droites parallèles (BC) et (MN) de part et d''autre de A.'
+    fields:
+      - id: an
+        label: '$AN =$'
+        type: number
+        answer: 'an'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'Rational(ac*ab, am)', tag: rapport-inverse, say: 'Ton rapport est à l''envers : mets $AMN$ en haut et $ABC$ en bas.'}
+          - {when: 'ac - (ab - am)', tag: soustraction, say: 'Thalès donne des quotients égaux, pas des différences égales.'}
+      - id: mn
+        label: '$MN =$'
+        type: number
+        answer: 'mn'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'Rational(bc*ab, am)', tag: rapport-inverse, say: 'Ton rapport est à l''envers : $[MN]$ est un côté du triangle $AMN$.'}
+          - {when: 'bc - (ab - am)', tag: soustraction, say: 'Ne soustrais pas : utilise le même rapport $\frac{AM}{AB}$ pour $[MN]$.'}
+    hints:
+      question: 'Quel rapport connais-tu en entier, avec ses deux longueurs ?'
+      idea: '$\frac{AM}{AB}$ est connu, et il est égal à $\frac{AN}{AC}$ et à $\frac{MN}{BC}$.'
+      method: 'Écris la triple égalité de Thalès, puis fais deux produits en croix avec $\frac{AM}{AB}$.'
+      first_line: '$\frac{<<am>>}{<<ab>>} = \frac{AN}{<<ac>>} = \frac{MN}{<<bc>>}$'
+    solution:
+      - 'D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.'
+      - '$\frac{<<am>>}{<<ab>>} = \frac{AN}{<<ac>>} = \frac{MN}{<<bc>>}$'
+      - '$AN = \frac{<<am>> \times <<ac>>}{<<ab>>} = <<an>>$ cm.'
+      - '$MN = \frac{<<am>> \times <<bc>>}{<<ab>>} = <<mn>>$ cm.'

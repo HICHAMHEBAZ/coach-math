@@ -1,0 +1,65 @@
+skill: 2AC-F02
+
+lesson:
+  idea:
+    - '$a^n$ est le produit de $n$ facteurs égaux à $a$ : $2^4 = 2 \times 2 \times 2 \times 2$.'
+    - 'Les règles viennent du comptage des facteurs : $2^3 \times 2^2$, ce sont $3$ facteurs puis $2$ facteurs, donc $5$ facteurs en tout.'
+  example:
+    statement: 'Écris $\frac{(3^2)^4}{3^5}$ sous la forme d''une seule puissance.'
+    steps:
+      - '$(3^2)^4 = 3^{2 \times 4} = 3^8$'
+      - '$\frac{3^8}{3^5} = 3^{8-5} = 3^3$'
+  remember:
+    - '$a^m \times a^n = a^{m+n}$'
+    - '$\frac{a^m}{a^n} = a^{m-n}$ (avec $a \neq 0$).'
+    - '$(a^m)^n = a^{m \times n}$'
+    - '$a^1 = a$ et, si $a \neq 0$, $a^0 = 1$.'
+
+templates:
+  - id: 2AC-F02-t1
+    level: 1
+    params: {a: {choices: [2, 3, 5, 7, 10, 11]}, m: {range: [2, 7]}, n: {range: [2, 7]}}
+    constraints: ['m*n != m + n']
+    statement: 'Écris sous la forme d''une seule puissance : $<<a>>^{<<m>>} \times <<a>>^{<<n>>}$'
+    fields:
+      - id: r
+        label: 'Puissance'
+        type: number
+        answer: 'a**(m+n)'
+        form: power
+        mistakes:
+          - {when: 'a**(m*n)', tag: exposants-multiplies, say: 'Compte les facteurs : on a $<<m>>$ facteurs puis $<<n>>$ facteurs.'}
+          - {when: '(a*a)**(m+n)', tag: bases-multipliees, say: 'La base reste la même : on ne multiplie pas les bases entre elles.'}
+    hints:
+      question: 'Combien de fois le nombre $<<a>>$ apparaît-il comme facteur en tout ?'
+      idea: 'Les deux puissances ont la même base.'
+      method: 'Garde la base et cherche le nouvel exposant en comptant tous les facteurs.'
+      first_line: '$<<a>>^{<<m>>} \times <<a>>^{<<n>>} = <<a>>^{<<m>>+<<n>>}$'
+    solution:
+      - 'Même base : on ajoute les exposants.'
+      - '$<<a>>^{<<m>>} \times <<a>>^{<<n>>} = <<a>>^{<<m>>+<<n>>}$'
+      - '$<<a>>^{<<m>>} \times <<a>>^{<<n>>} = <<a>>^{<<m+n>>}$'
+
+  - id: 2AC-F02-t2
+    level: 2
+    params: {a: {choices: [2, 3, 5, 7, 10]}, m: {range: [2, 5]}, n: {range: [2, 4]}, p: {range: [2, 9]}}
+    constraints: ['m*n != m + n', 'm*n - p >= 2']
+    statement: 'Écris sous la forme d''une seule puissance : $\frac{(<<a>>^{<<m>>})^{<<n>>}}{<<a>>^{<<p>>}}$'
+    fields:
+      - id: r
+        label: 'Puissance'
+        type: number
+        answer: 'a**(m*n - p)'
+        form: power
+        mistakes:
+          - {when: 'a**(m+n-p)', tag: puissance-de-puissance, say: 'Dans $(<<a>>^{<<m>>})^{<<n>>}$, le bloc $<<a>>^{<<m>>}$ est répété $<<n>>$ fois.'}
+          - {when: 'a**(m*n + p)', tag: quotient, say: 'Une division enlève des facteurs : que fait-on avec les exposants ?'}
+    hints:
+      question: 'Quelle règle pour la puissance d''une puissance, et quelle règle pour le quotient ?'
+      idea: 'Commence par le numérateur : c''est une puissance d''une puissance.'
+      method: 'Multiplie les deux exposants du numérateur, puis soustrais l''exposant du dénominateur.'
+      first_line: '$(<<a>>^{<<m>>})^{<<n>>} = <<a>>^{<<m>> \times <<n>>}$'
+    solution:
+      - '$(<<a>>^{<<m>>})^{<<n>>} = <<a>>^{<<m*n>>}$'
+      - '$\frac{<<a>>^{<<m*n>>}}{<<a>>^{<<p>>}} = <<a>>^{<<m*n>>-<<p>>}$'
+      - 'Le résultat est $<<a>>^{<<m*n - p>>}$.'

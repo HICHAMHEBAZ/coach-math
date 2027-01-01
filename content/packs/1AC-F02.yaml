@@ -1,0 +1,67 @@
+skill: 1AC-F02
+
+lesson:
+  idea:
+    - 'Un nombre relatif a un signe. Pense à une température ou à un compte : $-5$ c''est $5$ en dessous de zéro.'
+    - 'Retirer une dette revient à gagner de l''argent : voilà pourquoi soustraire un nombre négatif, c''est ajouter son opposé.'
+  example:
+    statement: 'Calcule $(-7) - (-3)$.'
+    steps:
+      - 'Soustraire $-3$, c''est ajouter son opposé $3$.'
+      - '$(-7) - (-3) = (-7) + 3$'
+      - 'Signes différents : on soustrait les distances à zéro, $7 - 3 = 4$, et on garde le signe de $-7$.'
+      - '$(-7) + 3 = -4$'
+  remember:
+    - 'Soustraire un nombre, c''est ajouter son opposé : $a - b = a + (-b)$.'
+    - 'Produit de deux nombres de même signe : positif. De signes contraires : négatif.'
+
+templates:
+  - id: 1AC-F02-t1
+    level: 1
+    params: {a: {range: [2, 15]}, b: {range: [2, 15]}}
+    constraints: ['a != b']
+    statement: 'Calcule : $(-<<a>>) - (-<<b>>)$'
+    fields:
+      - id: r
+        label: 'Résultat'
+        type: number
+        answer: 'b - a'
+        form: irreducible
+        mistakes:
+          - {when: '-a - b', tag: soustraire-negatif, say: 'Soustraire un négatif, c''est **ajouter** son opposé.'}
+          - {when: 'a - b', tag: signe-resultat, say: 'Compare les deux distances à zéro : le résultat prend le signe de la plus grande.'}
+          - {when: 'a + b', tag: signe-oublie, say: 'Le premier nombre est négatif : ne perds pas son signe.'}
+    hints:
+      question: 'Quel est l''opposé du nombre que l''on soustrait ?'
+      idea: 'Soustraire un nombre relatif, c''est ajouter son opposé.'
+      method: 'Transforme la soustraction en addition, puis regarde les signes et les distances à zéro.'
+      first_line: '$(-<<a>>) - (-<<b>>) = (-<<a>>) + <<b>>$'
+    solution:
+      - 'On ajoute l''opposé : $(-<<a>>) - (-<<b>>) = (-<<a>>) + <<b>>$.'
+      - 'Les signes sont différents : on soustrait les distances à zéro et on garde le signe de la plus grande.'
+      - '$(-<<a>>) + <<b>> = <<b - a>>$'
+
+  - id: 1AC-F02-t2
+    level: 2
+    params: {a: {range: [2, 9]}, b: {range: [2, 9]}, c: {range: [1, 8]}, d: {range: [9, 20]}}
+    statement: 'Calcule : $(-<<a>>) \times <<b>> - (<<c>> - <<d>>)$'
+    fields:
+      - id: r
+        label: 'Résultat'
+        type: number
+        answer: '-a*b - (c - d)'
+        form: irreducible
+        mistakes:
+          - {when: '-a*b + (c - d)', tag: oppose-parenthese, say: 'Le signe $-$ devant la parenthèse demande d''ajouter l''**opposé** de sa valeur.'}
+          - {when: 'a*b - (c - d)', tag: signe-produit, say: 'Un négatif multiplié par un positif donne un résultat négatif.'}
+          - {when: '-a*b - c - d', tag: signes-parenthese, say: 'En enlevant les parenthèses après un $-$, les deux signes à l''intérieur changent.'}
+    hints:
+      question: 'Quel est le signe de la valeur de la parenthèse ? Et celui du produit ?'
+      idea: 'On calcule la parenthèse et le produit, puis on soustrait en ajoutant l''opposé.'
+      method: 'Trouve $(-<<a>>) \times <<b>>$, puis $<<c>> - <<d>>$, et ajoute au premier l''opposé du second.'
+      first_line: '$(-<<a>>) \times <<b>> - (<<c>> - <<d>>) = <<-a*b>> - (<<c - d>>)$'
+    solution:
+      - 'Parenthèse : $<<c>> - <<d>> = <<c - d>>$.'
+      - 'Produit : $(-<<a>>) \times <<b>> = <<-a*b>>$.'
+      - '$<<-a*b>> - (<<c - d>>) = <<-a*b>> + <<d - c>>$'
+      - '$<<-a*b>> + <<d - c>> = <<-a*b - c + d>>$'

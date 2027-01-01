@@ -1,0 +1,85 @@
+skill: 2AC-F06
+
+lesson:
+  idea:
+    - 'Dans un triangle rectangle, on construit un carré sur chaque côté. Le grand carré, sur l''hypoténuse, a la même aire que les deux petits réunis.'
+    - 'L''hypoténuse est le côté en face de l''angle droit : c''est le plus long. Les deux autres côtés forment l''angle droit.'
+  example:
+    statement: '$ABC$ est rectangle en $A$, avec $AB = 6$ cm et $AC = 8$ cm. Calcule $BC$.'
+    steps:
+      - 'D''après Pythagore : $BC^2 = AB^2 + AC^2$.'
+      - '$BC^2 = 36 + 64 = 100$'
+      - '$BC = 10$ cm, car $10^2 = 100$ et une longueur est positive.'
+  remember:
+    - 'Si $ABC$ est rectangle en $A$, alors $BC^2 = AB^2 + AC^2$.'
+    - 'Pour un côté de l''angle droit, on soustrait : $AB^2 = BC^2 - AC^2$.'
+
+templates:
+  - id: 2AC-F06-t1
+    level: 1
+    params: {u: {range: [2, 4]}, v: {range: [1, 3]}, k: {range: [1, 8]}, w: {range: [0, 1]}}
+    constraints: ['u > v', 'gcd(u - v, 2) == 1']
+    derived: {p: 'k*(w*(u**2 - v**2) + (1 - w)*2*u*v)', q: 'k*((1 - w)*(u**2 - v**2) + w*2*u*v)', h: 'k*(u**2 + v**2)'}
+    statement: '$ABC$ est un triangle rectangle en $A$ avec $AB = <<p>>$ cm et $AC = <<q>>$ cm. Calcule $BC$.'
+    figure:
+      points: {A: [0, 0], B: ['p', 0], C: [0, 'q']}
+      segments:
+        - {from: A, to: B, label: '$<<p>>$ cm'}
+        - {from: B, to: C, label: '?'}
+        - {from: C, to: A, label: '$<<q>>$ cm'}
+      right_angles: [[B, A, C]]
+      alt: 'Triangle ABC rectangle en A, avec AB égal à <<p>> cm et AC égal à <<q>> cm.'
+    fields:
+      - id: r
+        label: '$BC$'
+        type: number
+        answer: 'h'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'p + q', tag: somme-longueurs, say: 'Ce sont les **carrés** des longueurs qu''on additionne, pas les longueurs.'}
+          - {when: 'p**2 + q**2', tag: carre-oublie, say: 'Tu as trouvé $BC^2$. Il reste à chercher $BC$.'}
+    hints:
+      question: 'Quel côté est l''hypoténuse ?'
+      idea: 'Le carré de l''hypoténuse est la somme des carrés des deux autres côtés.'
+      method: 'Calcule $AB^2$ et $AC^2$, additionne, puis cherche le nombre positif dont c''est le carré.'
+      first_line: '$BC^2 = AB^2 + AC^2 = <<p>>^2 + <<q>>^2$'
+    solution:
+      - 'Le triangle est rectangle en $A$ : $BC^2 = AB^2 + AC^2$.'
+      - '$BC^2 = <<p**2>> + <<q**2>> = <<h**2>>$'
+      - '$BC = \sqrt{<<h**2>>} = <<h>>$ cm'
+
+  - id: 2AC-F06-t2
+    level: 2
+    params: {u: {range: [2, 4]}, v: {range: [1, 3]}, k: {range: [1, 8]}, w: {range: [0, 1]}}
+    constraints: ['u > v', 'gcd(u - v, 2) == 1']
+    derived: {p: 'k*(w*(u**2 - v**2) + (1 - w)*2*u*v)', q: 'k*((1 - w)*(u**2 - v**2) + w*2*u*v)', h: 'k*(u**2 + v**2)'}
+    statement: '$ABC$ est un triangle rectangle en $B$ avec $AB = <<p>>$ cm et $AC = <<h>>$ cm. Calcule $BC$.'
+    figure:
+      points: {B: [0, 0], A: [0, 'p'], C: ['q', 0]}
+      segments:
+        - {from: B, to: A, label: '$<<p>>$ cm'}
+        - {from: A, to: C, label: '$<<h>>$ cm'}
+        - {from: B, to: C, label: '?'}
+      right_angles: [[A, B, C]]
+      alt: 'Triangle ABC rectangle en B, avec AB égal à <<p>> cm et AC égal à <<h>> cm.'
+    fields:
+      - id: r
+        label: '$BC$'
+        type: number
+        answer: 'q'
+        form: irreducible
+        unit: 'cm'
+        mistakes:
+          - {when: 'h - p', tag: difference-longueurs, say: 'On soustrait les **carrés** des longueurs, pas les longueurs.'}
+          - {when: 'sqrt(h**2 + p**2)', tag: addition, say: '$[AC]$ est l''hypoténuse : pour un côté de l''angle droit, on soustrait.'}
+          - {when: 'h**2 - p**2', tag: carre-oublie, say: 'Tu as trouvé $BC^2$. Il reste à chercher $BC$.'}
+    hints:
+      question: 'Le côté cherché est-il l''hypoténuse ?'
+      idea: 'L''angle droit est en $B$ : l''hypoténuse est $[AC]$, donc $AC^2 = AB^2 + BC^2$.'
+      method: 'Isole $BC^2$ par une soustraction, puis cherche le nombre positif dont c''est le carré.'
+      first_line: '$BC^2 = AC^2 - AB^2 = <<h>>^2 - <<p>>^2$'
+    solution:
+      - 'Le triangle est rectangle en $B$ : $AC^2 = AB^2 + BC^2$.'
+      - '$BC^2 = <<h**2>> - <<p**2>> = <<q**2>>$'
+      - '$BC = \sqrt{<<q**2>>} = <<q>>$ cm'

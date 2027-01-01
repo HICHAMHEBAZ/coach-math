@@ -1,0 +1,126 @@
+skill: 3AC-C01.4
+
+lesson:
+  idea:
+    - 'Les identités remarquables se lisent aussi de droite à gauche : elles transforment une somme en un produit.'
+    - 'Avec **deux** termes qui sont des carrés séparés par un « moins », pense à $a^2-b^2$. Avec **trois** termes, cherche deux carrés et vérifie le double produit.'
+    - 'Commence toujours par regarder s''il y a un facteur commun à sortir.'
+  example:
+    statement: 'Factorise $25x^2 - 49$.'
+    steps:
+      - '$25x^2 = (5x)^2$ et $49 = 7^2$.'
+      - 'C''est $a^2 - b^2$ avec $a = 5x$ et $b = 7$.'
+      - '$25x^2 - 49 = (5x-7)(5x+7)$'
+  remember:
+    - '$a^2 - b^2 = (a-b)(a+b)$'
+    - '$a^2 + 2ab + b^2 = (a+b)^2$'
+    - '$a^2 - 2ab + b^2 = (a-b)^2$'
+    - '$a^2+b^2$ ne se factorise pas avec ces identités.'
+
+templates:
+  - id: 3AC-C01.4-t1
+    level: 1
+    params: {a: {range: [1, 9]}, b: {range: [2, 9]}}
+    constraints: ['gcd(a, b) == 1']
+    statement: 'Factorise : $E = <<a**2*x**2 - b**2>>$'
+    fields:
+      - id: r
+        label: '$E =$'
+        type: expression
+        answer: '(a*x-b)*(a*x+b)'
+        form: factored
+        mistakes:
+          - {when: '(a*x-b)**2', tag: confusion-carre, say: 'Développe ta réponse : un terme en $x$ apparaît, alors que $E$ n''en a pas.'}
+          - {when: '(a**2*x-b**2)*(a**2*x+b**2)', tag: racine-oubliee, say: 'Dans les parenthèses, on met les nombres **avant** de les élever au carré.'}
+          - {when: '(a*x+b)**2', tag: confusion-somme, say: '$E$ est une **différence** de deux carrés.'}
+    hints:
+      question: 'Combien de termes a $E$, et sont-ils des carrés ?'
+      idea: 'C''est une différence de deux carrés : $a^2 - b^2 = (a-b)(a+b)$.'
+      method: 'Cherche ce qu''il faut mettre au carré pour obtenir chaque terme, puis écris le produit de la différence par la somme.'
+      first_line: '$E = (<<term(a, "x")>>)^2 - <<b>>^2$'
+    solution:
+      - '$E = (<<term(a, "x")>>)^2 - <<b>>^2$'
+      - 'On applique $a^2 - b^2 = (a-b)(a+b)$.'
+      - '$E = (<<term(a, "x")>>-<<b>>)(<<term(a, "x")>>+<<b>>)$'
+
+  - id: 3AC-C01.4-t2
+    level: 1
+    params: {a: {range: [1, 6]}, b: {range: [2, 9]}, s: {choices: [-1, 1]}}
+    constraints: ['gcd(a, b) == 1']
+    statement: 'Factorise : $E = <<a**2*x**2 + 2*s*a*b*x + b**2>>$'
+    fields:
+      - id: r
+        label: '$E =$'
+        type: expression
+        answer: '(a*x+s*b)**2'
+        form: factored
+        mistakes:
+          - {when: '(a*x-s*b)**2', tag: signe-double-produit, say: 'Regarde le signe du terme en $x$.'}
+          - {when: '(a*x-b)*(a*x+b)', tag: confusion-identite, say: '$E$ a **trois** termes : ce n''est pas une différence de deux carrés.'}
+          - {when: '(a*x+s*b**2)**2', tag: racine-oubliee, say: 'Le nombre dans la parenthèse est celui qu''on élève au carré pour obtenir $<<b**2>>$.'}
+    hints:
+      question: 'Quels termes de $E$ sont des carrés ?'
+      idea: 'Trois termes avec deux carrés : pense à $(a+b)^2$ ou $(a-b)^2$, selon le signe du terme du milieu.'
+      method: 'Trouve les deux nombres mis au carré, vérifie que le double produit donne le terme en $x$, puis écris le carré.'
+      first_line: 'Les deux carrés sont $(<<term(a, "x")>>)^2$ et $<<b>>^2$.'
+    solution:
+      - '$<<a**2*x**2>> = (<<term(a, "x")>>)^2$ et $<<b**2>> = <<b>>^2$'
+      - 'Le double produit vaut $2 \times <<term(a, "x")>> \times <<b>> = <<2*a*b>>x$.'
+      - '$E = (<<term(a, "x")>> <<signed(s*b)>>)^2$'
+
+  - id: 3AC-C01.4-t3
+    level: 2
+    params: {a: {range: [2, 5]}, b: {range: [1, 9]}, c: {range: [2, 9]}}
+    constraints: ['b != c', 'gcd(a, b-c) == 1', 'gcd(a, b+c) == 1']
+    statement: 'Factorise : $E = (<<a>>x+<<b>>)^2 - <<c**2>>$'
+    fields:
+      - id: r
+        label: '$E =$'
+        type: expression
+        answer: '(a*x+b-c)*(a*x+b+c)'
+        form: factored
+        mistakes:
+          - {when: '(a*x+b-c)**2', tag: confusion-carre, say: 'Une différence de carrés donne un produit de **deux** facteurs différents.'}
+          - {when: '(a*x+b-c**2)*(a*x+b+c**2)', tag: racine-oubliee, say: 'Écris d''abord $<<c**2>>$ comme un carré.'}
+          - {when: '(a*x+b-c)*(a*x-b+c)', tag: signe, say: 'La parenthèse $<<a>>x+<<b>>$ reste entière dans les deux facteurs.'}
+    hints:
+      question: 'Peux-tu écrire $E$ comme une différence de deux carrés ?'
+      idea: 'Le premier « nombre » de l''identité est toute la parenthèse $(<<a>>x+<<b>>)$.'
+      method: 'Écris $<<c**2>>$ comme un carré, applique $a^2-b^2=(a-b)(a+b)$, puis réduis chaque facteur.'
+      first_line: '$E = (<<a>>x+<<b>>)^2 - <<c>>^2$'
+    solution:
+      - '$E = (<<a>>x+<<b>>)^2 - <<c>>^2$'
+      - '$E = (<<a>>x+<<b>> - <<c>>)(<<a>>x+<<b>> + <<c>>)$'
+      - '$E = (<<a>>x <<signed(b-c)>>)(<<a>>x+<<b+c>>)$'
+
+  - id: 3AC-C01.4-t4
+    level: 3
+    params: {k: {range: [2, 7]}, a: {range: [2, 4]}, b: {range: [2, 7]}}
+    constraints: ['gcd(a, b) == 1']
+    statement: 'Factorise $E = <<k*a**2*x**2 - k*b**2>>$ au maximum : écris $E = k \times P$, où $k$ est le plus grand nombre possible et $P$ un produit de deux parenthèses.'
+    fields:
+      - id: k
+        label: 'Nombre $k$'
+        type: number
+        answer: 'k'
+        mistakes:
+          - {when: '1', tag: aucun-facteur, say: 'Les deux termes de $E$ ont un diviseur commun.'}
+          - {when: 'k*a**2', tag: facteur-d-un-seul-terme, say: 'Le nombre doit diviser les **deux** termes.'}
+      - id: p
+        label: '$P$ (produit de deux parenthèses)'
+        type: expression
+        answer: '(a*x-b)*(a*x+b)'
+        form: factored
+        mistakes:
+          - {when: '(a*x-b)**2', tag: confusion-carre, say: 'Développe : tu obtiens un terme en $x$ qui n''existe pas.'}
+          - {when: '(a**2*x-b**2)*(a**2*x+b**2)', tag: racine-oubliee, say: 'Dans les parenthèses, on met les nombres avant de les élever au carré.'}
+    hints:
+      question: 'Avant toute identité, les deux termes ont-ils un facteur commun ?'
+      idea: 'Après avoir sorti le nombre, il reste une différence de deux carrés.'
+      method: 'Divise les deux termes par leur plus grand diviseur commun, puis factorise la parenthèse avec $a^2-b^2$.'
+      first_line: 'Cherche le plus grand diviseur commun de $<<k*a**2>>$ et $<<k*b**2>>$.'
+    solution:
+      - 'Le plus grand diviseur commun est $<<k>>$.'
+      - '$E = <<k>>(<<a**2*x**2 - b**2>>)$'
+      - '$<<a**2*x**2 - b**2>> = (<<term(a, "x")>>)^2 - <<b>>^2$'
+      - '$E = <<k>>(<<term(a, "x")>>-<<b>>)(<<term(a, "x")>>+<<b>>)$'

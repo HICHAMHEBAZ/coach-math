@@ -1,0 +1,172 @@
+skill: 3AC-C01.2
+
+# Single-quoted strings keep LaTeX backslashes as written (write '' for an apostrophe).
+lesson:
+  idea:
+    - 'Certains produits reviennent si souvent qu''on les apprend par cœur : ce sont les identités remarquables.'
+    - 'Le carré d''une somme $(a+b)^2$ n''est pas $a^2+b^2$ : il y a en plus deux rectangles d''aire $ab$, le **double produit**.'
+    - 'Avant de développer, repère qui joue le rôle de $a$ et qui joue le rôle de $b$.'
+  example:
+    statement: 'Développe $(3x+4)^2$.'
+    steps:
+      - 'Ici $a = 3x$ et $b = 4$.'
+      - '$(3x+4)^2 = (3x)^2 + 2 \times 3x \times 4 + 4^2$'
+      - '$(3x+4)^2 = 9x^2 + 24x + 16$'
+  remember:
+    - '$(a+b)^2 = a^2 + 2ab + b^2$'
+    - '$(a-b)^2 = a^2 - 2ab + b^2$'
+    - '$(a+b)(a-b) = a^2 - b^2$'
+
+templates:
+  - id: 3AC-C01.2-t1
+    level: 1
+    params: {a: {range: [2, 7]}, b: {range: [1, 9]}}
+    constraints: ['gcd(a, b) == 1']
+    statement: 'Développe et réduis : $(<<a>>x+<<b>>)^2$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'expand((a*x+b)**2)'
+        form: expanded
+        mistakes:
+          - {when: 'a**2*x**2 + b**2', tag: double-produit, say: 'Il manque le double produit $2ab$.'}
+          - {when: 'a*x**2 + 2*a*b*x + b**2', tag: carre-coefficient, say: 'Le carré porte aussi sur $<<a>>$ : $(<<a>>x)^2 = <<a**2>>x^2$.'}
+          - {when: 'a**2*x**2 + a*b*x + b**2', tag: facteur-deux, say: 'Le terme du milieu est le **double** produit : multiplie-le par 2.'}
+    hints:
+      question: 'Quelle identité remarquable reconnais-tu : le carré d''une somme, d''une différence, ou un produit de conjugués ?'
+      idea: 'C''est le carré d''une somme : $(a+b)^2 = a^2 + 2ab + b^2$.'
+      method: 'Repère $a$ et $b$, puis calcule les trois termes un par un : $a^2$, $2ab$, $b^2$.'
+      first_line: '$(<<a>>x+<<b>>)^2 = (<<a>>x)^2 + 2 \times <<a>>x \times <<b>> + <<b>>^2$'
+    solution:
+      - '$(<<a>>x+<<b>>)^2 = (<<a>>x)^2 + 2 \times <<a>>x \times <<b>> + <<b>>^2$'
+      - '$(<<a>>x+<<b>>)^2 = <<expand((a*x+b)**2)>>$'
+
+  - id: 3AC-C01.2-t2
+    level: 2
+    params: {a: {range: [2, 5]}, b: {range: [1, 7]}, c: {range: [1, 6]}}
+    constraints: ['b != c']
+    derived: {s: 'c**2 - b**2'}
+    statement: 'Développe et réduis : $E = (<<a>>x+<<b>>)(<<a>>x-<<b>>) + (x-<<c>>)^2$'
+    fields:
+      - id: r
+        label: '$E =$'
+        type: expression
+        answer: 'expand((a*x+b)*(a*x-b) + (x-c)**2)'
+        form: expanded
+        mistakes:
+          - {when: 'expand(a**2*x**2 + b**2 + (x-c)**2)', tag: signe-conjugue, say: 'Dans $(a+b)(a-b)$, le résultat est $a^2 - b^2$.'}
+          - {when: 'a**2*x**2 - b**2 + x**2 + c**2', tag: double-produit, say: 'Il manque le double produit dans $(x-<<c>>)^2$.'}
+          - {when: 'a**2*x**2 - b**2 + x**2 + 2*c*x + c**2', tag: signe-double-produit, say: 'Dans $(a-b)^2$, le double produit est **négatif**.'}
+    hints:
+      question: 'Combien de produits différents vois-tu dans $E$, et quelle identité va avec chacun ?'
+      idea: 'Le premier produit est de la forme $(a+b)(a-b)$, le second terme de la forme $(a-b)^2$.'
+      method: 'Développe chaque partie séparément, entre parenthèses, puis réduis les termes semblables.'
+      first_line: '$E = (<<a**2>>x^2 - <<b**2>>) + (x^2 - <<2*c>>x + <<c**2>>)$'
+    solution:
+      - '$E = (<<a>>x)^2 - <<b>>^2 + x^2 - 2 \times x \times <<c>> + <<c>>^2$'
+      - '$E = <<a**2>>x^2 - <<b**2>> + x^2 - <<2*c>>x + <<c**2>>$'
+      - '$E = <<expand((a*x+b)*(a*x-b) + (x-c)**2)>>$'
+
+  - id: 3AC-C01.2-t3
+    level: 3
+    params: {a: {range: [3, 6]}, b: {range: [1, 4]}, v: {range: [2, 5]}}
+    constraints: ['b < a', 'b != v']
+    derived: {side: 'a + 4', cut: 'a + 4 - b', area: '(v+a)**2 - b**2'}
+    statement: 'Un carré a pour côté $x+<<a>>$ (en cm). On découpe dans un coin un petit carré de côté $<<b>>$ cm.'
+    figure:
+      points:
+        A: [0, 0]
+        B: ['side', 0]
+        C: ['side', 'cut']
+        D: ['cut', 'cut']
+        E: ['cut', 'side']
+        F: [0, 'side']
+      segments:
+        - {from: A, to: B, label: '$x+<<a>>$'}
+        - {from: B, to: C}
+        - {from: C, to: D, label: '$<<b>>$'}
+        - {from: D, to: E, label: '$<<b>>$'}
+        - {from: E, to: F}
+        - {from: F, to: A, label: '$x+<<a>>$'}
+      right_angles: [[A, B, C], [F, A, B]]
+      hidden_labels: [A, B, C, D, E, F]
+      alt: 'Un grand carré de côté x+<<a>> dont on a retiré, dans le coin en haut à droite, un carré de côté <<b>>.'
+    fields:
+      - id: aire
+        label: 'Aire restante, développée et réduite'
+        type: expression
+        answer: 'expand((x+a)**2 - b**2)'
+        form: expanded
+        unit: 'cm²'
+        mistakes:
+          - {when: 'x**2 + a**2 - b**2', tag: double-produit, say: 'Il manque le double produit dans $(x+<<a>>)^2$.'}
+          - {when: 'expand((x+a-b)**2)', tag: aire-soustraite, say: 'On enlève une **aire** : soustrais l''aire du petit carré, pas la longueur de son côté.'}
+          - {when: 'expand((x+a)**2 + b**2)', tag: signe, say: 'Le petit carré est **retiré** : son aire se soustrait.'}
+      - id: valeur
+        label: 'Cette aire quand $x = <<v>>$'
+        type: number
+        answer: 'area'
+        form: irreducible
+        unit: 'cm²'
+        mistakes:
+          - {when: 'v**2 + a**2 - b**2', tag: double-produit, say: 'Vérifie le carré de la somme : il manque le double produit.'}
+    hints:
+      question: 'De quoi est faite l''aire restante : quelles deux aires connais-tu ?'
+      idea: 'Aire restante $=$ aire du grand carré $-$ aire du petit carré.'
+      method: 'Écris cette différence avec les côtés, développe le carré de la somme, puis réduis. Remplace ensuite $x$ par $<<v>>$.'
+      first_line: 'Aire $= (x+<<a>>)^2 - <<b>>^2$'
+    solution:
+      - 'Aire $= (x+<<a>>)^2 - <<b>>^2$'
+      - 'Aire $= x^2 + <<2*a>>x + <<a**2>> - <<b**2>> = <<expand((x+a)**2 - b**2)>>$'
+      - 'Pour $x = <<v>>$ : $(<<v>>+<<a>>)^2 - <<b**2>> = <<area>>$ cm².'
+
+  - id: 3AC-C01.2-t4
+    level: 1
+    params: {a: {range: [2, 7]}, b: {range: [1, 9]}}
+    constraints: ['gcd(a, b) == 1']
+    statement: 'Développe et réduis : $(<<a>>x-<<b>>)^2$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'expand((a*x-b)**2)'
+        form: expanded
+        mistakes:
+          - {when: 'a**2*x**2 - b**2', tag: double-produit, say: 'Le carré d''une différence n''est pas la différence des carrés : il y a trois termes.'}
+          - {when: 'a**2*x**2 - 2*a*b*x - b**2', tag: signe-carre, say: 'Le carré d''un nombre est positif : vérifie le signe du dernier terme.'}
+          - {when: 'a**2*x**2 + 2*a*b*x + b**2', tag: signe-double-produit, say: 'Dans $(a-b)^2$, le double produit est **négatif**.'}
+    hints:
+      question: 'Est-ce le carré d''une somme ou le carré d''une différence ?'
+      idea: 'C''est le carré d''une différence : $(a-b)^2 = a^2 - 2ab + b^2$.'
+      method: 'Ici le premier terme est $<<a>>x$ et le second $<<b>>$. Calcule son carré, le double produit, puis l''autre carré.'
+      first_line: '$(<<a>>x-<<b>>)^2 = (<<a>>x)^2 - 2 \times <<a>>x \times <<b>> + <<b>>^2$'
+    solution:
+      - '$(<<a>>x-<<b>>)^2 = (<<a>>x)^2 - 2 \times <<a>>x \times <<b>> + <<b>>^2$'
+      - '$(<<a>>x)^2 = <<a**2>>x^2$ et $2 \times <<a>>x \times <<b>> = <<2*a*b>>x$'
+      - '$(<<a>>x-<<b>>)^2 = <<expand((a*x-b)**2)>>$'
+
+  - id: 3AC-C01.2-t5
+    level: 1
+    params: {a: {range: [2, 9]}, b: {range: [2, 9]}}
+    constraints: ['gcd(a, b) == 1']
+    statement: 'Développe et réduis : $(<<a>>x+<<b>>)(<<a>>x-<<b>>)$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'expand((a*x+b)*(a*x-b))'
+        form: expanded
+        mistakes:
+          - {when: 'a**2*x**2 + b**2', tag: signe-conjugue, say: 'Multiplie les deux derniers termes avec leurs signes.'}
+          - {when: 'a*x**2 - b**2', tag: carre-coefficient, say: 'Le carré porte aussi sur $<<a>>$ : calcule $(<<a>>x)^2$.'}
+          - {when: 'a**2*x**2 - 2*a*b*x + b**2', tag: confusion-identite, say: 'Les deux parenthèses sont différentes : ce n''est pas un carré.'}
+    hints:
+      question: 'Qu''est-ce qui change d''une parenthèse à l''autre ?'
+      idea: 'Seul le signe change : c''est la forme $(a+b)(a-b) = a^2 - b^2$.'
+      method: 'Calcule le carré de $<<a>>x$, puis le carré de $<<b>>$, et fais la différence.'
+      first_line: '$(<<a>>x+<<b>>)(<<a>>x-<<b>>) = (<<a>>x)^2 - <<b>>^2$'
+    solution:
+      - '$(<<a>>x+<<b>>)(<<a>>x-<<b>>) = (<<a>>x)^2 - <<b>>^2$'
+      - '$(<<a>>x)^2 = <<a**2>>x^2$ et $<<b>>^2 = <<b**2>>$'
+      - '$(<<a>>x+<<b>>)(<<a>>x-<<b>>) = <<expand((a*x+b)*(a*x-b))>>$'

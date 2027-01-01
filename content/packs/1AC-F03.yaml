@@ -1,0 +1,66 @@
+skill: 1AC-F03
+
+lesson:
+  idea:
+    - 'Le dénominateur dit en combien de parts égales on coupe, le numérateur combien de parts on prend.'
+    - 'On ne peut ajouter que des parts de même taille : il faut d''abord le même dénominateur. Diviser par une fraction, c''est chercher combien de fois elle rentre, ce qui revient à multiplier par son inverse.'
+  example:
+    statement: 'Calcule $\frac{1}{3} + \frac{1}{6}$.'
+    steps:
+      - '$\frac{1}{3} = \frac{2}{6}$'
+      - '$\frac{2}{6} + \frac{1}{6} = \frac{3}{6}$'
+      - 'On simplifie : $\frac{3}{6} = \frac{1}{2}$.'
+  remember:
+    - '$\frac{a}{d} + \frac{b}{d} = \frac{a+b}{d}$ (même dénominateur, $d \neq 0$).'
+    - '$\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d}$'
+    - '$\frac{a}{b} : \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}$ (avec $c \neq 0$).'
+
+templates:
+  - id: 1AC-F03-t1
+    level: 1
+    params: {a: {range: [1, 6]}, b: {range: [2, 7]}, k: {range: [2, 4]}, c: {range: [1, 13]}}
+    constraints: ['a < b', 'c < b*k', 'gcd(a, b) == 1', 'gcd(c, b*k) == 1']
+    derived: {d: 'b*k', n: 'a*k + c'}
+    statement: 'Calcule et simplifie : $\frac{<<a>>}{<<b>>} + \frac{<<c>>}{<<d>>}$'
+    fields:
+      - id: r
+        label: 'Fraction simplifiée'
+        type: number
+        answer: 'Rational(a*k + c, b*k)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(a+c, b+b*k)', tag: ajoute-denominateurs, say: 'On n''ajoute pas les dénominateurs : il faut d''abord des parts de même taille.'}
+          - {when: 'Rational(a+c, b*k)', tag: numerateur-oublie, say: 'Quand tu changes le dénominateur d''une fraction, son numérateur change aussi.'}
+    hints:
+      question: 'Les deux fractions ont-elles le même dénominateur ?'
+      idea: '$<<d>>$ est un multiple de $<<b>>$ : on peut écrire la première fraction sur $<<d>>$.'
+      method: 'Multiplie le haut et le bas de la première fraction par $<<k>>$, ajoute les numérateurs, puis simplifie si possible.'
+      first_line: '$\frac{<<a>>}{<<b>>} = \frac{<<a*k>>}{<<d>>}$'
+    solution:
+      - 'Même dénominateur : $\frac{<<a>>}{<<b>>} = \frac{<<a>> \times <<k>>}{<<b>> \times <<k>>} = \frac{<<a*k>>}{<<d>>}$'
+      - '$\frac{<<a*k>>}{<<d>>} + \frac{<<c>>}{<<d>>} = \frac{<<n>>}{<<d>>}$'
+      - 'Sous forme simplifiée, le résultat est $<<Rational(n, d)>>$.'
+
+  - id: 1AC-F03-t2
+    level: 2
+    params: {a: {range: [1, 7]}, b: {range: [2, 9]}, c: {range: [2, 7]}, d: {range: [2, 9]}}
+    constraints: ['gcd(a, b) == 1', 'gcd(c, d) == 1', 'c != d', 'a*d != b*c']
+    statement: 'Calcule et simplifie : $\frac{<<a>>}{<<b>>} : \frac{<<c>>}{<<d>>}$'
+    fields:
+      - id: r
+        label: 'Fraction simplifiée'
+        type: number
+        answer: 'Rational(a*d, b*c)'
+        form: irreducible
+        mistakes:
+          - {when: 'Rational(a*c, b*d)', tag: pas-inverse, say: 'Pour diviser, on multiplie par l''**inverse** de la deuxième fraction.'}
+          - {when: 'Rational(b*c, a*d)', tag: mauvaise-inverse, say: 'C''est la deuxième fraction qu''on inverse, pas la première.'}
+    hints:
+      question: 'Comment peut-on remplacer une division par une multiplication ?'
+      idea: 'Diviser par une fraction revient à multiplier par son inverse.'
+      method: 'Garde la première fraction, inverse la deuxième, multiplie, puis simplifie.'
+      first_line: '$\frac{<<a>>}{<<b>>} : \frac{<<c>>}{<<d>>} = \frac{<<a>>}{<<b>>} \times \frac{<<d>>}{<<c>>}$'
+    solution:
+      - '$\frac{<<a>>}{<<b>>} : \frac{<<c>>}{<<d>>} = \frac{<<a>>}{<<b>>} \times \frac{<<d>>}{<<c>>}$'
+      - '$\frac{<<a>> \times <<d>>}{<<b>> \times <<c>>} = \frac{<<a*d>>}{<<b*c>>}$'
+      - 'Sous forme simplifiée, le résultat est $<<Rational(a*d, b*c)>>$.'

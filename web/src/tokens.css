@@ -1,0 +1,47 @@
+:root {
+  --board: #16483a;
+  --board-deep: #0f3329;
+  --on-board: #f2f7f4;
+  --on-board-muted: #b9d3c8;
+  --ground: #eff4f1;
+  --sheet: #ffffff;
+  --grid: #d5e4ee;
+  --line: #c6d5cd;
+  --text: #13241d;
+  --text-2: #47594f;
+  --action: #16614a;
+  --action-hover: #0f4d3a;
+  --on-action: #ffffff;
+  --chalk: #ffd24a;
+  --on-chalk: #2b2100;
+  --ink: #1b3fa8;
+  --wrong: #b3261e;
+  --wrong-tint: #fcedeb;
+  --right: #1c6b3c;
+  --right-tint: #e6f4ea;
+  --focus: #1b3fa8;
+  --shadow-pop: 0 8px 24px rgb(19 36 29 / 0.18);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  --fs-0: 0.875rem;
+  --fs-1: 1rem;
+  --fs-2: 1.125rem;
+  --fs-3: 1.375rem;
+  --fs-4: 1.75rem;
+
+  --r-control: 10px;
+  --r-sheet: 14px;
+  --target: 48px;
+  --nav-h: 64px;
+  --rail-w: 220px;
+  --kbd-h: 0px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: 'Lexend Variable', system-ui, sans-serif;
+}

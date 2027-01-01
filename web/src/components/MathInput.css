@@ -1,0 +1,12 @@
+.math-input { flex: 1; min-width: 0; }
+.math-input math-field {
+  display: grid; width: 100%; min-height: 56px; align-content: center; padding: var(--s1) var(--s3);
+  font-size: var(--fs-3); color: var(--ink); background: var(--sheet);
+  border: 1px solid var(--text-2); border-radius: var(--r-control);
+  --caret-color: var(--ink); --selection-background-color: var(--chalk); --selection-color: var(--on-chalk);
+}
+.math-input math-field:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.math-input math-field::part(menu-toggle) { display: none; }
+.math-input math-field::part(virtual-keyboard-toggle) { min-width: var(--target); min-height: var(--target); justify-content: center; }
+.math-input math-field::part(container) { width: 100%; }
+body { --keyboard-accent-color: var(--action); --keyboard-background: var(--line); --keyboard-border: var(--line); --keyboard-zindex: 20; }

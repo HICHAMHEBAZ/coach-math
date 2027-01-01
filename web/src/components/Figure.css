@@ -1,0 +1,6 @@
+.figure { display: block; width: 100%; height: auto; margin-inline: auto; }
+.figure-line { stroke: var(--text); stroke-width: 1.75; fill: none; stroke-linecap: round; }
+.figure-mark { stroke: var(--text-2); stroke-width: 1.5; fill: none; }
+.figure-dot { fill: var(--text); }
+.figure text { fill: var(--text); font-size: 14px; text-anchor: middle; dominant-baseline: central; }
+.figure .figure-name { font-weight: 650; }

@@ -1,0 +1,128 @@
+skill: 3AC-C02.2
+
+lesson:
+  idea:
+    - 'La notation scientifique sert à écrire très simplement les nombres très grands ou très petits : $a \times 10^n$, avec un seul chiffre non nul avant la virgule.'
+    - 'Multiplier par $10$ fait passer chaque chiffre au rang supérieur. L''exposant de $10$ compte de combien de rangs la virgule se déplace.'
+    - 'Un grand nombre donne un exposant positif. Un nombre entre $0$ et $1$ donne un exposant négatif.'
+  example:
+    statement: 'Écris $0{,}00052$ en notation scientifique.'
+    steps:
+      - 'Le premier chiffre non nul est $5$ : on veut $a = 5{,}2$.'
+      - 'De $5{,}2$ à $0{,}00052$, la virgule recule de $4$ rangs.'
+      - '$0{,}00052 = 5{,}2 \times 10^{-4}$'
+  remember:
+    - 'Notation scientifique : $a \times 10^n$ avec $1 \leq a < 10$ et $n$ entier.'
+    - '$10^{-n} = \frac{1}{10^n}$'
+    - '$10^m \times 10^n = 10^{m+n}$ et $\frac{10^m}{10^n} = 10^{m-n}$'
+
+templates:
+  - id: 3AC-C02.2-t1
+    level: 1
+    params: {d: {range: [1, 9]}, e: {range: [1, 9]}, n: {range: [3, 8]}}
+    derived: {m: '10*d+e', v: 'm*10**(n-1)'}
+    statement: 'Écris en notation scientifique : $<<v>>$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'v'
+        form: scientific
+        mistakes:
+          - {when: 'Rational(m,10)*10**(n-1)', tag: exposant-moins-un, say: 'Compte tous les chiffres placés après le premier chiffre.'}
+          - {when: 'Rational(m,10)*10**(n+1)', tag: exposant-plus-un, say: 'Ne compte pas le premier chiffre dans l''exposant.'}
+    hints:
+      question: 'Où placer la virgule pour avoir un nombre entre $1$ et $10$ ?'
+      idea: 'La virgule va juste après le premier chiffre ; l''exposant compte les rangs déplacés.'
+      method: 'Écris $a$ avec la virgule après $<<d>>$, puis compte les chiffres qui suivent $<<d>>$ dans le nombre de départ.'
+      first_line: '$a = <<dec(Rational(m,10))>>$'
+    solution:
+      - '$a = <<dec(Rational(m,10))>>$ est bien compris entre $1$ et $10$.'
+      - 'Après le chiffre $<<d>>$, il y a $<<n>>$ chiffres.'
+      - '$<<v>> = <<dec(Rational(m,10))>> \times 10^{<<n>>}$'
+
+  - id: 3AC-C02.2-t2
+    level: 1
+    params: {d: {range: [1, 9]}, e: {range: [1, 9]}, n: {range: [2, 7]}}
+    derived: {m: '10*d+e', v: 'Rational(m, 10**(n+1))'}
+    statement: 'Écris en notation scientifique : $<<dec(v)>>$'
+    fields:
+      - id: r
+        label: 'Réponse'
+        type: expression
+        answer: 'v'
+        form: scientific
+        mistakes:
+          - {when: 'Rational(m,10)*10**n', tag: signe-exposant, say: 'Le nombre est plus petit que $1$ : quel est le signe de l''exposant ?'}
+          - {when: 'Rational(m,10)/10**(n+1)', tag: exposant-decale, say: 'Compte les rangs entre l''ancienne et la nouvelle virgule, un par un.'}
+          - {when: 'Rational(m,10)/10**(n-1)', tag: zeros-apres-virgule, say: 'Ne compte pas seulement les zéros après la virgule : compte les rangs déplacés.'}
+    hints:
+      question: 'Quel est le premier chiffre non nul du nombre ?'
+      idea: 'Le nombre est très petit : l''exposant de $10$ sera négatif.'
+      method: 'Place la virgule juste après le premier chiffre non nul, puis compte de combien de rangs elle a avancé.'
+      first_line: '$a = <<dec(Rational(m,10))>>$'
+    solution:
+      - '$a = <<dec(Rational(m,10))>>$'
+      - 'Pour passer de $<<dec(v)>>$ à $<<dec(Rational(m,10))>>$, la virgule avance de $<<n>>$ rangs.'
+      - '$<<dec(v)>> = <<dec(Rational(m,10))>> \times 10^{-<<n>>}$'
+
+  - id: 3AC-C02.2-t3
+    level: 2
+    params: {a: {range: [2, 9]}, b: {range: [2, 9]}, p: {choices: [-7, -6, -5, -4, -3, 3, 4, 5, 6, 7]}, q: {choices: [-5, -4, -3, -2, 2, 3, 4, 5]}}
+    constraints: ['a*b >= 11', 'p+q != -1', 'p+q != 0', 'p*q != p+q']
+    statement: 'Calcule et donne le résultat en notation scientifique : $A = <<a>> \times 10^{<<p>>} \times <<b>> \times 10^{<<q>>}$'
+    fields:
+      - id: r
+        label: '$A =$'
+        type: expression
+        answer: 'a*b*10**(p+q)'
+        form: scientific
+        mistakes:
+          - {when: 'a*b*10**(p*q)', tag: exposants-multiplies, say: 'Quand on multiplie des puissances de $10$, que fait-on des exposants ?'}
+          - {when: 'Rational(a*b,10)*10**(p+q)', tag: exposant-non-ajuste, say: 'Tu as divisé le nombre par $10$ : il faut compenser dans l''exposant.'}
+          - {when: '(a+b)*10**(p+q)', tag: somme, say: 'Les deux nombres se multiplient.'}
+    hints:
+      question: 'Peux-tu regrouper les nombres d''un côté et les puissances de $10$ de l''autre ?'
+      idea: 'Dans un produit, l''ordre ne compte pas : calcule les nombres et les puissances séparément.'
+      method: 'Multiplie $<<a>>$ par $<<b>>$, ajoute les exposants, puis réécris le nombre obtenu entre $1$ et $10$.'
+      first_line: '$A = (<<a>> \times <<b>>) \times (10^{<<p>>} \times 10^{<<q>>})$'
+    solution:
+      - '$A = (<<a>> \times <<b>>) \times (10^{<<p>>} \times 10^{<<q>>})$'
+      - '$A = <<a*b>> \times 10^{<<p+q>>}$'
+      - '$<<a*b>> = <<dec(Rational(a*b,10))>> \times 10^1$'
+      - '$A = <<dec(Rational(a*b,10))>> \times 10^{<<p+q+1>>}$'
+
+  - id: 3AC-C02.2-t4
+    level: 3
+    params: {m: {choices: [2, 4, 5, 8]}, k: {range: [2, 40]}}
+    constraints: ['k >= m', 'k < 10*m']
+    derived: {g: 'k*1000', count: 'Rational(k*100000, m)'}
+    statement: 'Une lentille pèse en moyenne $<<m>> \times 10^{-2}$ g. Un commerçant a un sac de $<<k>>$ kg de lentilles. Environ combien de lentilles y a-t-il dans le sac ?'
+    fields:
+      - id: g
+        label: 'Masse du sac en grammes (notation scientifique)'
+        type: expression
+        answer: 'g'
+        form: scientific
+        unit: 'g'
+        mistakes:
+          - {when: 'k*100', tag: conversion, say: 'Combien de grammes y a-t-il dans un kilogramme ?'}
+          - {when: 'k', tag: conversion-oubliee, say: 'Convertis les kilogrammes en grammes.'}
+      - id: n
+        label: 'Nombre de lentilles (notation scientifique)'
+        type: expression
+        answer: 'count'
+        form: scientific
+        mistakes:
+          - {when: 'Rational(k*1000*m, 100)', tag: produit-au-lieu-de-quotient, say: 'On cherche combien de fois la masse d''une lentille entre dans la masse du sac.'}
+          - {when: 'Rational(k*100, m)', tag: conversion-oubliee, say: 'Les deux masses doivent être dans la même unité.'}
+    hints:
+      question: 'Quelle opération donne le nombre d''objets quand tu connais la masse totale et la masse d''un seul ?'
+      idea: 'Nombre $=$ masse totale $\div$ masse d''une lentille, dans la même unité.'
+      method: 'Convertis $<<k>>$ kg en g, divise par la masse d''une lentille, puis écris le résultat sous la forme $a \times 10^n$.'
+      first_line: 'Nombre $= \frac{\text{masse du sac en g}}{\text{masse d''une lentille en g}}$'
+    solution:
+      - '$<<k>>$ kg $= <<g>>$ g.'
+      - 'Nombre $= \frac{<<k>> \times 10^3}{<<m>> \times 10^{-2}}$'
+      - 'Nombre $= \frac{<<k>>}{<<m>>} \times 10^{3-(-2)}$'
+      - 'Il y a environ $<<dec(Rational(k,m))>> \times 10^5$ lentilles.'
