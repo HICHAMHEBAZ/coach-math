@@ -2,12 +2,14 @@
 // Google AI Studio runs it with no argument (port 3000, open to the outside); start.cmd adds --local (this computer only, port 8000).
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const root = import.meta.dirname
+const root = dirname(fileURLToPath(import.meta.url))
 if (!process.argv.includes('--local')) {
-  process.env.HOST ??= '0.0.0.0'
-  process.env.PORT ??= '3000'
+  // Forced: AI Studio copies .env.example into the published app, and a HOST from there hides it from Google's start-up check.
+  process.env.HOST = '0.0.0.0'
+  process.env.PORT ||= '3000'
 }
 
 const entry = join(root, 'dist', 'api', 'index.js')

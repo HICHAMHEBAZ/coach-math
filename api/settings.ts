@@ -1,12 +1,13 @@
 // Settings from the environment and the .env file. Keys stay on the server and are never printed.
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 process.env.TZ ??= 'Africa/Casablanca' // a hosted server runs on UTC, and "today" must be the pupil's day
 
 /** Folder that holds content/: the same answer from api/ and from the built dist/api/ */
 function appDir(): string {
-  let dir = import.meta.dirname
+  let dir = dirname(fileURLToPath(import.meta.url))
   while (!existsSync(join(dir, 'content', 'skills.json'))) {
     if (dirname(dir) === dir) return process.cwd()
     dir = dirname(dir)
